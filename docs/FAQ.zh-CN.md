@@ -30,9 +30,7 @@ python3 scripts/arena.py run --topic all --framework all
 
 **应配置哪种模型 API？**
 
-自测时由参赛者自行选择兼容的服务，并在本地 `.env` 中填写服务地址、API Key 和模型名。密钥应保存在本机。详见[快速开始](participant_quickstart.zh-CN.md#配置模型-api)。
-
-推荐使用 `deepseek-v4.1-flash` 自测，也可选择其他兼容模型。正式评测的模型由主办方统一提供。
+仓库不指定模型 API 服务商。请根据所用框架选择兼容的服务，并在本地 `.env` 中填写服务地址、API Key 和模型名；不要提交密钥。详见[快速开始](participant_quickstart.zh-CN.md#配置模型-api)。
 
 **如何准备数据？**
 
@@ -52,9 +50,9 @@ python3 scripts/arena.py run --topic all --framework all
 
 经核验的成绩按相同任务、模型和评测协议分组排序。不同任务或协议的原始分不合并为总分；同分并列。
 
-**公开的历史榜单是本次比赛的正式排名吗？**
+**历史榜单的成绩从哪里来？**
 
-不是。历史榜单根据已归档的论文数据快照整理，并经过证据复核。比赛自测任务为 ARC-WBE-2026、PsyDefDetect 和 TDC-ADMET-Tox；自测成绩不决定比赛最终排名。正式评测由主办方在其他任务上运行。五项历史榜单见[中文版](../results/leaderboard.zh-CN.md)或[英文版](../results/leaderboard.md)。
+榜单收录论文归档中经过复核的运行记录。五项任务的成绩见[中文版](../results/leaderboard.zh-CN.md)或[英文版](../results/leaderboard.md)。
 
 **名次为空表示什么？**
 

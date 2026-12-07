@@ -110,7 +110,6 @@ def markdown_text(rows: list[dict], snapshot: dict) -> str:
         "Rankings compare frameworks within a task, model and evaluation protocol. Ties share a rank. "
         "The review covers selected paper observations, so the reviewed run count is a lower bound. "
         "A blank score denotes a missing or unverified observation. "
-        "These are historical records, not official competition standings. "
         "The [review method](README.md) describes the acceptance criteria.", "",
         "[ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · "
         "[MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · "
@@ -141,7 +140,7 @@ def markdown_text_zh(rows: list[dict], snapshot: dict) -> str:
         f"{sum(r['status'] == 'verified' for r in rows)} 条有名次，"
         f"{sum(r['status'] == 'self_reported' for r in rows)} 条框架自报。", "",
         "榜单按任务、模型和评测协议分别比较框架。同分并列。复核范围为论文快照中选取的记录，"
-        "因此复核运行数是下限。缺失或未核验记录不显示分数。这些是历史记录，不是正式比赛排名。"
+        "因此复核运行数是下限。缺失或未核验记录不显示分数。"
         "复核标准见[结果说明](README.md)。", "",
         "[ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · "
         "[MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · "

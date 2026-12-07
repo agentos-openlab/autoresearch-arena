@@ -6,8 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        New topics are evaluated against the same discipline as the current
-        three (docs/rules.md): public data with verifiable sha256, a frozen
+        Task proposals follow the requirements in `docs/rules.md`: public data with verifiable sha256, a frozen
         official scorer, a publication-safe license, and a computable
         objective metric.
   - type: input
@@ -40,6 +39,6 @@ body:
     attributes:
       label: Admission checklist
       options:
-        - label: Public dataset obtainable without the organizer redistributing it
+        - label: Public dataset available from its original source
         - label: License allows the use the leaderboard intends
         - label: A frozen official scorer exists or will be pinned before admission

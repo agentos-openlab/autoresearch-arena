@@ -1,6 +1,6 @@
 # Historical benchmark results
 
-The complete historical tables are available for all five public Arena topics. These rankings reproduce reviewed records from the archived paper snapshot; they are not the official standings of the current competition. The three competition self-test topics and their local scores do not determine the official competition result.
+The historical leaderboard lists reviewed records from the archived paper snapshot for all five public Arena topics.
 
 ## Browse the rankings
 

@@ -2,7 +2,7 @@
 
 论文数据快照：2026-10-30。经复核的评分记录：35 条有名次，13 条框架自报。
 
-榜单按任务、模型和评测协议分别比较框架。同分并列。复核范围为论文快照中选取的记录，因此复核运行数是下限。缺失或未核验记录不显示分数。这些是历史记录，不是正式比赛排名。复核标准见[结果说明](README.md)。
+榜单按任务、模型和评测协议分别比较框架。同分并列。复核范围为论文快照中选取的记录，因此复核运行数是下限。缺失或未核验记录不显示分数。复核标准见[结果说明](README.md)。
 
 [ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · [MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · [TDC-ADMET-Tox](#tdc-admet-tox)
 
