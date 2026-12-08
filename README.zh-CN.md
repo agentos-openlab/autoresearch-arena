@@ -18,7 +18,7 @@ ResearchClawEval Arena 是面向科研 Agent 的开源基准。仓库提供五�
 | [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [查看成绩](results/leaderboard.zh-CN.md#psydefdetect) |
 | [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Macro-AUROC ↑ | [查看成绩](results/leaderboard.zh-CN.md#tdc-admet-tox) |
 
-历史榜单按任务、模型和评测协议分别排名，只有通过复核的成绩有名次。BabyLM 的困惑度由框架报告，单独列出。[下载完整 CSV](results/leaderboard.csv) · [结果复核方法](results/README.md) · [历史评测网站](website/README.md)
+历史榜单按任务、模型和评测协议分别排名，只有通过复核的成绩有名次。BabyLM 的困惑度由框架报告，单独列出。[下载完整 CSV](results/leaderboard.csv) · [结果复核方法](results/README.md) · [基准网站](https://agentos-openlab.github.io/researchclaweval-arena/zh/)
 
 ## 本地运行
 

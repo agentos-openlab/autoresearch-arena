@@ -18,7 +18,7 @@ The radar chart shows six dimensions of the research process scored by a judge. 
 | [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [Scores](results/leaderboard.md#psydefdetect) |
 | [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Macro-AUROC ↑ | [Scores](results/leaderboard.md#tdc-admet-tox) |
 
-The historical leaderboard ranks verified scores within each task, model, and evaluation protocol. BabyLM perplexities are reported by the frameworks and shown without ranks. [Download the CSV](results/leaderboard.csv) · [How scores were reviewed](results/README.md) · [Historical website](website/README.md)
+The historical leaderboard ranks verified scores within each task, model, and evaluation protocol. BabyLM perplexities are reported by the frameworks and shown without ranks. [Download the CSV](results/leaderboard.csv) · [How scores were reviewed](results/README.md) · [Benchmark website](https://agentos-openlab.github.io/researchclaweval-arena/)
 
 ## Run locally
 
