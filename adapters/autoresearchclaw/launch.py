@@ -9,9 +9,13 @@ from pathlib import Path
 workspace = Path(os.environ['WORKSPACE'])
 objective = Path('/input/prompt.txt').read_text(encoding='utf-8')
 name = os.environ['ARENA_TOPIC']
+(workspace / 'knowledge').mkdir(exist_ok=True)
 config = {
     'project': {'name': name, 'mode': 'full-auto'},
     'research': {'topic': name},
+    'runtime': {'timezone': 'UTC'},
+    'notifications': {'channel': 'terminal'},
+    'knowledge_base': {'backend': 'markdown', 'root': str(workspace / 'knowledge')},
     'llm': {
         'provider': 'openai-compatible',
         'base_url': os.environ['OPENAI_BASE_URL'],
