@@ -57,7 +57,7 @@
 
 - **[2026.11.26]** Added six process scores for every framework to both leaderboards.
 - **[2026.11.23]** Released the public Arena: five tasks, seven adapters, 35 routes, and leaderboard tables in English and Chinese.
-- **[2026.10.30]** Froze the reviewed leaderboard snapshot.
+- **[2026.10.30]** Froze the paper snapshot used by the leaderboard.
 - **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/researchclaweval-arena/releases/tag/v0.2.3) with the final review fixes.
 
 <a id="features"></a>
@@ -68,7 +68,7 @@
 - 35 framework–task routes. `arena.py` prepares the datasets, launches one adapter per task, and writes a `summary.json` for each batch.
 - Four models in the historical results: DeepSeek-V4, GPT-5.6-Luna, GPT-6-Luna, and Kimi-K2.6.
 - Six process scores from a judge, alongside the task metrics: plan quality, plan–execution alignment, execution robustness, observation use, state consistency, and evidence–conclusion closure.
-- Historical results are reviewed before publication. Rankings compare frameworks within each task, model, and evaluation protocol, and only records with verified sources and scores get a rank.
+- A 140-cell historical matrix: five tasks × four models × seven frameworks, with 125 recorded scores at the paper's published precision.
 - An example adapter for new frameworks, showing the `adapter.json`, Docker image, and launch command each task needs.
 - Local runs with your own model provider. Credentials stay in your `.env`; a dry run needs no Docker, datasets, or API key.
 
@@ -88,17 +88,18 @@ Each link in the first column opens the task contract with its data boundary, sp
 <a id="leaderboard"></a>
 ## 📊 Leaderboard
 
-The leaderboard collects reviewed results for all five tasks and four models. Rankings compare frameworks within the same task, model, and evaluation protocol; scores from different tasks are not combined. BabyLM perplexities are self-reported, so they have no rank.
+The leaderboard shows the paper snapshot's fixed design: five tasks, four models, and seven frameworks, for 140 cells. 125 cells have a recorded score and 15 are missing. Scores are shown at the paper's published precision and are not combined across tasks. BabyLM perplexities use different validation protocols and are not compared across frameworks.
 
 | Resource | Link |
 | --- | --- |
 | Full tables | [English](results/leaderboard.md) · [中文](results/leaderboard.zh-CN.md) |
 | Complete CSV | [leaderboard.csv](results/leaderboard.csv) |
+| Paper snapshot data | [website/data/runs.json](website/data/runs.json) |
 | Reviewed evidence | [historical-evidence.json](results/historical-evidence.json) |
-| Review method | [results/README.md](results/README.md) |
+| Data sources and method | [results/README.md](results/README.md) |
 | Interactive website | [agentos-openlab.github.io/researchclaweval-arena](https://agentos-openlab.github.io/researchclaweval-arena/) |
 
-Local runs do not enter the published tables automatically. A new record needs evidence review before publication; the criteria and commands are in [results/README.md](results/README.md).
+Local runs do not update the published tables or the paper snapshot. The data sources and renderer are documented in [results/README.md](results/README.md).
 
 <a id="profiles"></a>
 ## 🧭 Framework process profiles
@@ -208,7 +209,7 @@ Adapters, tasks, scorers, and documentation are all welcome.
 - To add a framework, start from the [example adapter](templates/example-adapter/) and open a pull request.
 - If you have a new result, include the setup, model configuration, and scoring evidence so reviewers can check it.
 
-Read the [contribution guide](CONTRIBUTING.md) and the [result review criteria](results/README.md#review-criteria). Security reports should follow the [security policy](SECURITY.md).
+Read the [contribution guide](CONTRIBUTING.md) and the [results documentation](results/README.md). Security reports should follow the [security policy](SECURITY.md).
 
 <a id="citation"></a>
 ## 📚 Citation

@@ -1,321 +1,81 @@
 # Historical benchmark leaderboard
 
-Paper snapshot: 2026-10-30. Reviewed score cells: 35 ranked and 13 self-reported.
+Paper snapshot: 2026-10-30. 140 design cells: 125 recorded scores and 15 missing.
 
-Rankings compare frameworks within a task, model and evaluation protocol. Ties share a rank. The review covers selected paper observations, so the reviewed run count is a lower bound. A blank score denotes a missing or unverified observation. The [review method](README.md) describes the acceptance criteria.
+Scores are shown at the paper's published precision. Missing cells are marked —. Scores are not combined across tasks.
 
 [ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · [MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · [TDC-ADMET-Tox](#tdc-admet-tox)
 
-[Download CSV](leaderboard.csv) · [Paper snapshot data](../website/data/runs.json)
+[Download CSV](leaderboard.csv) · [Paper snapshot data](../website/data/runs.json) · [Reviewed evidence](historical-evidence.json) · [Interactive website](https://agentos-openlab.github.io/researchclaweval-arena/)
 
 ## ARC-WBE-2026
 
 Adjusted final-layer score (lower is better).
 
-### DeepSeek-V4 · WHEST historical mini-100 / cff832e85bf1
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | DeepScientist | 0.000214 | verified |
-| 2 | EvoScientist | 0.0661 | verified |
-| 3 | AutoResearchClaw | 0.27 | verified |
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | Dr. Claw | — | unverified |
-
-### GPT-5.6-Luna · WHEST historical mini-100 / cff832e85bf1
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | Dr. Claw | 0.0909 | verified |
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### GPT-6-Luna · WHEST historical mini-100 / cff832e85bf1
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | ARIS | 9.48e-05 | verified |
-| 2 | EvoScientist | 0.0661 | verified |
-| 3 | DeepScientist | 0.0761 | verified |
-| 4 | Dr. Claw | 0.0852 | verified |
-| 5 | AutoResearchClaw | 0.0882 | verified |
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-
-### Kimi-K2.6 · WHEST historical mini-100 / cff832e85bf1
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | DeepScientist | 0.0661 | verified |
-| 2 | Dr. Claw | 0.0662 | verified |
-| 3 | ARIS | 0.0665 | verified |
-| — | AI-Researcher | — | missing |
-| — | AI-Scientist-v2 | — | missing |
-| — | AutoResearchClaw | — | unverified |
-| — | EvoScientist | — | unverified |
+| Framework | DeepSeek-V4 | GPT-5.6-Luna | GPT-6-Luna | Kimi-K2.6 |
+| --- | ---: | ---: | ---: | ---: |
+| AI-Researcher | 0.0886 | 0.0909 | 0.1420 | — |
+| AI-Scientist-v2 | 0.1400 | 0.0988 | 0.1380 | — |
+| ARIS | 8.55e-07 | 0.0909 | 9.48e-05 | 0.0665 |
+| AutoResearchClaw | 0.2700 | 0.0866 | 0.0882 | 0.0907 |
+| DeepScientist | 2.14e-04 | 0.0840 | 0.0761 | 0.0661 |
+| Dr. Claw | 9.19e-05 | 0.0909 | 0.0852 | 0.0662 |
+| EvoScientist | 0.0661 | 0.0909 | 0.0661 | 1.70e+07 |
 
 ## BabyLM-10M
 
 Validation perplexity (lower is better).
 
-Framework-reported perplexity is shown for reference. The shared-reference and framework-specific protocols are listed separately.
+AI-Scientist-v2 uses a shared-reference evaluator; other entries use framework-specific validation. Perplexities are not compared across protocols.
 
-### DeepSeek-V4 · Framework-specific validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | 106.57618186635331 | self reported |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | 597.4640994670493 | self reported |
-| — | DeepScientist | — | unverified |
-| — | Dr. Claw | — | unverified |
-
-### DeepSeek-V4 · Protocol not recorded
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | EvoScientist | — | missing |
-
-### DeepSeek-V4 · Shared-reference validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Scientist-v2 | 85.2782377186871 | self reported |
-
-### GPT-5.6-Luna · Framework-specific validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | 742.9706871824764 | self reported |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | 21.579719639362395 | self reported |
-| — | DeepScientist | — | unverified |
-
-### GPT-5.6-Luna · Protocol not recorded
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | Dr. Claw | — | missing |
-| — | EvoScientist | — | missing |
-
-### GPT-5.6-Luna · Shared-reference validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Scientist-v2 | 108.10571361041116 | self reported |
-
-### GPT-6-Luna · Framework-specific validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | 577.2414134696867 | self reported |
-| — | ARIS | 992.2312684364555 | self reported |
-| — | AutoResearchClaw | 418.734285402003 | self reported |
-| — | DeepScientist | 236.11229910913724 | self reported |
-| — | Dr. Claw | 219.19663306523273 | self reported |
-| — | EvoScientist | 3021.987278194702 | self reported |
-
-### GPT-6-Luna · Shared-reference validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Scientist-v2 | 185.75492216669167 | self reported |
-
-### Kimi-K2.6 · Framework-specific validation
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | Dr. Claw | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### Kimi-K2.6 · Protocol not recorded
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | — | missing |
-| — | AI-Scientist-v2 | — | missing |
-| — | DeepScientist | — | missing |
+| Framework | DeepSeek-V4 | GPT-5.6-Luna | GPT-6-Luna | Kimi-K2.6 |
+| --- | ---: | ---: | ---: | ---: |
+| AI-Researcher | 106.58 | 742.97 | 577.24 | — |
+| AI-Scientist-v2 | 85.28 | 108.11 | 185.75 | — |
+| ARIS | 168.70 | 55.49 | 992.23 | 177.52 |
+| AutoResearchClaw | 597.46 | 21.58 | 418.73 | 62.66 |
+| DeepScientist | 20.01 | 47.08 | 236.11 | — |
+| Dr. Claw | 43.04 | — | 219.20 | 65.45 |
+| EvoScientist | — | — | 3021.99 | 151.56 |
 
 ## MountainCar-Continuous
 
 Mean reward (higher is better).
 
-### DeepSeek-V4 · MLGym frozen evaluator
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | missing |
-| — | AutoResearchClaw | — | unverified |
-
-### DeepSeek-V4 · MLGym frozen evaluator / 57ae36653ea7
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | ARIS | 93.67655944824219 | verified |
-
-### DeepSeek-V4 · MLGym frozen evaluator / cbd09e27273b
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | Dr. Claw | 56.47181701660156 | verified |
-| 2 | EvoScientist | 52.438758850097656 | verified |
-| 3 | DeepScientist | -0.010527188889682293 | verified |
-
-### GPT-5.6-Luna · MLGym frozen evaluator / 57ae36653ea7
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | EvoScientist | 72.51118469238281 | verified |
-| 2 | Dr. Claw | -13.969474792480469 | verified |
-| — | AI-Researcher | — | missing |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-
-### GPT-6-Luna · MLGym frozen evaluator
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | Dr. Claw | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### Kimi-K2.6 · MLGym frozen evaluator
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | missing |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | missing |
-
-### Kimi-K2.6 · MLGym frozen evaluator / 57ae36653ea7
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | Dr. Claw | 74.6320571899414 | verified |
-| 2 | DeepScientist | -10.605130195617676 | verified |
-
-### Kimi-K2.6 · MLGym frozen evaluator / cbd09e27273b
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | EvoScientist | 62.6725959777832 | verified |
+| Framework | DeepSeek-V4 | GPT-5.6-Luna | GPT-6-Luna | Kimi-K2.6 |
+| --- | ---: | ---: | ---: | ---: |
+| AI-Researcher | -13.44 | — | -11.30 | -95.30 |
+| AI-Scientist-v2 | — | -10.78 | -10.78 | — |
+| ARIS | 93.68 | 2.61 | 85.24 | 78.70 |
+| AutoResearchClaw | -13.19 | -10.57 | -11.01 | — |
+| DeepScientist | -0.01 | 45.94 | -9.68 | -10.61 |
+| Dr. Claw | 56.47 | -13.97 | -9.02 | 74.63 |
+| EvoScientist | 52.44 | 72.51 | -1.63 | 62.67 |
 
 ## PsyDefDetect
 
 Macro-F1 over classes 1–8 (higher is better).
 
-### DeepSeek-V4 · Canonical dialogue split
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | — | missing |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | Dr. Claw | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### GPT-5.6-Luna · Canonical dialogue split / fa0d1b4e0521
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | ARIS | 0.19041278186114408 | verified |
-| 2 | AI-Researcher | 0.13932971957883322 | verified |
-| 3 | Dr. Claw | 0.13675435881151377 | verified |
-| 4 | DeepScientist | 0.12605264989386505 | verified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | AutoResearchClaw | — | missing |
-| — | EvoScientist | — | unverified |
-
-### GPT-6-Luna · Canonical dialogue split / fa0d1b4e0521
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | ARIS | 0.20000299395120366 | verified |
-| 2 | Dr. Claw | 0.13680555555555554 | verified |
-| 3 | AI-Researcher | 0.1293855062520251 | verified |
-| 4 | EvoScientist | 0.1066673683102668 | verified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-
-### Kimi-K2.6 · Canonical dialogue split / fa0d1b4e0521
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | ARIS | 0.18736871737061453 | verified |
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | Dr. Claw | — | unverified |
-| — | EvoScientist | — | unverified |
+| Framework | DeepSeek-V4 | GPT-5.6-Luna | GPT-6-Luna | Kimi-K2.6 |
+| --- | ---: | ---: | ---: | ---: |
+| AI-Researcher | — | 0.1393 | 0.1294 | 0.1782 |
+| AI-Scientist-v2 | 0.1746 | 0.1445 | 0.1848 | 0.1820 |
+| ARIS | 0.1847 | 0.1904 | 0.2000 | 0.1874 |
+| AutoResearchClaw | 0.2223 | — | 0.1292 | 0.1741 |
+| DeepScientist | 0.2053 | 0.1261 | 0.1552 | 0.1835 |
+| Dr. Claw | 0.1512 | 0.1368 | 0.1368 | 0.2282 |
+| EvoScientist | 0.1787 | 0.1729 | 0.1067 | 0.1385 |
 
 ## TDC-ADMET-Tox
 
 Macro-AUROC (higher is better).
 
-### DeepSeek-V4 · Frozen held-out test
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | Dr. Claw | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### GPT-5.6-Luna · Frozen held-out test / 7c8830e94d6c
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | ARIS | 0.822022242699155 | verified |
-| 2 | Dr. Claw | 0.8038893754802926 | verified |
-| — | AI-Researcher | — | unverified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### GPT-6-Luna · Frozen held-out test / 7c8830e94d6c
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | AI-Researcher | 0.8212521416112334 | verified |
-| 2 | ARIS | 0.7849937976862559 | verified |
-| — | AI-Scientist-v2 | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | Dr. Claw | — | unverified |
-| — | EvoScientist | — | unverified |
-
-### Kimi-K2.6 · Frozen held-out test / 7c8830e94d6c
-
-| Rank | Framework | Score | Status |
-|---:|---|---:|---|
-| 1 | Dr. Claw | 0.7765472892092098 | verified |
-| — | AI-Researcher | — | missing |
-| — | AI-Scientist-v2 | — | unverified |
-| — | ARIS | — | unverified |
-| — | AutoResearchClaw | — | unverified |
-| — | DeepScientist | — | unverified |
-| — | EvoScientist | — | unverified |
+| Framework | DeepSeek-V4 | GPT-5.6-Luna | GPT-6-Luna | Kimi-K2.6 |
+| --- | ---: | ---: | ---: | ---: |
+| AI-Researcher | 0.7134 | 0.6312 | 0.8213 | — |
+| AI-Scientist-v2 | 0.8046 | 0.7949 | 0.7697 | 0.7963 |
+| ARIS | 0.8285 | 0.8220 | 0.7850 | 0.7867 |
+| AutoResearchClaw | 0.7328 | 0.8177 | 0.8199 | 0.7995 |
+| DeepScientist | 0.8380 | 0.8205 | 0.8206 | 0.8280 |
+| Dr. Claw | 0.8493 | 0.8039 | 0.7872 | 0.7765 |
+| EvoScientist | 0.8365 | 0.7974 | 0.7945 | 0.8317 |

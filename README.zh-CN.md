@@ -57,7 +57,7 @@
 
 - **[2026.11.26]** 为中英文榜单补充每个框架的六项过程评分。
 - **[2026.11.23]** 公开发布 Arena：五项任务、七个适配器、35 条路线，以及中英文榜单。
-- **[2026.10.30]** 冻结经过复核的榜单快照。
+- **[2026.10.30]** 冻结榜单使用的论文快照。
 - **[2026.10.22]** 发布 [`v0.2.3`](https://github.com/agentos-openlab/researchclaweval-arena/releases/tag/v0.2.3)，完成最后一轮评审修复。
 
 <a id="features"></a>
@@ -68,7 +68,7 @@
 - 35 条框架–任务路线。`arena.py` 准备数据集，为每项任务启动一个适配器，并为每个批次写出 `summary.json`。
 - 历史结果覆盖四个模型：DeepSeek-V4、GPT-5.6-Luna、GPT-6-Luna 和 Kimi-K2.6。
 - 评审模型还会给出六项过程评分：计划质量、计划与执行一致性、执行稳健性、观察利用、状态一致性、证据与结论闭合。
-- 历史结果在发布前经过复核。排名只在同一任务、同一模型和同一评测协议内比较，只有来源和评分都通过核验的记录才有名次。
+- 140 个历史评测单元：5 项任务 × 4 个模型 × 7 个框架，125 项有记录的成绩，按论文公布精度显示。
 - 示例适配器展示了每项任务需要的 `adapter.json`、Docker 镜像和启动命令。
 - 在本地运行时可使用自己的模型服务。凭据保存在本机 `.env`；试运行不需要 Docker、数据集或 API Key。
 
@@ -88,17 +88,18 @@
 <a id="leaderboard"></a>
 ## 📊 榜单
 
-榜单收录五项任务和四个模型的复核结果。排名只在同一任务、同一模型和同一评测协议内比较，不同任务的原始分不合并。BabyLM 的困惑度由框架自报，因此不参与排名。
+榜单展示论文快照中的固定设计：5 项任务、4 个模型、7 个框架，共 140 个单元。125 个单元有记录的成绩，15 个缺失。成绩按论文公布精度显示，不同任务之间不合并。BabyLM 使用不同的验证协议，困惑度不跨框架比较。
 
 | 资源 | 链接 |
 | --- | --- |
 | 完整榜单 | [中文](results/leaderboard.zh-CN.md) · [English](results/leaderboard.md) |
 | 完整 CSV | [leaderboard.csv](results/leaderboard.csv) |
+| 论文快照数据 | [website/data/runs.json](website/data/runs.json) |
 | 复核证据 | [historical-evidence.json](results/historical-evidence.json) |
-| 复核方法 | [results/README.md](results/README.md) |
+| 数据来源与说明 | [results/README.md](results/README.md) |
 | 交互式网站 | [agentos-openlab.github.io/researchclaweval-arena](https://agentos-openlab.github.io/researchclaweval-arena/zh/) |
 
-本地运行不会自动进入公开榜单。新记录发布前需要经过证据复核，标准和命令见 [results/README.md](results/README.md)。
+本地运行不会更新公开榜单或论文快照。数据来源和生成方式见 [results/README.md](results/README.md)。
 
 <a id="profiles"></a>
 ## 🧭 框架过程画像
@@ -208,7 +209,7 @@ researchclaweval-arena/
 - 想接入新框架，可以从[示例适配器](templates/example-adapter/)开始，然后提交 PR。
 - 有新结果时，请附上运行配置、模型配置和评分证据，便于他人复核。
 
-请阅读[贡献指南](CONTRIBUTING.md)和[结果复核要求](results/README.md#review-criteria)。安全问题请按[安全策略](SECURITY.md)报告。
+请阅读[贡献指南](CONTRIBUTING.md)和[结果说明](results/README.md)。安全问题请按[安全策略](SECURITY.md)报告。
 
 <a id="citation"></a>
 ## 📚 引用
