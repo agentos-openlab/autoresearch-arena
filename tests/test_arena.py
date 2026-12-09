@@ -70,6 +70,7 @@ class ArenaTests(unittest.TestCase):
             command = arena.docker_command("test", {"command": ["python", "run.py"]},
                 "arena:test", run / "adapter", run / "workspace", run / "input", run / "visible")
             self.assertIn("--cap-drop", command)
+            self.assertIn("DAC_READ_SEARCH", command)
             self.assertIn("OPENAI_API_KEY", command)
             self.assertFalse(any(arg.startswith("OPENAI_API_KEY=") for arg in command))
             self.assertTrue(any("target=/dataset,readonly" in arg for arg in command))

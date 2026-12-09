@@ -271,8 +271,11 @@ def mount(source: Path, target: str, *, readonly: bool) -> str:
 
 def docker_command(name: str, route: dict, image: str, adapter: Path, workspace: Path,
                    inputs: Path, dataset: Path) -> list[str]:
+    # Bind-mounted checkout files can be owner-only when the caller uses a
+    # restrictive umask. DAC_READ_SEARCH lets the sandbox read those mounts
+    # without granting write access or changing the host files.
     command = ["docker", "run", "--rm", "--name", name, "--init", "--cap-drop", "ALL",
-               "--security-opt", "no-new-privileges", "--workdir", "/workspace",
+               "--cap-add", "DAC_READ_SEARCH", "--security-opt", "no-new-privileges", "--workdir", "/workspace",
                "--mount", mount(workspace, "/workspace", readonly=False),
                "--mount", mount(inputs, "/input", readonly=True),
                "--mount", mount(dataset, "/dataset", readonly=True),
