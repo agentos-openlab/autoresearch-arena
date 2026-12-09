@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.10395">Paper</a> ·
   <a href="https://agentos-openlab.github.io/researchclaweval-arena/">Website</a> ·
   <a href="results/leaderboard.md">Leaderboard</a> ·
   <a href="docs/participant_quickstart.md">Quick start</a> ·
@@ -16,8 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/agentos-openlab/researchclaweval-arena/issues"><img src="https://img.shields.io/github/issues/agentos-openlab/researchclaweval-arena?style=flat-square" alt="GitHub issues"></a>
-  <a href="https://github.com/agentos-openlab/researchclaweval-arena/pulls"><img src="https://img.shields.io/github/issues-pr/agentos-openlab/researchclaweval-arena?style=flat-square" alt="GitHub pull requests"></a>
+  <a href="https://arxiv.org/abs/2612.10395"><img src="https://img.shields.io/badge/arXiv-2612.10395-b31b1b?style=flat-square" alt="arXiv 2612.10395"></a>
   <a href="#tasks"><img src="https://img.shields.io/badge/tasks-5-blueviolet?style=flat-square" alt="5 tasks"></a>
   <a href="#framework-adapters"><img src="https://img.shields.io/badge/adapters-7-orange?style=flat-square" alt="7 adapters"></a>
   <a href="#leaderboard"><img src="https://img.shields.io/badge/models-4-teal?style=flat-square" alt="4 evaluated models"></a>
@@ -214,15 +214,15 @@ Read the [contribution guide](CONTRIBUTING.md) and the [results documentation](r
 <a id="citation"></a>
 ## 📚 Citation
 
-If you use ResearchClawEval Arena in your research, please cite the evaluation suite.
+If you use ResearchClawEval Arena in your research, please cite the paper.
 
 ```bibtex
-@misc{researchclawevalarena2026,
-  title        = {ResearchClawEval Arena — Evaluation Suite for Research-Agent Frameworks},
-  author       = {{ResearchClawEval Arena contributors}},
-  year         = {2026},
-  howpublished = {\url{https://github.com/agentos-openlab/researchclaweval-arena}},
-  note         = {See CITATION.cff for the machine-readable record}
+@article{he2026autoresearcharena,
+  title   = {AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents},
+  author  = {He, Jianbiao and Wang, Dawei and Yang, Ruofeng and Hu, Haoyuan and Wang, Mengru and Bai, Haifeng and Yang, Lei and Yang, Linyi},
+  journal = {arXiv preprint arXiv:2612.10395},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.10395}
 }
 ```
 

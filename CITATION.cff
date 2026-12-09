@@ -1,19 +1,40 @@
 cff-version: 1.2.0
-message: "If you use this evaluation suite in research, please cite it."
-title: "ResearchClawEval Arena — Evaluation Suite for Research-Agent Frameworks"
+message: "If you use AutoResearch Arena or ResearchClawEval Arena in research, please cite the paper."
+title: "AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents"
 abstract: >-
-  Public evaluation protocol for research-agent frameworks on three real
-  scientific tasks (TDC-ADMET-Tox, PsyDefDetect, ARC-WBE-2026): frozen task
-  contracts, official-scorer glue, dataset setup with sha256 verification,
-  submission templates, and a long-term community-leaderboard metric system.
-  No datasets are redistributed; no results are published with the protocol.
+  AutoResearch Arena benchmarks end-to-end computational research using shared
+  task specifications and adapters that preserve each agent framework's native
+  workflow. It reports final-artifact scores, trajectories from logged
+  measurements, and six-dimensional process assessments grounded in plans,
+  experiment traces, reports, and execution logs.
 authors:
-  - name: ResearchClawEval Arena contributors
+  - family-names: He
+    given-names: Jianbiao
+  - family-names: Wang
+    given-names: Dawei
+  - family-names: Yang
+    given-names: Ruofeng
+  - family-names: Hu
+    given-names: Haoyuan
+  - family-names: Wang
+    given-names: Mengru
+  - family-names: Bai
+    given-names: Haifeng
+  - family-names: Yang
+    given-names: Lei
+  - family-names: Yang
+    given-names: Linyi
 keywords:
   - research-agent
   - evaluation
   - benchmark
-  - shared task
+  - evidence-linked
   - LLM judge
-date-released: "2026-10-20"
+date-released: "2026-12-07"
+url: "https://arxiv.org/abs/2612.10395"
+repository-code: "https://github.com/agentos-openlab/researchclaweval-arena"
+identifiers:
+  - type: other
+    value: "arXiv:2612.10395"
+    description: "arXiv preprint"
 license: MIT
