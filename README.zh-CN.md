@@ -1,60 +1,235 @@
-# ResearchClawEval Arena
+<h1 align="center">ResearchClawEval Arena</h1>
 
-ResearchClawEval Arena 是面向科研 Agent 的开源基准。仓库提供五项公开任务和七个框架的启动配置，欢迎复现已有结果，也欢迎接入自己的框架。
+<p align="center"><b>面向科研 Agent 框架的公开基准。</b></p>
 
-[English](README.md) · [历史榜单](results/leaderboard.zh-CN.md) · [快速开始](docs/participant_quickstart.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
+<p align="center">
+  基准包含七个框架和五项公开任务，历史结果覆盖四个模型。你可以复现已有结果，也可以接入自己的框架。
+</p>
 
-[![七个框架的历史过程评分雷达图](assets/leaderboard-snapshot.svg)](results/leaderboard.zh-CN.md)
+<p align="center">
+  <a href="https://agentos-openlab.github.io/researchclaweval-arena/zh/">基准网站</a> ·
+  <a href="results/leaderboard.zh-CN.md">历史榜单</a> ·
+  <a href="docs/participant_quickstart.zh-CN.md">快速开始</a> ·
+  <a href="docs/rules.md">比赛规则</a> ·
+  <a href="CONTRIBUTING.md">参与贡献</a> ·
+  <a href="README.md">English</a>
+</p>
 
-雷达图展示评审模型给出的六项科研过程评分。各任务的成绩和名次见下表。
+<p align="center">
+  <a href="https://github.com/agentos-openlab/researchclaweval-arena/issues"><img src="https://img.shields.io/github/issues/agentos-openlab/researchclaweval-arena?style=flat-square" alt="GitHub issues"></a>
+  <a href="https://github.com/agentos-openlab/researchclaweval-arena/pulls"><img src="https://img.shields.io/github/issues-pr/agentos-openlab/researchclaweval-arena?style=flat-square" alt="GitHub pull requests"></a>
+  <a href="#tasks"><img src="https://img.shields.io/badge/tasks-5-blueviolet?style=flat-square" alt="5 项任务"></a>
+  <a href="#framework-adapters"><img src="https://img.shields.io/badge/adapters-7-orange?style=flat-square" alt="7 个适配器"></a>
+  <a href="#leaderboard"><img src="https://img.shields.io/badge/models-4-teal?style=flat-square" alt="4 个评测模型"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT 许可"></a>
+  <a href="THIRD_PARTY_NOTICES.md"><img src="https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey?style=flat-square" alt="文档 CC BY 4.0"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python 3.10+"></a>
+</p>
 
-## 任务与成绩
+---
 
-| 任务 | 主要指标 | 历史成绩 |
-| --- | --- | --- |
-| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | 调整后的末层得分 ↓ | [查看成绩](results/leaderboard.zh-CN.md#arc-wbe-2026) |
-| [BabyLM-10M](contracts/babylm_contract.md) | 验证集困惑度 ↓ | [查看成绩](results/leaderboard.zh-CN.md#babylm-10m) |
-| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | 平均奖励 ↑ | [查看成绩](results/leaderboard.zh-CN.md#mountaincar-continuous) |
-| [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [查看成绩](results/leaderboard.zh-CN.md#psydefdetect) |
-| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Macro-AUROC ↑ | [查看成绩](results/leaderboard.zh-CN.md#tdc-admet-tox) |
+<p align="center">
+  <a href="results/leaderboard.zh-CN.md">
+    <img src="assets/leaderboard-snapshot.svg" alt="七个科研 Agent 框架的六维科研过程评分画像" width="100%">
+  </a>
+</p>
+<p align="center"><sub>七个科研 Agent 框架的历史过程评分。点击图表查看完整榜单。</sub></p>
 
-历史榜单按任务、模型和评测协议分别排名，只有通过复核的成绩有名次。BabyLM 的困惑度由框架报告，单独列出。[下载完整 CSV](results/leaderboard.csv) · [结果复核方法](results/README.md) · [基准网站](https://agentos-openlab.github.io/researchclaweval-arena/zh/)
+<details>
+<summary><b>目录</b> 📖</summary>
 
-## 本地运行
+- [📰 动态](#news)
+- [✨ 特性](#features)
+- [🧪 任务](#tasks)
+- [📊 榜单](#leaderboard)
+- [🧭 框架过程画像](#profiles)
+- [🚀 快速开始](#quick-start)
+- [🧩 接入自己的框架](#add-your-framework)
+- [📁 仓库结构](#repository-layout)
+- [🤝 参与贡献](#contributing)
+- [📚 引用](#citation)
+- [📄 许可](#license)
 
-在仓库根目录用 Python 3.10 或更新版本查看任务和框架。加上 `--dry-run` 只查看本批次会运行哪些组合，无需 Docker、数据集或 API 配置。
+</details>
+
+<a id="news"></a>
+## 📰 动态
+
+- **[2026.11.26]** 为中英文榜单补充每个框架的六项过程评分。
+- **[2026.11.23]** 公开发布 Arena：五项任务、七个适配器、35 条路线，以及中英文榜单。
+- **[2026.10.30]** 冻结经过复核的榜单快照。
+- **[2026.10.22]** 发布 [`v0.2.3`](https://github.com/agentos-openlab/researchclaweval-arena/releases/tag/v0.2.3)，完成最后一轮评审修复。
+
+<a id="features"></a>
+## ✨ 特性
+
+- 五项任务，每项都有冻结的契约、经过 SHA-256 校验的数据集、运行预算和官方评分器。
+- 七个框架适配器：AI-Researcher、AI-Scientist-v2、ARIS、AutoResearchClaw、DeepScientist、Dr. Claw 和 EvoScientist。每个框架在独立的 Docker 容器中按自己的流程运行。
+- 35 条框架–任务路线。`arena.py` 准备数据集，为每项任务启动一个适配器，并为每个批次写出 `summary.json`。
+- 历史结果覆盖四个模型：DeepSeek-V4、GPT-5.6-Luna、GPT-6-Luna 和 Kimi-K2.6。
+- 评审模型还会给出六项过程评分：计划质量、计划与执行一致性、执行稳健性、观察利用、状态一致性、证据与结论闭合。
+- 历史结果在发布前经过复核。排名只在同一任务、同一模型和同一评测协议内比较，只有来源和评分都通过核验的记录才有名次。
+- 示例适配器展示了每项任务需要的 `adapter.json`、Docker 镜像和启动命令。
+- 在本地运行时可使用自己的模型服务。凭据保存在本机 `.env`；试运行不需要 Docker、数据集或 API Key。
+
+<a id="tasks"></a>
+## 🧪 任务
+
+| 任务 | 评测内容 | 主要指标 | 方向 | 历史成绩 |
+| --- | --- | --- | :---: | --- |
+| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | 从 MLP 权重估计各层平均激活值 | 调整后的末层得分 | 越低越好 ↓ | [查看](results/leaderboard.zh-CN.md#arc-wbe-2026) |
+| [BabyLM-10M](contracts/babylm_contract.md) | 在 BabyLM 2026 Strict-Small 语料上训练小语言模型 | 词级验证集困惑度 | 越低越好 ↓ | [查看](results/leaderboard.zh-CN.md#babylm-10m) |
+| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | 提升连续控制智能体在 MountainCar 上的平均奖励 | 平均奖励 | 越高越好 ↑ | [查看](results/leaderboard.zh-CN.md#mountaincar-continuous) |
+| [PsyDefDetect](contracts/psydefdetect_contract.md) | 在支持性对话中识别九类心理防御机制 | Macro-F1 | 越高越好 ↑ | [查看](results/leaderboard.zh-CN.md#psydefdetect) |
+| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | 根据分子数据预测 AMES、hERG 和 DILI 毒性 | 三个端点 AUROC 的均值 | 越高越好 ↑ | [查看](results/leaderboard.zh-CN.md#tdc-admet-tox) |
+
+第一列的任务链接指向对应任务契约，包含数据边界、数据切分、必需产物和运行预算。
+
+<a id="leaderboard"></a>
+## 📊 榜单
+
+榜单收录五项任务和四个模型的复核结果。排名只在同一任务、同一模型和同一评测协议内比较，不同任务的原始分不合并。BabyLM 的困惑度由框架自报，因此不参与排名。
+
+| 资源 | 链接 |
+| --- | --- |
+| 完整榜单 | [中文](results/leaderboard.zh-CN.md) · [English](results/leaderboard.md) |
+| 完整 CSV | [leaderboard.csv](results/leaderboard.csv) |
+| 复核证据 | [historical-evidence.json](results/historical-evidence.json) |
+| 复核方法 | [results/README.md](results/README.md) |
+| 交互式网站 | [agentos-openlab.github.io/researchclaweval-arena](https://agentos-openlab.github.io/researchclaweval-arena/zh/) |
+
+本地运行不会自动进入公开榜单。新记录发布前需要经过证据复核，标准和命令见 [results/README.md](results/README.md)。
+
+<a id="profiles"></a>
+## 🧭 框架过程画像
+
+<p align="center">
+  <a href="results/leaderboard.zh-CN.md">
+    <img src="assets/framework-radar-cards.svg" alt="七个框架各自的六维雷达图，统一使用 0–1 刻度" width="100%">
+  </a>
+</p>
+<p align="center"><sub>每张卡片展示评审模型给出的六项过程评分，统一使用 0–1 刻度：计划质量、计划与执行一致性、执行稳健性、观察利用、状态一致性、证据与结论闭合。过程画像描述的是科研过程，不构成框架的综合排名。</sub></p>
+
+<a id="framework-adapters"></a>
+### 框架适配器
+
+内置适配器：[AI-Researcher](adapters/ai-researcher/) · [AI-Scientist-v2](adapters/ai-scientist-v2/) · [ARIS](adapters/aris/) · [AutoResearchClaw](adapters/autoresearchclaw/) · [DeepScientist](adapters/deepscientist/) · [Dr. Claw](adapters/dr-claw/) · [EvoScientist](adapters/evoscientist/)。所有路线在完成一次全新的端到端运行和产物复核前都标记为 `experimental`。模型和平台要求见[适配器说明](adapters/README.md)。
+
+<a id="quick-start"></a>
+## 🚀 快速开始
+
+### 环境要求
+
+- Python **3.10+**
+- 实际运行需要 **Docker**（试运行不需要 Docker 或数据集）
+- 与所运行适配器兼容的模型 API；凭据只保存在本机 `.env`
+
+### 1. 查看可用路线
 
 ```bash
+git clone https://github.com/agentos-openlab/researchclaweval-arena.git
+cd researchclaweval-arena
+
 python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
 ```
 
-实际运行需要 Docker。若框架需要调用模型，将 [`.env.example`](.env.example) 复制为 `.env`，填入你选择的兼容服务地址、API Key 和模型名。可以先跑一项任务、一个框架。
+`list` 会列出可用任务、适配器和路线状态。试运行只打印 35 组框架–任务组合，不启动容器。
+
+### 2. 配置模型服务
+
+```bash
+cp .env.example .env
+# 在 .env 中填写服务地址、API Key 和模型名
+```
+
+只有需要调用模型的适配器才需要这些配置。仓库不指定服务商，也不保存凭据。
+
+### 3. 运行一条路线
 
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --framework autoresearchclaw
 ```
 
-把 `--framework` 改为 `all`，即可在同一任务上运行全部内置框架。两个参数都设为 `all` 时，按顺序运行 35 组组合。运行器会为所选任务准备数据，并在 `runs/` 下为每个批次生成 `summary.json`。
+运行器会准备所选任务的数据集，并在批次结束后写出 `runs/<batch>/summary.json`。
 
-内置框架包括 AI-Researcher、AI-Scientist-v2、ARIS、AutoResearchClaw、DeepScientist、Dr. Claw 和 EvoScientist。标为 `experimental` 的组合仍待公开端到端验证。模型和平台要求见[适配器说明](adapters/README.md)。
+### 4. 运行更多路线
 
-## 接入自己的框架
+```bash
+# 在同一任务上运行全部七个适配器
+python3 scripts/arena.py run --topic psydefdetect --framework all
 
-复制[示例适配器](templates/example-adapter/)，在 `adapter.json` 中固定上游代码版本，为支持的任务填写 Docker 镜像和框架的原生启动命令。
+# 按顺序运行完整的 35 条路线
+python3 scripts/arena.py run --topic all --framework all
+```
+
+标为 `experimental` 的路线仍待公开端到端验证。各框架的模型与平台要求见[适配器说明](adapters/README.md)；完整流程见[参与者快速开始](docs/participant_quickstart.zh-CN.md)。
+
+<a id="add-your-framework"></a>
+## 🧩 接入自己的框架
+
+1. 复制[示例适配器](templates/example-adapter/)。
+2. 在 `adapter.json` 中固定上游版本。
+3. 为每个支持的任务声明 Docker 镜像和原生启动命令。
+4. 在本地验证适配器。
 
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 ```
 
-清单字段和产物要求见[添加适配器](docs/participant_quickstart.zh-CN.md#添加适配器)。
+清单字段和产物要求见[添加适配器](docs/participant_quickstart.zh-CN.md#添加适配器)。构建前想讨论框架，可以使用 [new-adapter 模板](.github/ISSUE_TEMPLATE/new-adapter.yml) 开 Issue。
 
-## 各框架的过程评分
+<a id="repository-layout"></a>
+## 📁 仓库结构
 
-[![七个框架各自的六维雷达图，统一使用 0–1 刻度](assets/framework-radar-cards.svg)](results/leaderboard.zh-CN.md)
+```text
+researchclaweval-arena/
+├── adapters/        # 七个框架适配器：Dockerfile、adapter.json、launch.py
+├── configs/         # 模型服务配置示例
+├── contracts/       # 冻结的任务契约：数据边界、指标、预算
+├── docs/            # 快速开始、规则、指标体系、FAQ、验证语义
+├── judge/           # 六维轨迹与报告评审器
+├── results/         # 复核后的榜单、CSV、证据数据
+├── schemas/         # 适配器、任务和运行的 JSON Schema
+├── scoring/         # 任务评分器和官方指标适配
+├── scripts/         # arena.py 运行器与数据集准备脚本
+├── splits/          # 规范化的评测切分
+├── templates/       # 示例适配器和提交模板
+├── tests/           # 单元与端到端测试
+└── website/         # 中英双语历史榜单网站（GitHub Pages）
+```
 
-## 社区贡献
+<a id="contributing"></a>
+## 🤝 参与贡献
 
-复现遇到问题或想提议新任务，可以开 Issue。适配器、任务、评分器和文档都欢迎提交 PR。分享运行结果时，请附上运行配置和评分证据，便于他人复核。[贡献指南](CONTRIBUTING.md) · [结果复核要求](results/README.md#review-criteria)
+适配器、任务、评分器和文档都欢迎提交。
 
-代码采用 MIT 许可，文档采用 CC BY 4.0。见[第三方许可声明](THIRD_PARTY_NOTICES.md)。
+- 复现遇到问题时，开 Issue 并附上命令、批次 summary 和日志。
+- 想接入新框架，可以从[示例适配器](templates/example-adapter/)开始，然后提交 PR。
+- 有新结果时，请附上运行配置、模型配置和评分证据，便于他人复核。
+
+请阅读[贡献指南](CONTRIBUTING.md)和[结果复核要求](results/README.md#review-criteria)。安全问题请按[安全策略](SECURITY.md)报告。
+
+<a id="citation"></a>
+## 📚 引用
+
+如果 ResearchClawEval Arena 对你的研究有帮助，请引用本评测套件。
+
+```bibtex
+@misc{researchclawevalarena2026,
+  title        = {ResearchClawEval Arena — Evaluation Suite for Research-Agent Frameworks},
+  author       = {{ResearchClawEval Arena contributors}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/agentos-openlab/researchclaweval-arena}},
+  note         = {机器可读记录见 CITATION.cff}
+}
+```
+
+引用信息也可以从 [CITATION.cff](CITATION.cff) 获取。
+
+<a id="license"></a>
+## 📄 许可
+
+- 代码：[MIT](LICENSE)
+- 文档：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 第三方组件：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
