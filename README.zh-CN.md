@@ -95,7 +95,7 @@ AutoResearch Arena 通过以下方式实现证据关联评测：
 
 <p align="center">
   <a href="results/leaderboard.zh-CN.md">
-    <img src="assets/process-profiles.png" alt="七个框架各自的六维雷达图，统一使用 0–1 刻度" width="100%">
+    <img src="assets/process-profiles.svg" alt="七个框架各自的六维雷达图，统一使用 0–1 刻度" width="100%">
   </a>
 </p>
 
