@@ -3,10 +3,6 @@
 <p align="center"><b>An Evidence-Linked Benchmark for Auto-research Agents</b></p>
 
 <p align="center">
-  AutoResearch Arena benchmarks end-to-end computational research with shared task specifications and adapters that preserve each framework's native workflow. It reports final-artifact scores, logged trajectories, and six-dimensional process assessments across seven frameworks, five tasks, and four models.
-</p>
-
-<p align="center">
   <a href="https://arxiv.org/abs/2612.10395">Paper</a> ·
   <a href="https://agentos-openlab.github.io/autoresearch-arena/">Website</a> ·
   <a href="results/leaderboard.md">Leaderboard</a> ·
@@ -26,25 +22,36 @@
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python 3.10+"></a>
 </p>
 
----
+**AutoResearch Arena** is an open-source benchmark for evaluating the outcomes and processes of autonomous research agents.
+
+This repository accompanies the paper [**AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents**](https://arxiv.org/abs/2612.10395).
+
+<a id="features"></a>
+
+AutoResearch Arena preserves native research workflows with:
+
+- **Native framework execution**: Retain each framework's own planning, experimentation, comparison, and delivery workflow.
+- **Versioned evaluation conditions**: Record task, model, framework, and campaign configurations to make evaluation settings explicit.
+
+AutoResearch Arena enables evidence-linked evaluation through:
+
+- **Shared evidence records**: Connect research plans, experiment traces, reports, and execution logs to their source records.
+- **Outcome and process assessment**: Evaluate final task outcomes, numerical progress trajectories, and six dimensions of research behavior.
+- **Reliability audits**: Examine source evidence, sensitivity to recording choices, and agreement between judges to characterize evaluation limits.
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395">
     <img src="assets/autoresearch-arena-overview.png" alt="AutoResearch Arena compared with existing benchmarks: native research workflow, captured process evidence, outcome and process measurements, and reliability audits" width="100%">
   </a>
 </p>
-<p align="center"><sub>Figure 1. Existing benchmarks isolate the agent loop; AutoResearch Arena preserves each framework's native workflow while recording evidence-linked outcomes, trajectories, process annotations, and reliability audits. From the <a href="https://arxiv.org/abs/2612.10395">paper</a>.</sub></p>
 
 <details>
 <summary><b>Table of contents</b> 📖</summary>
 
 - [📰 News](#news)
-- [✨ Features](#features)
-- [🧪 Tasks](#tasks)
-- [📊 Leaderboard](#leaderboard)
-- [🧭 Framework process profiles](#profiles)
 - [🚀 Quick start](#quick-start)
 - [🧩 Add your framework](#add-your-framework)
+- [📊 Results](#results)
 - [📁 Repository layout](#repository-layout)
 - [🤝 Contributing](#contributing)
 - [📚 Citation](#citation)
@@ -60,62 +67,6 @@
 - **[2026.10.30]** Froze the paper snapshot used by the leaderboard.
 - **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) with the final review fixes.
 
-<a id="features"></a>
-## ✨ Features
-
-- Five tasks, each with a frozen contract, SHA-256-verified datasets, an execution budget, and an official scorer.
-- Seven framework adapters: AI-Researcher, AI-Scientist-v2, ARIS, AutoResearchClaw, DeepScientist, Dr. Claw, and EvoScientist. Each runs through its own workflow in an isolated Docker container.
-- 35 framework–task routes. `arena.py` prepares the datasets, launches one adapter per task, and writes a `summary.json` for each batch.
-- Four models in the historical results: DeepSeek-V4, GPT-5.6-Luna, GPT-6-Luna, and Kimi-K2.6.
-- Six process scores from a judge, alongside the task metrics: plan quality, plan–execution alignment, execution robustness, observation use, state consistency, and evidence–conclusion closure.
-- A 140-cell historical matrix: five tasks × four models × seven frameworks, with 125 recorded scores at the paper's published precision.
-- An example adapter for new frameworks, showing the `adapter.json`, Docker image, and launch command each task needs.
-- Local runs with your own model provider. Credentials stay in your `.env`; a dry run needs no Docker, datasets, or API key.
-
-<a id="tasks"></a>
-## 🧪 Tasks
-
-| Task | What it measures | Metric | Direction | Results |
-| --- | --- | --- | :---: | --- |
-| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | Estimate per-layer mean activations of MLPs from their weights | Adjusted final-layer score | Lower ↓ | [View](results/leaderboard.md#arc-wbe-2026) |
-| [BabyLM-10M](contracts/babylm_contract.md) | Train a small language model on the BabyLM 2026 Strict-Small corpus | Word-level validation perplexity | Lower ↓ | [View](results/leaderboard.md#babylm-10m) |
-| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | Improve a continuous-control agent on MountainCar | Mean reward | Higher ↑ | [View](results/leaderboard.md#mountaincar-continuous) |
-| [PsyDefDetect](contracts/psydefdetect_contract.md) | Detect nine levels of psychological defense mechanisms in supportive conversations | Macro-F1 | Higher ↑ | [View](results/leaderboard.md#psydefdetect) |
-| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Predict AMES, hERG, and DILI toxicity from molecular data | Mean of three endpoint AUROCs | Higher ↑ | [View](results/leaderboard.md#tdc-admet-tox) |
-
-Each link in the first column opens the task contract with its data boundary, splits, required outputs, and execution budget.
-
-<a id="leaderboard"></a>
-## 📊 Leaderboard
-
-The leaderboard shows the paper snapshot's fixed design: five tasks, four models, and seven frameworks, for 140 cells. 125 cells have a recorded score and 15 are missing. Scores are shown at the paper's published precision and are not combined across tasks. BabyLM perplexities use different validation protocols and are not compared across frameworks.
-
-| Resource | Link |
-| --- | --- |
-| Full tables | [English](results/leaderboard.md) · [中文](results/leaderboard.zh-CN.md) |
-| Complete CSV | [leaderboard.csv](results/leaderboard.csv) |
-| Paper snapshot data | [website/data/runs.json](website/data/runs.json) |
-| Reviewed evidence | [historical-evidence.json](results/historical-evidence.json) |
-| Data sources and method | [results/README.md](results/README.md) |
-| Interactive website | [agentos-openlab.github.io/autoresearch-arena](https://agentos-openlab.github.io/autoresearch-arena/) |
-
-Local runs do not update the published tables or the paper snapshot. The data sources and renderer are documented in [results/README.md](results/README.md).
-
-<a id="profiles"></a>
-## 🧭 Framework process profiles
-
-<p align="center">
-  <a href="results/leaderboard.md">
-    <img src="assets/framework-radar-cards.svg" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
-  </a>
-</p>
-<p align="center"><sub>Each card shows six process scores from the judge on the same 0–1 scale: plan quality, plan–execution alignment, execution robustness, observation use, state consistency, and evidence–conclusion closure. The profiles describe the research process and do not rank the frameworks overall.</sub></p>
-
-<a id="framework-adapters"></a>
-### Framework adapters
-
-Included adapters: [AI-Researcher](adapters/ai-researcher/) · [AI-Scientist-v2](adapters/ai-scientist-v2/) · [ARIS](adapters/aris/) · [AutoResearchClaw](adapters/autoresearchclaw/) · [DeepScientist](adapters/deepscientist/) · [Dr. Claw](adapters/dr-claw/) · [EvoScientist](adapters/evoscientist/). Every route is `experimental` until it completes a fresh end-to-end run and artifact review. See the [adapter notes](adapters/README.md) for model and platform requirements.
-
 <a id="quick-start"></a>
 ## 🚀 Quick start
 
@@ -124,6 +75,8 @@ Included adapters: [AI-Researcher](adapters/ai-researcher/) · [AI-Scientist-v2]
 - Python **3.10+**
 - **Docker** for real runs (dry runs need neither Docker nor datasets)
 - A model API compatible with the adapters you run; credentials stay in your local `.env`
+
+Built-in routes are currently `experimental`; check the [adapter notes](adapters/README.md) for model compatibility, platform requirements, and verification status before running.
 
 ### 1. Check the available routes
 
@@ -148,6 +101,8 @@ Only adapters that call a model need these values. The repository does not choos
 
 ### 3. Run one route
 
+For example, run AutoResearchClaw on [PsyDefDetect](contracts/psydefdetect_contract.md), a psychological defense classification task:
+
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --framework autoresearchclaw
 ```
@@ -164,10 +119,14 @@ python3 scripts/arena.py run --topic psydefdetect --framework all
 python3 scripts/arena.py run --topic all --framework all
 ```
 
-Routes marked `experimental` await public end-to-end verification. Framework-specific requirements are listed in the [adapter notes](adapters/README.md); the full walkthrough is in the [participant quickstart](docs/participant_quickstart.md).
+See the [participant quickstart](docs/participant_quickstart.md) for the full walkthrough and output details.
 
 <a id="add-your-framework"></a>
 ## 🧩 Add your framework
+
+<a id="framework-adapters"></a>
+
+An adapter connects your framework's native launch command and task outputs to the Arena runner. Refer to the [built-in adapters](adapters/) and start with the example below.
 
 1. Copy the [example adapter](templates/example-adapter/).
 2. Pin the upstream revision in `adapter.json`.
@@ -179,6 +138,42 @@ python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 ```
 
 Required fields and output checks are documented in [Add an adapter](docs/participant_quickstart.md#add-an-adapter). To discuss a framework before building, open an issue with the [new-adapter template](.github/ISSUE_TEMPLATE/new-adapter.yml).
+
+<a id="results"></a>
+<a id="leaderboard"></a>
+## 📊 Results
+
+The historical paper snapshot covers **7 frameworks × 5 tasks × 4 model configurations**: 125 recorded scores and 15 missing entries across 140 evaluation conditions. Local runs do not automatically update these results.
+
+**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
+
+[Full leaderboard](results/leaderboard.md) · [Interactive website](https://agentos-openlab.github.io/autoresearch-arena/) · [Download CSV](results/leaderboard.csv) · [Data sources and review notes](results/README.md)
+
+<a id="tasks"></a>
+### Tasks and historical scores
+
+| Task | Primary metric | Results |
+| --- | --- | --- |
+| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | Adjusted final-layer score ↓ | [View](results/leaderboard.md#arc-wbe-2026) |
+| [BabyLM-10M](contracts/babylm_contract.md) | Word-level validation perplexity ↓ | [View](results/leaderboard.md#babylm-10m) |
+| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | Mean reward ↑ | [View](results/leaderboard.md#mountaincar-continuous) |
+| [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [View](results/leaderboard.md#psydefdetect) |
+| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Mean of three endpoint AUROCs ↑ | [View](results/leaderboard.md#tdc-admet-tox) |
+
+Task names link to contracts with data requirements, required outputs, and execution budgets. Historical model configurations are DeepSeek-V4, GPT-5.6-Luna, GPT-6-Luna, and Kimi-K2.6.
+
+Scores use the paper's published precision and are comparable only within the same task, model, and evaluation protocol; no cross-task total is computed. BabyLM perplexities use different validation protocols and are not compared across frameworks.
+
+<a id="profiles"></a>
+### Framework process profiles
+
+The six-dimensional profiles summarize judge scores on the same 10 task–model conditions for each framework. They describe the research process and do not form an overall ranking.
+
+<p align="center">
+  <a href="results/leaderboard.md">
+    <img src="assets/process-profiles.png" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
+  </a>
+</p>
 
 <a id="repository-layout"></a>
 ## 📁 Repository layout
