@@ -141,7 +141,7 @@ is_historical_model_file() {
   case "$1" in
     results/historical-evidence.json|results/leaderboard.csv|results/leaderboard.md|results/leaderboard.zh-CN.md|assets/leaderboard-snapshot.svg|assets/framework-radar-cards.svg|\
     website/data/*.json|website/components/leaderboard*.tsx|website/lib/data.ts|\
-    website/scripts/*.mjs) return 0 ;;
+    website/scripts/*.mjs|scripts/render_leaderboard.py) return 0 ;;
   esac
   return 1
 }
@@ -213,6 +213,13 @@ found_ds=$(list_files | while IFS= read -r f; do
     docs/participant_quickstart.md|docs/participant_quickstart.zh-CN.md|docs/rules.md)
       # Accept the exact inline identifier in a single paragraph of prose.
       # A shorter fence inside a longer code block does not close it.
+      source_file="$f"
+      if [[ "$rel" == "README.md" || "$rel" == "README.zh-CN.md" ]]; then
+        # These public summaries may carry the reviewed historical label.
+        # Strip that exact token before applying the self-test rule.
+        source_file=$(mktemp)
+        sed 's/DeepSeek-V4//g' "$f" > "$source_file"
+      fi
       if awk '
         function standalone_recommendation(line, parts) {
           return line ~ /^[^[:blank:]`>]/ && split(line, parts, "`") == 3 &&
@@ -250,9 +257,10 @@ found_ds=$(list_files | while IFS= read -r f; do
           previous_blank = blank
         }
         END { exit !found }
-      ' "$f"; then
+      ' "$source_file"; then
         echo "  $rel"
       fi
+      [[ "$source_file" == "$f" ]] || rm -f "$source_file"
       ;;
     *)
       if grep -qiF 'deepseek' "$f" 2>/dev/null; then echo "  $rel"; fi
