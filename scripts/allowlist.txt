@@ -11,8 +11,6 @@ LICENSE
 NOTICE.md
 README.md
 README.zh-CN.md
-README_back.md
-README_back.zh-CN.md
 SECURITY.md
 THIRD_PARTY_NOTICES.md
 adapters/README.md
