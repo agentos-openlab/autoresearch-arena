@@ -11,6 +11,8 @@ LICENSE
 NOTICE.md
 README.md
 README.zh-CN.md
+README_back.md
+README_back.zh-CN.md
 SECURITY.md
 THIRD_PARTY_NOTICES.md
 adapters/README.md
@@ -36,6 +38,7 @@ adapters/dr-claw/openai-terminal.patch
 adapters/evoscientist/Dockerfile
 adapters/evoscientist/adapter.json
 adapters/evoscientist/launch.py
+assets/autoresearch-arena-overview.png
 assets/leaderboard-snapshot.svg
 assets/framework-radar-cards.svg
 assets/process-profiles.png
