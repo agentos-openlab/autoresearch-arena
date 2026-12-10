@@ -41,7 +41,6 @@
     <img src="assets/autoresearch-arena-overview.png" alt="基准控制的 Agent 循环与 AutoResearch Arena 的对比：版本化条件初始化原生科研流程；计划、轨迹、报告和日志成为可追溯证据；结果、数值轨迹和六个过程维度接受辅助可靠性审计的检查。" width="100%">
   </a>
 </p>
-<p align="center"><sub>图 1。现有基准通常评测一个孤立的、由基准控制的 Agent 循环；AutoResearch Arena 保留框架的原生科研流程，同时记录可追溯证据、结果、轨迹、过程画像和可靠性审计。图来自<a href="https://arxiv.org/abs/2612.10395">论文</a>。</sub></p>
 
 <details>
 <summary><b>目录</b> 📖</summary>
