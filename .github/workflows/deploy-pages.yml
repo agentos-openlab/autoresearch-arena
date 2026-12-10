@@ -1,4 +1,4 @@
-name: Deploy ResearchClawEval website
+name: Deploy AutoResearch Arena website
 
 on:
   push:

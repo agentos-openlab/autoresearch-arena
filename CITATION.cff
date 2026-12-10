@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use AutoResearch Arena or ResearchClawEval Arena in research, please cite the paper."
+message: "If you use AutoResearch Arena in research, please cite the paper."
 title: "AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents"
 abstract: >-
   AutoResearch Arena benchmarks end-to-end computational research using shared

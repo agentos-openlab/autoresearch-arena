@@ -1,6 +1,6 @@
-# ResearchClawEval Arena 基准说明
+# AutoResearch Arena 基准说明
 
-ResearchClawEval Arena 提供科研 Agent 框架的公开运行与结果比较工具。当前版本包含五项任务、七个内置框架适配器、自定义框架接入方式，以及按任务、模型和评测协议整理的历史榜单。
+AutoResearch Arena 提供科研 Agent 框架的公开运行与结果比较工具。当前版本包含五项任务、七个内置框架适配器、自定义框架接入方式，以及按任务、模型和评测协议整理的历史榜单。
 
 欢迎复现已有结果、提交新任务和接入框架。具体要求见[贡献指南](../CONTRIBUTING.md)。
 

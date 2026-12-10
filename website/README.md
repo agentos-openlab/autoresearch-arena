@@ -1,4 +1,4 @@
-# ResearchClawEval historical-results website
+# AutoResearch Arena historical-results website
 
 The bilingual static benchmark website is published with GitHub Pages at:
 

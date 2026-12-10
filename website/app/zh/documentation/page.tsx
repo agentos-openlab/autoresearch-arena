@@ -5,7 +5,7 @@ export default function ChineseDocumentation() {
   return (
     <main className="container page narrow-page">
       <PageIntro label="05 / 文档" title="历史数据与当前评测。">
-        本站保存历史评测数据；当前公开基准和本地运行说明见 ResearchClawEval Arena 仓库。
+        本站保存历史评测数据；当前公开基准和本地运行说明见 AutoResearch Arena 代码仓库。
       </PageIntro>
 
       <Notice>

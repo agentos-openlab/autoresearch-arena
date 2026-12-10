@@ -1,4 +1,4 @@
-# ResearchClawEval Arena 运行与评分规则
+# AutoResearch Arena 运行与评分规则
 
 本文件规定公开任务的运行、评分和结果记录方式。每个任务的输入、输出、数据边界和计算预算以对应的 `contracts/` 文档为准；任务契约与本规则不一致时，按任务契约执行。
 

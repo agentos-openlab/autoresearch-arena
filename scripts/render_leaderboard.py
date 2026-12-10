@@ -337,10 +337,10 @@ def readme_figure_svg(snapshot: dict) -> str:
 
     pieces = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">ResearchClawEval six-dimensional process profiles</title>',
+        '<title id="title">AutoResearch Arena six-dimensional process profiles</title>',
         '<desc id="desc">A radar chart showing six historical Judge-coded process-profile dimensions for seven frameworks. The dimensions are descriptive and do not form an overall ranking.</desc>',
         '<rect width="100%" height="100%" fill="#f4f7fa"/>',
-        text(60, 48, "RESEARCHCLAW EVAL ARENA · HISTORICAL RESULTS", size=12, color="#397e78", weight="700"),
+        text(60, 48, "AUTORESEARCH ARENA · HISTORICAL RESULTS", size=12, color="#397e78", weight="700"),
         text(60, 96, "Research process profiles", size=36, color="#183149", weight="700"),
         text(60, 128, f"Paper snapshot {snapshot['paper_version']} · seven frameworks · scale 0–1", size=15, color="#61788a"),
         '<rect x="60" y="158" width="1320" height="744" rx="14" fill="#ffffff" stroke="#dce5ec"/>',

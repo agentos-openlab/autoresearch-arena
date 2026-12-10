@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List and run ResearchClawEval benchmarks with the user's model provider."""
+"""List and run AutoResearch Arena benchmarks with the user's model provider."""
 from __future__ import annotations
 
 import argparse
