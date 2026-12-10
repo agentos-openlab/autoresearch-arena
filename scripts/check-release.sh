@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# check-release.sh — release safety gate for researchclaweval-arena
+# check-release.sh — release safety gate for autoresearch-arena
 #
 # Two engines:
 #   1. allowlist: every git-tracked file must appear in scripts/allowlist.txt

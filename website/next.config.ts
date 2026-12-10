@@ -7,7 +7,7 @@ export default function config(phase: string): NextConfig {
     output: 'export',
     trailingSlash: true,
     // GitHub project pages live under /<repository-name>/; Vercel serves at /.
-    basePath: githubPages ? '/researchclaweval-arena' : undefined,
+    basePath: githubPages ? '/autoresearch-arena' : undefined,
     // Development and production builds must not overwrite each other's chunks.
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   };

@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395">Paper</a> ·
-  <a href="https://agentos-openlab.github.io/researchclaweval-arena/">Website</a> ·
+  <a href="https://agentos-openlab.github.io/autoresearch-arena/">Website</a> ·
   <a href="results/leaderboard.md">Leaderboard</a> ·
   <a href="docs/participant_quickstart.md">Quick start</a> ·
   <a href="docs/rules.md">Rules</a> ·
@@ -58,7 +58,7 @@
 - **[2026.11.26]** Added six process scores for every framework to both leaderboards.
 - **[2026.11.23]** Released the public Arena: five tasks, seven adapters, 35 routes, and leaderboard tables in English and Chinese.
 - **[2026.10.30]** Froze the paper snapshot used by the leaderboard.
-- **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/researchclaweval-arena/releases/tag/v0.2.3) with the final review fixes.
+- **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) with the final review fixes.
 
 <a id="features"></a>
 ## ✨ Features
@@ -97,7 +97,7 @@ The leaderboard shows the paper snapshot's fixed design: five tasks, four models
 | Paper snapshot data | [website/data/runs.json](website/data/runs.json) |
 | Reviewed evidence | [historical-evidence.json](results/historical-evidence.json) |
 | Data sources and method | [results/README.md](results/README.md) |
-| Interactive website | [agentos-openlab.github.io/researchclaweval-arena](https://agentos-openlab.github.io/researchclaweval-arena/) |
+| Interactive website | [agentos-openlab.github.io/autoresearch-arena](https://agentos-openlab.github.io/autoresearch-arena/) |
 
 Local runs do not update the published tables or the paper snapshot. The data sources and renderer are documented in [results/README.md](results/README.md).
 
@@ -128,8 +128,8 @@ Included adapters: [AI-Researcher](adapters/ai-researcher/) · [AI-Scientist-v2]
 ### 1. Check the available routes
 
 ```bash
-git clone https://github.com/agentos-openlab/researchclaweval-arena.git
-cd researchclaweval-arena
+git clone https://github.com/agentos-openlab/autoresearch-arena.git
+cd autoresearch-arena
 
 python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
@@ -184,7 +184,7 @@ Required fields and output checks are documented in [Add an adapter](docs/partic
 ## 📁 Repository layout
 
 ```text
-researchclaweval-arena/
+autoresearch-arena/
 ├── adapters/        # seven framework adapters: Dockerfile, adapter.json, launch.py
 ├── configs/         # example provider configuration
 ├── contracts/       # frozen task contracts: data boundary, metric, budget

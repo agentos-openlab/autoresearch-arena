@@ -32,7 +32,7 @@ keywords:
   - LLM judge
 date-released: "2026-12-07"
 url: "https://arxiv.org/abs/2612.10395"
-repository-code: "https://github.com/agentos-openlab/researchclaweval-arena"
+repository-code: "https://github.com/agentos-openlab/autoresearch-arena"
 identifiers:
   - type: other
     value: "arXiv:2612.10395"

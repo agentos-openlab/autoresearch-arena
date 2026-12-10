@@ -6,7 +6,7 @@ Scores are shown at the paper's published precision. Missing cells are marked �
 
 [ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · [MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · [TDC-ADMET-Tox](#tdc-admet-tox)
 
-[Download CSV](leaderboard.csv) · [Paper snapshot data](../website/data/runs.json) · [Reviewed evidence](historical-evidence.json) · [Interactive website](https://agentos-openlab.github.io/researchclaweval-arena/)
+[Download CSV](leaderboard.csv) · [Paper snapshot data](../website/data/runs.json) · [Reviewed evidence](historical-evidence.json) · [Interactive website](https://agentos-openlab.github.io/autoresearch-arena/)
 
 ## ARC-WBE-2026
 

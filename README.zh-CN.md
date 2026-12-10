@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395">论文</a> ·
-  <a href="https://agentos-openlab.github.io/researchclaweval-arena/zh/">基准网站</a> ·
+  <a href="https://agentos-openlab.github.io/autoresearch-arena/zh/">基准网站</a> ·
   <a href="results/leaderboard.zh-CN.md">历史榜单</a> ·
   <a href="docs/participant_quickstart.zh-CN.md">快速开始</a> ·
   <a href="docs/rules.md">比赛规则</a> ·
@@ -58,7 +58,7 @@
 - **[2026.11.26]** 为中英文榜单补充每个框架的六项过程评分。
 - **[2026.11.23]** 公开发布 Arena：五项任务、七个适配器、35 条路线，以及中英文榜单。
 - **[2026.10.30]** 冻结榜单使用的论文快照。
-- **[2026.10.22]** 发布 [`v0.2.3`](https://github.com/agentos-openlab/researchclaweval-arena/releases/tag/v0.2.3)，完成最后一轮评审修复。
+- **[2026.10.22]** 发布 [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3)，完成最后一轮评审修复。
 
 <a id="features"></a>
 ## ✨ 特性
@@ -97,7 +97,7 @@
 | 论文快照数据 | [website/data/runs.json](website/data/runs.json) |
 | 复核证据 | [historical-evidence.json](results/historical-evidence.json) |
 | 数据来源与说明 | [results/README.md](results/README.md) |
-| 交互式网站 | [agentos-openlab.github.io/researchclaweval-arena](https://agentos-openlab.github.io/researchclaweval-arena/zh/) |
+| 交互式网站 | [agentos-openlab.github.io/autoresearch-arena](https://agentos-openlab.github.io/autoresearch-arena/zh/) |
 
 本地运行不会更新公开榜单或论文快照。数据来源和生成方式见 [results/README.md](results/README.md)。
 
@@ -128,8 +128,8 @@
 ### 1. 查看可用路线
 
 ```bash
-git clone https://github.com/agentos-openlab/researchclaweval-arena.git
-cd researchclaweval-arena
+git clone https://github.com/agentos-openlab/autoresearch-arena.git
+cd autoresearch-arena
 
 python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
@@ -184,7 +184,7 @@ python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 ## 📁 仓库结构
 
 ```text
-researchclaweval-arena/
+autoresearch-arena/
 ├── adapters/        # 七个框架适配器：Dockerfile、adapter.json、launch.py
 ├── configs/         # 模型服务配置示例
 ├── contracts/       # 冻结的任务契约：数据边界、指标、预算

@@ -1,4 +1,4 @@
-title = "researchclaweval-arena custom rules"
+title = "autoresearch-arena custom rules"
 
 [extend]
 useDefault = true

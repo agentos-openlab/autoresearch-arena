@@ -251,7 +251,7 @@ def matrix_markdown(runs: list[dict], meta: dict, *, zh: bool = False) -> str:
             "[TDC-ADMET-Tox](#tdc-admet-tox)", "",
             "[下载完整 CSV](leaderboard.csv) · [论文快照数据](../website/data/runs.json) · "
             "[复核证据](historical-evidence.json) · "
-            "[交互式网站](https://agentos-openlab.github.io/researchclaweval-arena/zh/)", "",
+            "[交互式网站](https://agentos-openlab.github.io/autoresearch-arena/zh/)", "",
         ]
         for topic in TOPIC_ORDER:
             name, metric, lower = TOPICS_ZH[topic]
@@ -281,7 +281,7 @@ def matrix_markdown(runs: list[dict], meta: dict, *, zh: bool = False) -> str:
         "[TDC-ADMET-Tox](#tdc-admet-tox)", "",
         "[Download CSV](leaderboard.csv) · [Paper snapshot data](../website/data/runs.json) · "
         "[Reviewed evidence](historical-evidence.json) · "
-        "[Interactive website](https://agentos-openlab.github.io/researchclaweval-arena/)", "",
+        "[Interactive website](https://agentos-openlab.github.io/autoresearch-arena/)", "",
     ]
     for topic in TOPIC_ORDER:
         name, metric, lower = TOPICS[topic]

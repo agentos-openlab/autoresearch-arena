@@ -6,7 +6,7 @@
 
 [ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · [MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · [TDC-ADMET-Tox](#tdc-admet-tox)
 
-[下载完整 CSV](leaderboard.csv) · [论文快照数据](../website/data/runs.json) · [复核证据](historical-evidence.json) · [交互式网站](https://agentos-openlab.github.io/researchclaweval-arena/zh/)
+[下载完整 CSV](leaderboard.csv) · [论文快照数据](../website/data/runs.json) · [复核证据](historical-evidence.json) · [交互式网站](https://agentos-openlab.github.io/autoresearch-arena/zh/)
 
 ## ARC-WBE-2026
 
