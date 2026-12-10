@@ -41,7 +41,6 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
     <img src="assets/autoresearch-arena-overview.png" alt="Comparison of a benchmark-controlled agent loop with AutoResearch Arena: versioned conditions initialize a native research-agent workflow; plans, traces, reports, and logs become source-linked evidence; outcomes, numerical trajectories, and six process dimensions are checked by auxiliary reliability audits." width="100%">
   </a>
 </p>
-<p align="center"><sub>Figure 1. Existing benchmarks often evaluate an isolated, benchmark-controlled agent loop. AutoResearch Arena preserves the framework's native research workflow while recording source-linked evidence, outcomes, trajectories, process profiles, and reliability audits. From the <a href="https://arxiv.org/abs/2612.10395">paper</a>.</sub></p>
 
 <details>
 <summary><b>Table of contents</b> 📖</summary>
