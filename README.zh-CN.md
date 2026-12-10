@@ -1,9 +1,9 @@
-<h1 align="center">ResearchClawEval Arena</h1>
+<h1 align="center">AutoResearch Arena</h1>
 
-<p align="center"><b>面向科研 Agent 框架的公开基准。</b></p>
+<p align="center"><b>面向自动科研 Agent 的证据关联基准</b></p>
 
 <p align="center">
-  基准包含七个框架和五项公开任务，历史结果覆盖四个模型。你可以复现已有结果，也可以接入自己的框架。
+  AutoResearch Arena 通过共享任务规范和保留各框架原生流程的适配器，评估端到端的计算科研；同时报告最终产物成绩、记录轨迹和六维过程评分，覆盖七个框架、五项任务和四个模型。
 </p>
 
 <p align="center">
@@ -29,11 +29,11 @@
 ---
 
 <p align="center">
-  <a href="results/leaderboard.zh-CN.md">
-    <img src="assets/leaderboard-snapshot.svg" alt="七个科研 Agent 框架的六维科研过程评分画像" width="100%">
+  <a href="https://arxiv.org/abs/2612.10395">
+    <img src="assets/autoresearch-arena-overview.png" alt="AutoResearch Arena 与现有基准的对比：原生科研流程、过程证据、结果与过程测量，以及可靠性审计" width="100%">
   </a>
 </p>
-<p align="center"><sub>七个科研 Agent 框架的历史过程评分。点击图表查看完整榜单。</sub></p>
+<p align="center"><sub>图 1。现有基准把 agent 循环隔离在基准内部；AutoResearch Arena 保留每个框架的原生流程，同时记录可关联的最终产物、轨迹、过程标注和可靠性审计。图来自<a href="https://arxiv.org/abs/2612.10395">论文</a>。</sub></p>
 
 <details>
 <summary><b>目录</b> 📖</summary>
@@ -214,7 +214,7 @@ researchclaweval-arena/
 <a id="citation"></a>
 ## 📚 引用
 
-如果 ResearchClawEval Arena 对你的研究有帮助，请引用论文。
+如果 AutoResearch Arena 对你的研究有帮助，请引用论文。
 
 ```bibtex
 @article{he2026autoresearcharena,

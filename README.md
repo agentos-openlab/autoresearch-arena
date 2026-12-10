@@ -1,9 +1,9 @@
-<h1 align="center">ResearchClawEval Arena</h1>
+<h1 align="center">AutoResearch Arena</h1>
 
-<p align="center"><b>A public benchmark for research-agent frameworks.</b></p>
+<p align="center"><b>An Evidence-Linked Benchmark for Auto-research Agents</b></p>
 
 <p align="center">
-  Seven frameworks run on five public tasks with the four models used in the historical results. You can reproduce a result or add an adapter for your own framework.
+  AutoResearch Arena benchmarks end-to-end computational research with shared task specifications and adapters that preserve each framework's native workflow. It reports final-artifact scores, logged trajectories, and six-dimensional process assessments across seven frameworks, five tasks, and four models.
 </p>
 
 <p align="center">
@@ -29,11 +29,11 @@
 ---
 
 <p align="center">
-  <a href="results/leaderboard.md">
-    <img src="assets/leaderboard-snapshot.svg" alt="Six-dimensional research process profiles for seven research-agent frameworks" width="100%">
+  <a href="https://arxiv.org/abs/2612.10395">
+    <img src="assets/autoresearch-arena-overview.png" alt="AutoResearch Arena compared with existing benchmarks: native research workflow, captured process evidence, outcome and process measurements, and reliability audits" width="100%">
   </a>
 </p>
-<p align="center"><sub>Historical process scores for seven research-agent frameworks. Click the chart to open the full leaderboard.</sub></p>
+<p align="center"><sub>Figure 1. Existing benchmarks isolate the agent loop; AutoResearch Arena preserves each framework's native workflow while recording evidence-linked outcomes, trajectories, process annotations, and reliability audits. From the <a href="https://arxiv.org/abs/2612.10395">paper</a>.</sub></p>
 
 <details>
 <summary><b>Table of contents</b> 📖</summary>
@@ -214,7 +214,7 @@ Read the [contribution guide](CONTRIBUTING.md) and the [results documentation](r
 <a id="citation"></a>
 ## 📚 Citation
 
-If you use ResearchClawEval Arena in your research, please cite the paper.
+If you use AutoResearch Arena in your research, please cite the paper.
 
 ```bibtex
 @article{he2026autoresearcharena,
