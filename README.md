@@ -49,9 +49,9 @@ AutoResearch Arena enables evidence-linked evaluation through:
 <summary><b>Table of contents</b> 📖</summary>
 
 - [📰 News](#news)
+- [📊 Leaderboard](#leaderboard)
 - [🚀 Quick start](#quick-start)
 - [🧩 Add your framework](#add-your-framework)
-- [📊 Results](#results)
 - [📁 Repository layout](#repository-layout)
 - [🤝 Contributing](#contributing)
 - [📚 Citation](#citation)
@@ -66,6 +66,40 @@ AutoResearch Arena enables evidence-linked evaluation through:
 - **[2026.11.23]** Released the public Arena: five tasks, seven adapters, 35 routes, and leaderboard tables in English and Chinese.
 - **[2026.10.30]** Froze the paper snapshot used by the leaderboard.
 - **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) with the final review fixes.
+
+<a id="results"></a>
+<a id="leaderboard"></a>
+## 📊 Leaderboard
+
+Explore research-agent performance across **5 tasks, 7 frameworks, and 4 backbone models**, with task scores, experimental progress, and evidence-linked process assessments.
+
+[**Interactive Leaderboard**](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/) · [Full Results](results/leaderboard.md) · [Evaluation Details](results/README.md)
+
+**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
+
+<a id="tasks"></a>
+### Outcome Evaluation
+
+| Task | Metric | Results |
+| --- | --- | --- |
+| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | Adjusted final-layer score ↓ | [View](results/leaderboard.md#arc-wbe-2026) |
+| [BabyLM-10M](contracts/babylm_contract.md) | Word-level validation perplexity (protocol-specific) ↓ | [View](results/leaderboard.md#babylm-10m) |
+| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | Mean reward ↑ | [View](results/leaderboard.md#mountaincar-continuous) |
+| [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [View](results/leaderboard.md#psydefdetect) |
+| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Mean of three endpoint AUROCs ↑ | [View](results/leaderboard.md#tdc-admet-tox) |
+
+<a id="profiles"></a>
+### Process Evaluation
+
+Evidence-linked process evaluation assesses planning, execution, observation use, claim support, and consistency across research artifacts.
+
+<p align="center">
+  <a href="results/leaderboard.md">
+    <img src="assets/process-profiles.png" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
+  </a>
+</p>
+
+[Explore experimental trajectories](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/#trajectory)
 
 <a id="quick-start"></a>
 ## 🚀 Quick start
@@ -138,42 +172,6 @@ python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 ```
 
 Required fields and output checks are documented in [Add an adapter](docs/participant_quickstart.md#add-an-adapter). To discuss a framework before building, open an issue with the [new-adapter template](.github/ISSUE_TEMPLATE/new-adapter.yml).
-
-<a id="results"></a>
-<a id="leaderboard"></a>
-## 📊 Results
-
-The historical paper snapshot covers **7 frameworks × 5 tasks × 4 model configurations**: 125 recorded scores and 15 missing entries across 140 evaluation conditions. Local runs do not automatically update these results.
-
-**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
-
-[Full leaderboard](results/leaderboard.md) · [Interactive website](https://agentos-openlab.github.io/autoresearch-arena/) · [Download CSV](results/leaderboard.csv) · [Data sources and review notes](results/README.md)
-
-<a id="tasks"></a>
-### Tasks and historical scores
-
-| Task | Primary metric | Results |
-| --- | --- | --- |
-| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | Adjusted final-layer score ↓ | [View](results/leaderboard.md#arc-wbe-2026) |
-| [BabyLM-10M](contracts/babylm_contract.md) | Word-level validation perplexity ↓ | [View](results/leaderboard.md#babylm-10m) |
-| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | Mean reward ↑ | [View](results/leaderboard.md#mountaincar-continuous) |
-| [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [View](results/leaderboard.md#psydefdetect) |
-| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | Mean of three endpoint AUROCs ↑ | [View](results/leaderboard.md#tdc-admet-tox) |
-
-Task names link to contracts with data requirements, required outputs, and execution budgets. Historical model configurations are DeepSeek-V4, GPT-5.6-Luna, GPT-6-Luna, and Kimi-K2.6.
-
-Scores use the paper's published precision and are comparable only within the same task, model, and evaluation protocol; no cross-task total is computed. BabyLM perplexities use different validation protocols and are not compared across frameworks.
-
-<a id="profiles"></a>
-### Framework process profiles
-
-The six-dimensional profiles summarize judge scores on the same 10 task–model conditions for each framework. They describe the research process and do not form an overall ranking.
-
-<p align="center">
-  <a href="results/leaderboard.md">
-    <img src="assets/process-profiles.png" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
-  </a>
-</p>
 
 <a id="repository-layout"></a>
 ## 📁 Repository layout

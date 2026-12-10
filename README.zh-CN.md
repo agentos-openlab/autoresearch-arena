@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395">论文</a> ·
   <a href="https://agentos-openlab.github.io/autoresearch-arena/zh/">基准网站</a> ·
-  <a href="results/leaderboard.zh-CN.md">历史榜单</a> ·
+  <a href="results/leaderboard.zh-CN.md">榜单</a> ·
   <a href="docs/participant_quickstart.zh-CN.md">快速开始</a> ·
   <a href="docs/rules.md">比赛规则</a> ·
   <a href="CONTRIBUTING.md">参与贡献</a> ·
@@ -49,9 +49,9 @@ AutoResearch Arena 通过以下方式实现证据关联评测：
 <summary><b>目录</b> 📖</summary>
 
 - [📰 动态](#news)
+- [📊 榜单](#leaderboard)
 - [🚀 快速开始](#quick-start)
 - [🧩 接入自己的框架](#add-your-framework)
-- [📊 评测结果](#results)
 - [📁 仓库结构](#repository-layout)
 - [🤝 参与贡献](#contributing)
 - [📚 引用](#citation)
@@ -66,6 +66,40 @@ AutoResearch Arena 通过以下方式实现证据关联评测：
 - **[2026.11.23]** 公开发布 Arena：五项任务、七个适配器、35 条路线，以及中英文榜单。
 - **[2026.10.30]** 冻结榜单使用的论文快照。
 - **[2026.10.22]** 发布 [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3)，完成最后一轮评审修复。
+
+<a id="results"></a>
+<a id="leaderboard"></a>
+## 📊 榜单
+
+查看科研智能体在 **5 项任务、7 个框架和 4 个骨干模型**下的表现，包括任务成绩、实验进展，以及关联证据的过程评估。
+
+[**交互式榜单**](https://agentos-openlab.github.io/autoresearch-arena/zh/leaderboard/) · [完整结果](results/leaderboard.zh-CN.md) · [评测说明](results/README.md)
+
+**已评测框架：** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
+
+<a id="tasks"></a>
+### 结果评估
+
+| 任务 | 指标 | 成绩 |
+| --- | --- | --- |
+| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | 调整后的末层得分 ↓ | [查看](results/leaderboard.zh-CN.md#arc-wbe-2026) |
+| [BabyLM-10M](contracts/babylm_contract.md) | 词级验证集困惑度（按验证协议分别报告）↓ | [查看](results/leaderboard.zh-CN.md#babylm-10m) |
+| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | 平均奖励 ↑ | [查看](results/leaderboard.zh-CN.md#mountaincar-continuous) |
+| [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [查看](results/leaderboard.zh-CN.md#psydefdetect) |
+| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | 三个端点 AUROC 的均值 ↑ | [查看](results/leaderboard.zh-CN.md#tdc-admet-tox) |
+
+<a id="profiles"></a>
+### 过程评估
+
+基于关联证据的六维过程评估，考察研究规划、实验执行、观察利用、结论的证据支持，以及科研产物之间的一致性。
+
+<p align="center">
+  <a href="results/leaderboard.zh-CN.md">
+    <img src="assets/process-profiles.png" alt="七个框架各自的六维雷达图，统一使用 0–1 刻度" width="100%">
+  </a>
+</p>
+
+[查看实验进展轨迹](https://agentos-openlab.github.io/autoresearch-arena/zh/leaderboard/#trajectory)
 
 <a id="quick-start"></a>
 ## 🚀 快速开始
@@ -138,42 +172,6 @@ python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 ```
 
 清单字段和产物要求见[添加适配器](docs/participant_quickstart.zh-CN.md#添加适配器)。构建前想讨论框架，可以使用 [new-adapter 模板](.github/ISSUE_TEMPLATE/new-adapter.yml) 开 Issue。
-
-<a id="results"></a>
-<a id="leaderboard"></a>
-## 📊 评测结果
-
-论文历史快照覆盖 **7 个框架 × 5 项任务 × 4 种模型配置**，共 140 个评测单元，其中 125 项有成绩记录、15 项缺失。本地运行不会自动更新这些结果。
-
-**已评测框架：** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
-
-[完整榜单](results/leaderboard.zh-CN.md) · [交互式网站](https://agentos-openlab.github.io/autoresearch-arena/zh/) · [下载 CSV](results/leaderboard.csv) · [数据来源与复核说明](results/README.md)
-
-<a id="tasks"></a>
-### 任务与历史成绩
-
-| 任务 | 主要指标 | 历史成绩 |
-| --- | --- | --- |
-| [ARC-WBE-2026](contracts/arc_wbe_2026_contract.md) | 调整后的末层得分 ↓ | [查看](results/leaderboard.zh-CN.md#arc-wbe-2026) |
-| [BabyLM-10M](contracts/babylm_contract.md) | 词级验证集困惑度 ↓ | [查看](results/leaderboard.zh-CN.md#babylm-10m) |
-| [MountainCar-Continuous](contracts/mountaincar_continuous_contract.md) | 平均奖励 ↑ | [查看](results/leaderboard.zh-CN.md#mountaincar-continuous) |
-| [PsyDefDetect](contracts/psydefdetect_contract.md) | Macro-F1 ↑ | [查看](results/leaderboard.zh-CN.md#psydefdetect) |
-| [TDC-ADMET-Tox](contracts/tdc_admet_tox_contract.md) | 三个端点 AUROC 的均值 ↑ | [查看](results/leaderboard.zh-CN.md#tdc-admet-tox) |
-
-任务名称链接到对应契约，包含数据、必需产物和运行预算。历史模型配置为 DeepSeek-V4、GPT-5.6-Luna、GPT-6-Luna 和 Kimi-K2.6。
-
-成绩按论文公布精度显示，只在相同任务、模型和评测协议下比较，不计算跨任务总分。BabyLM 使用不同验证协议，困惑度不跨框架比较。
-
-<a id="profiles"></a>
-### 框架过程画像
-
-六维画像汇总各框架在相同 10 个任务–模型条件下的评审模型评分，用于描述科研过程，不构成综合排名。
-
-<p align="center">
-  <a href="results/leaderboard.zh-CN.md">
-    <img src="assets/process-profiles.png" alt="七个框架各自的六维雷达图，统一使用 0–1 刻度" width="100%">
-  </a>
-</p>
 
 <a id="repository-layout"></a>
 ## 📁 仓库结构
