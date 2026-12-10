@@ -22,28 +22,26 @@
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python 3.10+"></a>
 </p>
 
-**AutoResearch Arena** is an open-source benchmark for evaluating the outcomes and processes of autonomous research agents.
+**AutoResearch Arena** is an open-source benchmark for evaluating autonomous research agents on predominantly baseline-free, from-scratch computational research tasks. It preserves each framework's native workflow through shared task contracts and native-entry adapters, then grounds task outcomes, trajectories, and six-dimensional process profiles in source evidence.
 
 This repository accompanies the paper [**AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents**](https://arxiv.org/abs/2612.10395).
 
 <a id="features"></a>
 
-AutoResearch Arena preserves native research workflows with:
+The design follows three contributions from the paper:
 
-- **Native framework execution**: Retain each framework's own planning, experimentation, comparison, and delivery workflow.
-- **Versioned evaluation conditions**: Record task, model, framework, and campaign configurations to make evaluation settings explicit.
+- **Workflow-preserving interface**: Seven frameworks run through their own entry points. Task, model, framework, and campaign conditions are recorded, and outputs map to four source-referenced evidence roles: plans, experiment traces, final reports, and execution logs.
+- **Evidence-linked outcome and process evaluation**: Task-specific final-artifact scores are paired with numerical progress trajectories and six process dimensions: plan quality, plan–execution alignment, execution robustness, observation use, evidence–conclusion closure, and state consistency.
+- **Empirical evaluation and measurement audits**: Seven frameworks, five tasks, and four model configurations are evaluated; source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
 
-AutoResearch Arena enables evidence-linked evaluation through:
-
-- **Shared evidence records**: Connect research plans, experiment traces, reports, and execution logs to their source records.
-- **Outcome and process assessment**: Evaluate final task outcomes, numerical progress trajectories, and six dimensions of research behavior.
-- **Reliability audits**: Examine source evidence, sensitivity to recording choices, and agreement between judges to characterize evaluation limits.
+The five-task suite is predominantly baseline-free: four tasks start from scratch, and MountainCar-Continuous uses a documented, frozen MLGym PPO starter implementation.
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395">
-    <img src="assets/autoresearch-arena-overview.png" alt="AutoResearch Arena compared with existing benchmarks: native research workflow, captured process evidence, outcome and process measurements, and reliability audits" width="100%">
+    <img src="assets/autoresearch-arena-overview.png" alt="Comparison of a benchmark-controlled agent loop with AutoResearch Arena: versioned conditions initialize a native research-agent workflow; plans, traces, reports, and logs become source-linked evidence; outcomes, numerical trajectories, and six process dimensions are checked by auxiliary reliability audits." width="100%">
   </a>
 </p>
+<p align="center"><sub>Figure 1. Existing benchmarks often evaluate an isolated, benchmark-controlled agent loop. AutoResearch Arena preserves the framework's native research workflow while recording source-linked evidence, outcomes, trajectories, process profiles, and reliability audits. From the <a href="https://arxiv.org/abs/2612.10395">paper</a>.</sub></p>
 
 <details>
 <summary><b>Table of contents</b> 📖</summary>

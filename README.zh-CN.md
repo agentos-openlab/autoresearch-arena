@@ -22,28 +22,26 @@
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python 3.10+"></a>
 </p>
 
-**AutoResearch Arena** 是一个评估自主科研 Agent 研究结果与研究过程的开源基准。
+**AutoResearch Arena** 是一个面向自主科研 Agent 的开源基准，任务以无基线（baseline-free）、从零实现的计算科研为主。它通过共享任务契约和原生入口适配器保留各框架的原生流程，并将任务结果、数值轨迹和六维过程画像关联到来源证据。
 
 本仓库提供论文 [**AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents**](https://arxiv.org/abs/2612.10395) 的配套代码与资源。
 
 <a id="features"></a>
 
-AutoResearch Arena 通过以下设计保留原生科研流程：
+设计对应论文的三项贡献：
 
-- **框架原生执行**：保留各框架自身的计划、实验、比较和交付流程。
-- **版本化评测条件**：记录任务、模型、框架和评测批次的配置，明确每次评测的运行条件。
+- **保留原生流程的评测接口**：七个框架通过各自的原生入口运行；任务、模型、框架和评测批次条件被记录，输出映射为四类带来源引用的证据角色：计划、实验轨迹、最终报告和执行日志。
+- **证据关联的结果与过程评估**：任务专属的最终产物成绩，配合数值进展轨迹和六个过程维度：计划质量、计划—执行一致性、执行稳健性、观察利用、证据—结论闭合、状态一致性。
+- **实证评测与测量审计**：覆盖七个框架、五项任务和四个模型配置；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
 
-AutoResearch Arena 通过以下方式实现证据关联评测：
-
-- **共享证据记录**：将研究计划、实验轨迹、报告和执行日志关联到各自的来源记录。
-- **结果与过程评估**：评估最终任务结果、数值进展轨迹，以及六个维度的科研行为。
-- **可靠性审计**：检查来源证据、记录方式的敏感性和评审间的一致性，明确评测结果的解释边界。
+五项任务以无基线为主：四项从零开始，MountainCar-Continuous 使用一个已记录、冻结的 MLGym PPO 起始实现。
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395">
-    <img src="assets/autoresearch-arena-overview.png" alt="AutoResearch Arena 与现有基准的对比：原生科研流程、过程证据、结果与过程测量，以及可靠性审计" width="100%">
+    <img src="assets/autoresearch-arena-overview.png" alt="基准控制的 Agent 循环与 AutoResearch Arena 的对比：版本化条件初始化原生科研流程；计划、轨迹、报告和日志成为可追溯证据；结果、数值轨迹和六个过程维度接受辅助可靠性审计的检查。" width="100%">
   </a>
 </p>
+<p align="center"><sub>图 1。现有基准通常评测一个孤立的、由基准控制的 Agent 循环；AutoResearch Arena 保留框架的原生科研流程，同时记录可追溯证据、结果、轨迹、过程画像和可靠性审计。图来自<a href="https://arxiv.org/abs/2612.10395">论文</a>。</sub></p>
 
 <details>
 <summary><b>目录</b> 📖</summary>
