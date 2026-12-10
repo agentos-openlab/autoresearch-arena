@@ -95,7 +95,7 @@ Evidence-linked process evaluation assesses planning, execution, observation use
 
 <p align="center">
   <a href="results/leaderboard.md">
-    <img src="assets/process-profiles.png" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
+    <img src="assets/process-profiles.svg" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
   </a>
 </p>
 

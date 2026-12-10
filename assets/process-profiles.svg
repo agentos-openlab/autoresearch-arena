@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1992" height="1008" viewBox="0 0 1992 1008" role="img" aria-labelledby="profiles-title profiles-desc">
+<title id="profiles-title">Six-dimensional process profiles</title>
+<desc id="profiles-desc">Seven radar charts, one per framework, using the same ten task–model conditions and a shared 0 to 1 scale. The profiles describe process behavior and do not form an overall ranking.</desc>
+<rect width="1992" height="1008" fill="#ffffff"/>
+<text x="12.00" y="24.00" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.713" font-weight="700" text-anchor="start" dominant-baseline="middle">Six-dimensional process profiles</text>
+<text x="1980.00" y="24.00" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.363" font-weight="400" text-anchor="end" dominant-baseline="middle">Same ten task–model conditions per framework</text>
+<text x="246.00" y="87.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">AI-Researcher</text>
+<circle cx="246.00" cy="276.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="246.00" cy="276.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="246.00" y1="276.00" x2="246.00" y2="165.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="276.00" x2="341.61" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="276.00" x2="341.61" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="276.00" x2="246.00" y2="386.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="276.00" x2="150.39" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="276.00" x2="150.39" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="246.00" y="128.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="373.83" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="373.83" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="246.00" y="423.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="118.17" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="118.17" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="246.00,236.81 322.49,231.84 308.15,311.88 246.00,356.04 191.02,307.74 202.98,251.16" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="246.00" cy="236.81" r="5.76" fill="#006CA9"/>
+<circle cx="322.49" cy="231.84" r="5.76" fill="#006CA9"/>
+<circle cx="308.15" cy="311.88" r="5.76" fill="#006CA9"/>
+<circle cx="246.00" cy="356.04" r="5.76" fill="#006CA9"/>
+<circle cx="191.02" cy="307.74" r="5.76" fill="#006CA9"/>
+<circle cx="202.98" cy="251.16" r="5.76" fill="#006CA9"/>
+<text x="746.40" y="87.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">AI-Scientist-v2</text>
+<circle cx="746.40" cy="276.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="746.40" cy="276.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="746.40" y1="276.00" x2="746.40" y2="165.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="276.00" x2="842.01" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="276.00" x2="842.01" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="276.00" x2="746.40" y2="386.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="276.00" x2="650.79" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="276.00" x2="650.79" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="746.40" y="128.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="874.23" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="874.23" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="746.40" y="423.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="618.57" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="618.57" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="746.40,211.97 779.86,256.68 782.25,296.70 746.40,350.52 696.21,304.98 710.55,255.30" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="746.40" cy="211.97" r="5.76" fill="#006CA9"/>
+<circle cx="779.86" cy="256.68" r="5.76" fill="#006CA9"/>
+<circle cx="782.25" cy="296.70" r="5.76" fill="#006CA9"/>
+<circle cx="746.40" cy="350.52" r="5.76" fill="#006CA9"/>
+<circle cx="696.21" cy="304.98" r="5.76" fill="#006CA9"/>
+<circle cx="710.55" cy="255.30" r="5.76" fill="#006CA9"/>
+<text x="1246.80" y="87.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">ARIS</text>
+<circle cx="1246.80" cy="276.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="1246.80" cy="276.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="1246.80" y1="276.00" x2="1246.80" y2="165.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="276.00" x2="1342.41" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="276.00" x2="1342.41" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="276.00" x2="1246.80" y2="386.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="276.00" x2="1151.19" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="276.00" x2="1151.19" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="1246.80" y="128.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="1374.63" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="1374.63" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="1246.80" y="423.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="1118.97" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="1118.97" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="1246.80,216.94 1318.51,234.60 1308.95,311.88 1246.80,356.04 1179.87,314.64 1191.82,244.26" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="1246.80" cy="216.94" r="5.76" fill="#006CA9"/>
+<circle cx="1318.51" cy="234.60" r="5.76" fill="#006CA9"/>
+<circle cx="1308.95" cy="311.88" r="5.76" fill="#006CA9"/>
+<circle cx="1246.80" cy="356.04" r="5.76" fill="#006CA9"/>
+<circle cx="1179.87" cy="314.64" r="5.76" fill="#006CA9"/>
+<circle cx="1191.82" cy="244.26" r="5.76" fill="#006CA9"/>
+<text x="1747.20" y="87.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">AutoResearchClaw</text>
+<circle cx="1747.20" cy="276.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="1747.20" cy="276.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="1747.20" y1="276.00" x2="1747.20" y2="165.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="276.00" x2="1842.81" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="276.00" x2="1842.81" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="276.00" x2="1747.20" y2="386.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="276.00" x2="1651.59" y2="331.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="276.00" x2="1651.59" y2="220.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="1747.20" y="128.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="1875.03" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="1875.03" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="1747.20" y="423.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="1619.37" y="349.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="1619.37" y="202.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="1747.20,236.26 1787.83,252.54 1763.93,285.66 1747.20,328.44 1699.40,303.60 1735.25,269.10" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="1747.20" cy="236.26" r="5.76" fill="#006CA9"/>
+<circle cx="1787.83" cy="252.54" r="5.76" fill="#006CA9"/>
+<circle cx="1763.93" cy="285.66" r="5.76" fill="#006CA9"/>
+<circle cx="1747.20" cy="328.44" r="5.76" fill="#006CA9"/>
+<circle cx="1699.40" cy="303.60" r="5.76" fill="#006CA9"/>
+<circle cx="1735.25" cy="269.10" r="5.76" fill="#006CA9"/>
+<text x="246.00" y="543.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">DeepScientist</text>
+<circle cx="246.00" cy="732.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="246.00" cy="732.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="246.00" y1="732.00" x2="246.00" y2="621.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="732.00" x2="341.61" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="732.00" x2="341.61" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="732.00" x2="246.00" y2="842.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="732.00" x2="150.39" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="246.00" y1="732.00" x2="150.39" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="246.00" y="584.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="373.83" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="373.83" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="246.00" y="879.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="118.17" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="118.17" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="246.00,679.56 305.76,697.50 308.15,767.88 246.00,814.80 186.24,766.50 198.20,704.40" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="246.00" cy="679.56" r="5.76" fill="#006CA9"/>
+<circle cx="305.76" cy="697.50" r="5.76" fill="#006CA9"/>
+<circle cx="308.15" cy="767.88" r="5.76" fill="#006CA9"/>
+<circle cx="246.00" cy="814.80" r="5.76" fill="#006CA9"/>
+<circle cx="186.24" cy="766.50" r="5.76" fill="#006CA9"/>
+<circle cx="198.20" cy="704.40" r="5.76" fill="#006CA9"/>
+<text x="746.40" y="543.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">DrClaw</text>
+<circle cx="746.40" cy="732.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="746.40" cy="732.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="746.40" y1="732.00" x2="746.40" y2="621.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="732.00" x2="842.01" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="732.00" x2="842.01" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="732.00" x2="746.40" y2="842.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="732.00" x2="650.79" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="746.40" y1="732.00" x2="650.79" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="746.40" y="584.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="874.23" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="874.23" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="746.40" y="879.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="618.57" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="618.57" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="746.40,681.77 794.20,704.40 798.99,762.36 746.40,814.80 677.08,772.02 667.52,686.46" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="746.40" cy="681.77" r="5.76" fill="#006CA9"/>
+<circle cx="794.20" cy="704.40" r="5.76" fill="#006CA9"/>
+<circle cx="798.99" cy="762.36" r="5.76" fill="#006CA9"/>
+<circle cx="746.40" cy="814.80" r="5.76" fill="#006CA9"/>
+<circle cx="677.08" cy="772.02" r="5.76" fill="#006CA9"/>
+<circle cx="667.52" cy="686.46" r="5.76" fill="#006CA9"/>
+<text x="1246.80" y="543.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">EvoScientist</text>
+<circle cx="1246.80" cy="732.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="1246.80" cy="732.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="1246.80" y1="732.00" x2="1246.80" y2="621.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="732.00" x2="1342.41" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="732.00" x2="1342.41" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="732.00" x2="1246.80" y2="842.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="732.00" x2="1151.19" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1246.80" y1="732.00" x2="1151.19" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="1246.80" y="584.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="1374.63" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="1374.63" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="1246.80" y="879.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="1118.97" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="1118.97" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="1246.80,679.01 1311.34,694.74 1316.12,772.02 1246.80,817.56 1184.65,767.88 1182.26,694.74" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="1246.80" cy="679.01" r="5.76" fill="#006CA9"/>
+<circle cx="1311.34" cy="694.74" r="5.76" fill="#006CA9"/>
+<circle cx="1316.12" cy="772.02" r="5.76" fill="#006CA9"/>
+<circle cx="1246.80" cy="817.56" r="5.76" fill="#006CA9"/>
+<circle cx="1184.65" cy="767.88" r="5.76" fill="#006CA9"/>
+<circle cx="1182.26" cy="694.74" r="5.76" fill="#006CA9"/>
+<rect x="1502.40" y="516.00" width="480.00" height="444.00" rx="9.60" fill="none" stroke="#D5DEE6" stroke-width="1.693"/>
+<text x="1526.40" y="556.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="700" text-anchor="start" dominant-baseline="middle">Scale: 0–1; rings at 0.5 and 1.0</text>
+<text x="1526.40" y="609.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">PQ: Plan Quality</text>
+<text x="1526.40" y="662.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">PEA: Plan–Execution Alignment</text>
+<text x="1526.40" y="715.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">ER: Execution Robustness</text>
+<text x="1526.40" y="768.00" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">OU: Observation Use</text>
+<text x="1526.40" y="820.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">ECC: Evidence–Conclusion Closure</text>
+<text x="1526.40" y="873.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">SC: State Consistency</text>
+</svg>

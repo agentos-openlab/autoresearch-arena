@@ -401,108 +401,136 @@ def readme_figure_svg(snapshot: dict) -> str:
 
 
 def framework_radar_cards_svg(snapshot: dict) -> str:
-    """Render one compact six-dimensional process profile per framework."""
-    width, height = 1240, 1000
+    """Render the paper's six-dimensional process-profile cards."""
+    width, height = 1992, 1008
     profile_data = json.loads((ROOT / "website/data/leaderboard.json").read_text(encoding="utf-8"))["items"]
     framework_data = json.loads((ROOT / "website/data/frameworks.json").read_text(encoding="utf-8"))["items"]
     framework_names = {entry["id"]: entry["name"] for entry in framework_data}
-    profiles = profile_data["profiles"]
-    dimensions = [
-        ("PQ", "Plan quality"),
-        ("PEA", "Plan–execution alignment"),
-        ("ER", "Execution robustness"),
-        ("OU", "Observation use"),
-        ("ECC", "Evidence–conclusion closure"),
-        ("SC", "State consistency"),
-    ]
-    colors = ["#1a4b7c", "#a76931", "#457d71", "#854b68", "#687caa", "#9a763b", "#667682"]
+    profiles = sorted(profile_data["profiles"], key=lambda entry: entry["frameworkId"])
+    if len(profiles) != 7 or any(profile.get("conditions") != 10 for profile in profiles):
+        raise ValueError("expected seven profiles on the same ten conditions")
+
+    blue = "#0072B2"
+    blue_edge = "#0067A0"
+    blue_dot = "#006CA9"
+    grid = "#D5DEE6"
+    ink = "#22384A"
+    font = "Arial, Helvetica, sans-serif"
+    pt = 25.4 / 72  # millimetres per typographic point
+    scale = width / 166.0  # pixels per TikZ millimetre
+
+    def polar(cx: float, cy: float, angle: float, radius: float) -> tuple[float, float]:
+        radians = math.radians(angle)
+        return cx + radius * math.cos(radians), cy + radius * math.sin(radians)
 
     def text(
         x: float,
         y: float,
         value: str,
         *,
-        size: int = 13,
-        color: str = "#24384a",
+        size: float = 6.4,
+        color: str = ink,
         weight: str = "400",
-        anchor: str = "start",
+        anchor: str = "middle",
     ) -> str:
+        # Coordinates follow the paper TikZ: millimetres, origin at bottom left.
         return (
-            f'<text x="{x:.1f}" y="{y:.1f}" fill="{color}" font-family="Arial,sans-serif" '
-            f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(value)}</text>'
+            f'<text x="{x * scale:.2f}" y="{(84 - y) * scale:.2f}" fill="{color}" font-family="{font}" '
+            f'font-size="{size * pt * scale:.3f}" font-weight="{weight}" text-anchor="{anchor}" '
+            f'dominant-baseline="middle">{html.escape(value)}</text>'
         )
+
+    def circle(
+        x: float,
+        y: float,
+        radius: float,
+        *,
+        fill: str,
+        stroke: str = "none",
+        stroke_width: float = 0.0,
+    ) -> str:
+        stroke_attr = (
+            f' stroke="{stroke}" stroke-width="{stroke_width * scale:.3f}"'
+            if stroke != "none"
+            else ""
+        )
+        return f'<circle cx="{x * scale:.2f}" cy="{(84 - y) * scale:.2f}" r="{radius * scale:.2f}" fill="{fill}"{stroke_attr}/>'
+
+    centers = [
+        (20.50, 61.00),
+        (62.20, 61.00),
+        (103.90, 61.00),
+        (145.60, 61.00),
+        (20.50, 23.00),
+        (62.20, 23.00),
+        (103.90, 23.00),
+    ]
+    angles = [90.0, 30.0, -30.0, -90.0, -150.0, 150.0]
+    dimensions = ["PQ", "PEA", "ER", "OU", "ECC", "SC"]
+    radius = 9.20
+    label_radius = 12.30
 
     pieces = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="cards-title cards-desc">',
-        '<title id="cards-title">Seven framework process profiles</title>',
-        '<desc id="cards-desc">Seven individual radar charts compare historical Judge-coded scores on the same six ordinal dimensions and 0 to 1 scale. They do not form an overall ranking.</desc>',
-        '<rect width="100%" height="100%" fill="#f4f7fa"/>',
-        text(30, 38, "Individual framework profiles", size=26, color="#183149", weight="700"),
-        text(30, 66, "Judge-coded · six ordinal dimensions · scale 0–1 · common cohort of 10 conditions", size=14, color="#61788a"),
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {166 * scale:.0f} {84 * scale:.0f}" role="img" '
+        'aria-labelledby="profiles-title profiles-desc">',
+        '<title id="profiles-title">Six-dimensional process profiles</title>',
+        '<desc id="profiles-desc">Seven radar charts, one per framework, using the same ten task–model conditions and a shared 0 to 1 scale. The profiles describe process behavior and do not form an overall ranking.</desc>',
+        f'<rect width="{166 * scale:.0f}" height="{84 * scale:.0f}" fill="#ffffff"/>',
+        text(1, 82, "Six-dimensional process profiles", size=8.2, weight="700", anchor="start"),
+        text(165, 82, "Same ten task–model conditions per framework", size=6.7, anchor="end"),
     ]
 
-    card_width, card_height, gap_x, gap_y = 388, 230, 16, 14
-    grid_left, grid_top = 28, 100
-    angles = [-math.pi / 2 + index * math.tau / len(dimensions) for index in range(len(dimensions))]
+    for profile, (cx, cy) in zip(profiles, centers, strict=True):
+        name = framework_names[profile["frameworkId"]]
+        pieces.append(text(cx, cy + 15.70, name, size=8.1, weight="700"))
 
-    for index, profile in enumerate(profiles):
-        row, column = divmod(index, 3)
-        x = grid_left + column * (card_width + gap_x)
-        if row == 2:
-            x = (width - card_width) / 2
-        y = grid_top + row * (card_height + gap_y)
-        center_x, center_y, radius = x + card_width / 2, y + 134, 61.0
-        framework = framework_names[profile["frameworkId"]]
-        if framework == "DrClaw":
-            framework = "Dr. Claw"
-        color = colors[index % len(colors)]
-        pieces.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{card_width}" height="{card_height}" rx="12" fill="#ffffff" stroke="#dce5ec"/>')
-        pieces.append(text(center_x, y + 25, framework, size=15, color="#183149", weight="700", anchor="middle"))
-
-        for step in range(4, 0, -1):
-            scale = step / 4
-            ring_points = " ".join(
-                f"{center_x + radius * scale * math.cos(angle):.1f},{center_y + radius * scale * math.sin(angle):.1f}"
-                for angle in angles
+        for ring in (4.60, 9.20):
+            pieces.append(circle(cx, cy, ring, fill="none", stroke=grid, stroke_width=0.35 * pt))
+        for angle in angles:
+            end_x, end_y = polar(cx, cy, angle, radius)
+            pieces.append(
+                f'<line x1="{cx * scale:.2f}" y1="{(84 - cy) * scale:.2f}" x2="{end_x * scale:.2f}" y2="{(84 - end_y) * scale:.2f}" '
+                f'stroke="{grid}" stroke-width="{0.3 * pt * scale:.3f}"/>'
             )
-            fill = "#f4f8fb" if step % 2 else "#ffffff"
-            pieces.append(f'<polygon points="{ring_points}" fill="{fill}" stroke="#dce5ec" stroke-width="1"/>')
-
-        for axis_index, angle in enumerate(angles):
-            x_end = center_x + radius * math.cos(angle)
-            y_end = center_y + radius * math.sin(angle)
-            pieces.append(f'<line x1="{center_x:.1f}" y1="{center_y:.1f}" x2="{x_end:.1f}" y2="{y_end:.1f}" stroke="#dce5ec"/>')
-            label_radius = radius + 20
-            label_x = center_x + label_radius * math.cos(angle)
-            label_y = center_y + label_radius * math.sin(angle) + 4
-            anchor = "start" if math.cos(angle) > 0.2 else "end" if math.cos(angle) < -0.2 else "middle"
-            pieces.append(text(label_x, label_y, dimensions[axis_index][0], size=10, color="#4f6576", weight="700", anchor=anchor))
+        for code, angle in zip(dimensions, angles, strict=True):
+            label_x, label_y = polar(cx, cy, angle, label_radius)
+            pieces.append(text(label_x, label_y, code, size=6.8))
 
         values = profile["values"]
-        polygon_points = " ".join(
-            f"{center_x + radius * value * math.cos(angle):.1f},{center_y + radius * value * math.sin(angle):.1f}"
+        if len(values) != len(angles):
+            raise ValueError(f"expected {len(angles)} process values, found {len(values)}")
+        vertices = [
+            polar(cx, cy, angle, radius * value)
             for value, angle in zip(values, angles, strict=True)
-        )
+        ]
+        points = " ".join(f"{x * scale:.2f},{(84 - y) * scale:.2f}" for x, y in vertices)
         pieces.append(
-            f'<polygon points="{polygon_points}" fill="{color}" fill-opacity="0.16" '
-            f'stroke="{color}" stroke-width="2.4" stroke-opacity="0.9"/>'
+            f'<polygon points="{points}" fill="{blue}" fill-opacity="0.20" '
+            f'stroke="{blue_edge}" stroke-width="{0.75 * pt * scale:.3f}"/>'
         )
-        for value, angle in zip(values, angles, strict=True):
-            point_x = center_x + radius * value * math.cos(angle)
-            point_y = center_y + radius * value * math.sin(angle)
-            pieces.append(f'<circle cx="{point_x:.1f}" cy="{point_y:.1f}" r="2.8" fill="{color}"/>')
+        for x, y in vertices:
+            pieces.append(circle(x, y, 0.48, fill=blue_dot))
 
-    pieces.extend([
-        text(30, 855, "Dimension key", size=14, color="#183149", weight="700"),
-    ])
-    legend_positions = [(30, 883), (440, 883), (850, 883), (30, 919), (440, 919), (850, 919)]
-    for (code, label), (x, y) in zip(dimensions, legend_positions, strict=True):
-        pieces.append(text(x, y, code, size=11, color="#397e78", weight="700"))
-        pieces.append(text(x + 38, y, label, size=11, color="#4f6576"))
-    pieces.extend([
-        text(30, 968, "Ordinal process scores describe profiles; they are not a combined ranking.", size=11, color="#667d8d"),
-        '</svg>',
-    ])
+    pieces.append(
+        f'<rect x="{125.20 * scale:.2f}" y="{(84 - 41.00) * scale:.2f}" width="{40.00 * scale:.2f}" height="{37.00 * scale:.2f}" rx="{0.80 * scale:.2f}" fill="none" '
+        f'stroke="{grid}" stroke-width="{0.4 * pt * scale:.3f}"/>'
+    )
+    pieces.append(text(127.20, 37.60, "Scale: 0–1; rings at 0.5 and 1.0", size=6.8, weight="700", anchor="start"))
+    for y, label in zip(
+        (33.20, 28.80, 24.40, 20.00, 15.60, 11.20),
+        (
+            "PQ: Plan Quality",
+            "PEA: Plan–Execution Alignment",
+            "ER: Execution Robustness",
+            "OU: Observation Use",
+            "ECC: Evidence–Conclusion Closure",
+            "SC: State Consistency",
+        ),
+        strict=True,
+    ):
+        pieces.append(text(127.20, y, label, size=6.4, anchor="start"))
+
+    pieces.append("</svg>")
     return "\n".join(pieces) + "\n"
 
 
@@ -532,7 +560,7 @@ def main() -> int:
     else:
         figure_path.parent.mkdir(parents=True, exist_ok=True)
         figure_path.write_text(figure_content, encoding="utf-8")
-    cards_path = ROOT / "assets" / "framework-radar-cards.svg"
+    cards_path = ROOT / "assets" / "process-profiles.svg"
     cards_content = framework_radar_cards_svg(snapshot)
     if args.check:
         if not cards_path.is_file() or cards_path.read_text(encoding="utf-8") != cards_content:
