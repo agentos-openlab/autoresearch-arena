@@ -2,12 +2,12 @@
   "id": "veriloop",
   "name": "VeriLoop",
   "upstream_url": "https://github.com/shangliy/VeriLoop.git",
-  "upstream_commit": "2383464231bd3a0394832004b39f7e47de6cd9ad",
+  "upstream_commit": "abb98a6e51551814f8fb5088ad7d2b7184d46aa6",
   "license_spdx": "MIT",
   "native_docs": "https://github.com/shangliy/VeriLoop",
   "topics": {
     "babylm": {
-      "image": "arena-veriloop:2383464231bd",
+      "image": "arena-veriloop:abb98a6e5155",
       "dockerfile": "Dockerfile",
       "command": [
         "python3",
@@ -17,7 +17,7 @@
       "status": "experimental"
     },
     "mountaincar_continuous": {
-      "image": "arena-veriloop:2383464231bd",
+      "image": "arena-veriloop:abb98a6e5155",
       "dockerfile": "Dockerfile",
       "command": [
         "python3",
@@ -27,7 +27,7 @@
       "status": "experimental"
     },
     "arc_wbe_2026": {
-      "image": "arena-veriloop:2383464231bd",
+      "image": "arena-veriloop:abb98a6e5155",
       "dockerfile": "Dockerfile",
       "command": [
         "python3",
@@ -37,7 +37,7 @@
       "status": "experimental"
     },
     "psydefdetect": {
-      "image": "arena-veriloop:2383464231bd",
+      "image": "arena-veriloop:abb98a6e5155",
       "dockerfile": "Dockerfile",
       "command": [
         "python3",
@@ -47,7 +47,7 @@
       "status": "experimental"
     },
     "tdc_admet_tox": {
-      "image": "arena-veriloop:2383464231bd",
+      "image": "arena-veriloop:abb98a6e5155",
       "dockerfile": "Dockerfile",
       "command": [
         "python3",
