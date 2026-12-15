@@ -1,29 +1,22 @@
-"""Start the VeriLoop research orchestrator through its native CLI."""
+"""Start the VeriLoop OpenAI-compatible research agent through its native CLI."""
 
 from __future__ import annotations
 
 import os
-from pathlib import Path
+from urllib.parse import urlsplit
 
-workspace = os.environ.get("WORKSPACE", "/workspace")
-provider = os.environ.get("VERILOOP_PROVIDER", "offline")
-veriloop_bin = os.environ.get("VERILOOP_BIN", "/opt/framework/veriloop")
-objective = Path("/input/prompt.txt").read_text(encoding="utf-8")
+endpoint = urlsplit(os.environ["OPENAI_BASE_URL"])
+if (
+    endpoint.scheme not in ("http", "https")
+    or not endpoint.hostname
+    or endpoint.username
+    or endpoint.password
+):
+    raise SystemExit("OPENAI_BASE_URL must be an HTTP(S) API base URL without credentials")
 
-cmd = [
-    "python3",
-    veriloop_bin,
-    "research",
-    "-w",
-    workspace,
-    "--level",
-    "1",
-    "--idea",
-    objective,
-    "--sandbox",
-    "local",
-    "--provider",
-    provider,
-    "--json",
-]
-os.execvp("python3", cmd)
+# Ensure required provider variables are present before exec.
+_ = os.environ["OPENAI_API_KEY"]
+_ = os.environ["OPENAI_MODEL"]
+
+agent_script = os.environ.get("VERILOOP_ARENA_AGENT", "/opt/framework/tools/arena_agent.py")
+os.execvp("python3", ["python3", agent_script])
