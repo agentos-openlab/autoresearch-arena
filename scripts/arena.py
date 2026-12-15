@@ -353,6 +353,7 @@ def launch(command: list[str], name: str, topic: Topic, run: Path, provider: dic
            timeout: int) -> str:
     logfile = run / "logs/e2e.log"
     # A private temporary log avoids writing unfiltered provider credentials to artifacts.
+    api_key = provider.get("OPENAI_API_KEY", "")
     with tempfile.TemporaryFile() as raw:
         try:
             completed = subprocess.run(command, env={**tool_env(), **provider, "ARENA_TOPIC": topic.id},
@@ -365,8 +366,27 @@ def launch(command: list[str], name: str, topic: Topic, run: Path, provider: dic
             raw.seek(0)
             with logfile.open("wb") as output:
                 for line in raw:
-                    line = line.replace(provider["OPENAI_API_KEY"].encode(), b"[redacted]")
+                    line = _redact_api_key(line, api_key.encode())
                     output.write(line)
+
+def _redact_api_key(line: bytes, key: bytes) -> bytes:
+    """Redact an API key in all common encodings: raw, JSON-escaped, URL-encoded."""
+    if not key or key == b" ":
+        return line
+    # Raw form
+    line = line.replace(key, b"[redacted]")
+    # JSON backslash-escaped bytes
+    escaped_backslash = key.replace(b"\", b"\\")
+    line = line.replace(escaped_backslash, b"[redacted]")
+    # URL percent-encoded form
+    try:
+        from urllib.parse import quote
+        percent = quote(key.decode("utf-8", errors="ignore"), safe="").encode()
+        if percent != key:
+            line = line.replace(percent, b"[redacted]")
+    except Exception:
+        pass
+    return line
     if completed.returncode:
         raise ArenaError(f"Native command exited with {completed.returncode}; see {logfile}")
     return logfile.read_text(encoding="utf-8", errors="replace")
