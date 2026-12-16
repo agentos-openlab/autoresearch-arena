@@ -85,6 +85,7 @@ docs/rules.md
 docs/run-record.md
 docs/scorer-contracts.md
 docs/validation-semantics.md
+docs/veriloop-cross-model-evidence-20261216.md
 judge/hybrid_judge.py
 judge/orchestrator.py
 judge/run_identity.py
