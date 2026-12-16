@@ -6,5 +6,6 @@ COPY . /opt/framework
 RUN chmod +x /opt/framework/veriloop \
     && ln -sf /opt/framework/veriloop /usr/local/bin/veriloop
 RUN uv pip install --system 'scikit-learn==1.7.2' 'pandas==2.3.3' \
-    'numpy==2.2.6' 'scipy==1.16.3' 'matplotlib==3.10.7'
+    'numpy==2.2.6' 'scipy==1.16.3' 'matplotlib==3.10.7' \
+    'rdkit==2025.9.6' 'lightgbm==4.6.0' 'xgboost==3.0.5' 'catboost==1.2.8'
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 VERILOOP_REPO=/opt/framework
