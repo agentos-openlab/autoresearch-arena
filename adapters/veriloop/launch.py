@@ -22,6 +22,20 @@ _ = os.environ["OPENAI_MODEL"]
 # the image ships a restrictive default umask.
 os.umask(0o022)
 
+# Per-topic turn budgets. VeriLoop defaults to 48 turns, but measured native
+# completions on these topics need 98-256 turns (ARC 243, MountainCar 256,
+# BabyLM 255, TDC 98). An explicit VERILOOP_MAX_TURNS still wins.
+_TURN_BUDGET = {
+    "arc_wbe_2026": "256",
+    "mountaincar_continuous": "256",
+    "babylm": "256",
+    "tdc_admet_tox": "128",
+    "psydefdetect": "128",
+}
+_budget = _TURN_BUDGET.get(os.environ.get("ARENA_TOPIC", ""))
+if _budget is not None:
+    os.environ.setdefault("VERILOOP_MAX_TURNS", _budget)
+
 # The Arena runner caps containers at 512 PIDs. XLA sizes its CPU thread pool
 # from the host's visible CPUs (384 here), so JAX initialization fails with
 # pthread_create errors. MountainCar-Continuous is the JAX topic: restrict the
