@@ -18,5 +18,25 @@ if (
 _ = os.environ["OPENAI_API_KEY"]
 _ = os.environ["OPENAI_MODEL"]
 
+# Host scorers stage framework-written artifacts, so keep them readable even if
+# the image ships a restrictive default umask.
+os.umask(0o022)
+
+# The Arena runner caps containers at 512 PIDs. XLA sizes its CPU thread pool
+# from the host's visible CPUs (384 here), so JAX initialization fails with
+# pthread_create errors. MountainCar-Continuous is the JAX topic: restrict the
+# CPU affinity and force CPU-only, modestly threaded BLAS for that topic only.
+if os.environ.get("ARENA_TOPIC") == "mountaincar_continuous":
+    try:
+        visible = sorted(os.sched_getaffinity(0))[:32]
+        os.sched_setaffinity(0, set(visible))
+    except (AttributeError, OSError):
+        pass
+    os.environ.setdefault("JAX_PLATFORMS", "cpu")
+    os.environ.setdefault("XLA_FLAGS", "--xla_cpu_multi_thread_eigen=false")
+    os.environ.setdefault("OMP_NUM_THREADS", "4")
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")
+    os.environ.setdefault("MKL_NUM_THREADS", "4")
+
 agent_script = os.environ.get("VERILOOP_ARENA_AGENT", "/opt/framework/tools/arena_agent.py")
 os.execvp("python3", ["python3", agent_script])
