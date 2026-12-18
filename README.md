@@ -73,7 +73,7 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 
 Explore research-agent performance across **5 tasks, 7 frameworks, and 4 backbone models**, with task scores, experimental progress, and evidence-linked process assessments.
 
-[**Interactive Leaderboard**](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/) · [Full Results](results/leaderboard.md) · [Evaluation Details](results/README.md)
+[**Interactive Leaderboard**](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/) · [Full Results](results/leaderboard.md) · [Community Results](results/community-leaderboard.md) · [Evaluation Details](results/README.md)
 
 **Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
 
@@ -146,7 +146,7 @@ The runner prepares the datasets for the selected task and writes `runs/<batch>/
 ### 4. Run more routes
 
 ```bash
-# all seven adapters on one task
+# all eight adapters on one task
 python3 scripts/arena.py run --topic psydefdetect --framework all
 
 # all 35 framework–task routes, in sequence
@@ -178,7 +178,7 @@ Required fields and output checks are documented in [Add an adapter](docs/partic
 
 ```text
 autoresearch-arena/
-├── adapters/        # seven framework adapters: Dockerfile, adapter.json, launch.py
+├── adapters/        # eight framework adapters: Dockerfile, adapter.json, launch.py
 ├── configs/         # example provider configuration
 ├── contracts/       # frozen task contracts: data boundary, metric, budget
 ├── docs/            # quickstart, rules, metric system, FAQ, validation semantics
