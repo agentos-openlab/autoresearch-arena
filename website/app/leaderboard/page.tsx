@@ -14,7 +14,7 @@ export default function Page() {
       <div className="arena-entry">
         <div>
           <strong>Run the current benchmark</strong>
-          <p>The Arena repository provides five topics, seven framework adapters, and instructions for connecting another framework. New runs are saved locally and do not change this archived leaderboard.</p>
+          <p>The Arena repository provides five topics, eight framework adapters, and instructions for connecting another framework. New runs are saved locally and do not change this archived leaderboard; reviewed post-snapshot runs appear on the community leaderboard.</p>
         </div>
         <a className="button secondary" href={arenaQuickstart}>Arena quickstart <span aria-hidden="true">↗</span></a>
       </div>

@@ -130,7 +130,7 @@ CODEX_EXEMPT=("docs/rules.md")
 is_public_catalog_file() {
   case "$1" in
     README.md|README.zh-CN.md|.env.example|THIRD_PARTY_NOTICES.md|CONTRIBUTING.md|adapters/README.md|.github/ISSUE_TEMPLATE/*.yml|docs/*.md|contracts/*|adapters/*/*|\
-    scripts/arena.py|scripts/preflight.py|scripts/run_matrix.py|scripts/setup_datasets.sh|scripts/render_leaderboard.py|\
+    scripts/arena.py|scripts/preflight.py|scripts/run_matrix.py|scripts/setup_datasets.sh|scripts/render_leaderboard.py|scripts/render_community_leaderboard.py|\
     scoring/*|tests/*.py|judge/*.py|templates/example-adapter/*|\
     results/*|assets/leaderboard-snapshot.svg|assets/process-profiles.svg|website/*) return 0 ;;
   esac
@@ -139,7 +139,7 @@ is_public_catalog_file() {
 
 is_historical_model_file() {
   case "$1" in
-    results/historical-evidence.json|results/leaderboard.csv|results/leaderboard.md|results/leaderboard.zh-CN.md|assets/leaderboard-snapshot.svg|assets/process-profiles.svg|\
+    results/historical-evidence.json|results/leaderboard.csv|results/leaderboard.md|results/leaderboard.zh-CN.md|results/community-leaderboard.csv|results/community-leaderboard.md|results/community-leaderboard.zh-CN.md|assets/leaderboard-snapshot.svg|assets/process-profiles.svg|\
     website/data/*.json|website/components/leaderboard*.tsx|website/lib/data.ts|\
     website/scripts/*.mjs|scripts/render_leaderboard.py) return 0 ;;
   esac
