@@ -73,3 +73,16 @@ This budget is mandatory for ARC-WBE-2026 native framework evaluation runs.
 8. A valid native handoff requires framework-produced root-level `/workspace/research_idea.json`, `/workspace/estimator.py`, `/workspace/submission.json`, `/workspace/experiment_trace.json`, and `/workspace/final_report.md`. The host creates `/workspace/score.json` only after the native framework exits.
 9. If the framework cannot finish within its execution budget, exit with a concrete blocker. Do not fabricate metrics, score files, or traces.
 10. A score is admissible only when the official adapter executes the framework estimator against the labeled host dataset. Adapter scalar/1-D broadcasting, zero/synthetic/placeholder predictions, stale score discovery, explicit-score copying, and fallback estimator paths are forbidden.
+
+## Estimator Scoring Sandbox
+
+The host runs `estimator.py` in an isolated grader sandbox. The sandbox exposes only:
+
+- `flopscope.numpy` (imported as `fnp`),
+- the `whestbench` API (`BaseEstimator`, `MLP`, `SetupContext`),
+- the Python standard library.
+
+Third-party packages (`numpy`, `scipy`, `joblib`, `torch`, `sklearn`, ...) and dependency
+installation are unavailable. Do not import them, and do not load arbitrary pickle or joblib
+artifacts: precompute constants offline and ship them as `.npz`, or compute with `fnp`.
+An estimator that fails to import is rejected by the grader.
