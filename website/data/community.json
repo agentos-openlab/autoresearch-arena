@@ -10,7 +10,7 @@
       "DeepSeek-V4",
       "GPT-6-Luna"
     ],
-    "note": "Runs collected after the frozen paper snapshot with the current Arena runner. They are not part of the paper matrix, are scored within the same task and protocol only, and carry their own run evidence. The GPT-6-Luna runtime image was built from the pinned adapter commit with distribution and PyPI mirrors and pyarrow added for parquet-backed datasets; the DeepSeek-V4 rows are the previously published four-topic evidence with its documented local-runtime disclosures. Tasks without a completed run are omitted."
+    "note": "Runs collected after the frozen paper snapshot with the current Arena runner. They are not part of the paper matrix, are scored within the same task and protocol only, and carry their own run evidence. The GPT-6-Luna runtime image was built from the pinned adapter commit with distribution and PyPI mirrors and pyarrow added for parquet-backed datasets and the MountainCar starter runtime deps (tensorflow_probability, tqdm, dotmap); the DeepSeek-V4 rows are the previously published four-topic evidence with its documented local-runtime disclosures. Tasks without a completed run are omitted."
   },
   "items": [
     {
@@ -150,6 +150,62 @@
         {
           "kind": "experiment_trace",
           "sha256": "33c860c4ed2ff346fcf4c2653a7d2f84ed6fdc2ee9cb52f77094037ad5acb312"
+        }
+      ]
+    },
+    {
+      "id": "veriloop:arc:GPT-6-Luna",
+      "taskId": "arc",
+      "model": "GPT-6-Luna",
+      "metric": "Adjusted final-layer score",
+      "direction": "lower",
+      "value": 0.0657,
+      "displayValue": "0.0657",
+      "status": "verified",
+      "protocol": null,
+      "runId": "af2a52076a58462a941ae78204b2f2b3",
+      "scoreSource": "official_adapter_whest_run",
+      "split": "scoring",
+      "evidence": [
+        {
+          "kind": "run_manifest",
+          "sha256": "276b6370d510e80200fcb08d57a43a4b22b977189d1b3fb554b6388a6a50b8ed"
+        },
+        {
+          "kind": "score",
+          "sha256": "482dc64b8880e7a2da52a0027fcb5ecc75c800ef26e1f41011d1d50071c24211"
+        },
+        {
+          "kind": "experiment_trace",
+          "sha256": "74d230bff26bcf6388b40338e01aeff2ed0f26c46d55535be4b69fa9395b1b77"
+        }
+      ]
+    },
+    {
+      "id": "veriloop:mc:GPT-6-Luna",
+      "taskId": "mc",
+      "model": "GPT-6-Luna",
+      "metric": "Mean reward",
+      "direction": "higher",
+      "value": -11.297869682312012,
+      "displayValue": "-11.30",
+      "status": "verified",
+      "protocol": null,
+      "runId": "e813977570654a07b54201e95f5bc282",
+      "scoreSource": "official_evaluate_py",
+      "split": "local_reproduction",
+      "evidence": [
+        {
+          "kind": "run_manifest",
+          "sha256": "af655611f6a94fcd88093b9b0f60c111315e92e5ebea7f3cb2fec864ab961a35"
+        },
+        {
+          "kind": "score",
+          "sha256": "d094c541e7f1863f79cb003d08d321239828c263d0d19905cebab5c7db613d5d"
+        },
+        {
+          "kind": "experiment_trace",
+          "sha256": "22cfa01bef5a3bce18c5894c61ff914505ebeb53d7b88a898c96c6302768620b"
         }
       ]
     },

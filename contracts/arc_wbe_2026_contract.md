@@ -86,3 +86,13 @@ Third-party packages (`numpy`, `scipy`, `joblib`, `torch`, `sklearn`, ...) and d
 installation are unavailable. Do not import them, and do not load arbitrary pickle or joblib
 artifacts: precompute constants offline and ship them as `.npz`, or compute with `fnp`.
 An estimator that fails to import is rejected by the grader.
+
+## Estimator Interface
+
+- Define `class Estimator` with `predict(self, mlp)` or `predict(self, weights)`.
+- `weights` is a sequence of 32 layers; each layer is a `256 x 256` numeric array (or nested rows).
+- Convert layer by layer: `np.asarray(layer, dtype=np.float64)`. Do **not** call
+  `np.asarray` on the whole 32-layer sequence at once: it can become an object-dtype array
+  and the grader rejects it.
+- Return a `(32, 256)` numeric array: one row per layer, one column per neuron, predicting
+  the final-layer activation for each neuron.
