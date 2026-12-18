@@ -7,9 +7,11 @@ These runs were collected after the frozen paper snapshot. They are **not part o
 | Task | Model | Metric | Score | Status |
 |---|---|---|---:|---|
 | ARC-WBE-2026 | DeepSeek-V4 | Adjusted final-layer score | 0.0658 | verified |
+| ARC-WBE-2026 | GPT-6-Luna | Adjusted final-layer score | 0.0657 | verified |
 | BabyLM-10M | DeepSeek-V4 | Validation perplexity | 40.3326 | self-reported |
 | BabyLM-10M | GPT-6-Luna | Validation perplexity | 125.0713 | self-reported |
 | MountainCar-Continuous | DeepSeek-V4 | Mean reward | 93.19 | verified |
+| MountainCar-Continuous | GPT-6-Luna | Mean reward | -11.30 | verified |
 | PsyDefDetect | GPT-6-Luna | Macro-F1 (labels 1–8) | 0.1616 | verified |
 | TDC-ADMET-Tox | DeepSeek-V4 | Mean AUROC (AMES, hERG, DILI) | 0.7996 | verified |
 | TDC-ADMET-Tox | GPT-6-Luna | Mean AUROC (AMES, hERG, DILI) | 0.8644 | verified |
