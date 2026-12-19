@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395"><img src="https://img.shields.io/badge/arXiv-2612.10395-b31b1b?style=flat-square" alt="arXiv 2612.10395"></a>
   <a href="#tasks"><img src="https://img.shields.io/badge/tasks-5-blueviolet?style=flat-square" alt="5 tasks"></a>
-  <a href="#framework-adapters"><img src="https://img.shields.io/badge/adapters-7-orange?style=flat-square" alt="7 adapters"></a>
+  <a href="#framework-adapters"><img src="https://img.shields.io/badge/adapters-8-orange?style=flat-square" alt="8 adapters"></a>
   <a href="#leaderboard"><img src="https://img.shields.io/badge/models-4-teal?style=flat-square" alt="4 evaluated models"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT license"></a>
   <a href="THIRD_PARTY_NOTICES.md"><img src="https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey?style=flat-square" alt="Docs CC BY 4.0"></a>
@@ -30,9 +30,9 @@ This repository accompanies the paper [**AutoResearch Arena: An Evidence-Linked 
 
 The design follows three contributions from the paper:
 
-- **Workflow-preserving interface**: Seven frameworks run through their own entry points. Task, model, framework, and campaign conditions are recorded, and outputs map to four source-referenced evidence roles: plans, experiment traces, final reports, and execution logs.
+- **Workflow-preserving interface**: Eight frameworks run through their own entry points. Task, model, framework, and campaign conditions are recorded, and outputs map to four source-referenced evidence roles: plans, experiment traces, final reports, and execution logs.
 - **Evidence-linked outcome and process evaluation**: Task-specific final-artifact scores are paired with numerical progress trajectories and six process dimensions: plan quality, plan–execution alignment, execution robustness, observation use, evidence–conclusion closure, and state consistency.
-- **Empirical evaluation and measurement audits**: Seven frameworks, five tasks, and four model configurations are evaluated; source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
+- **Empirical evaluation and measurement audits**: Eight frameworks, five tasks, and four model configurations are evaluated (the VeriLoop row is a post-snapshot addition); source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
 
 The five-task suite is predominantly baseline-free: four tasks start from scratch, and MountainCar-Continuous uses a documented, frozen MLGym PPO starter implementation.
 
@@ -59,7 +59,7 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 <a id="news"></a>
 ## 📰 News
 
-> **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 35-route catalogue, and the 140-condition matrix scheduler.
+> **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 40-route catalogue, and the 160-condition matrix scheduler.
 
 - **[2026.12.14]** Added reproducible attempt manifests, host-side scoring checks, offline preflight, and the 140-condition matrix scheduler (`scripts/run_matrix.py`). Release packaging is a candidate draft; nothing has been published automatically.
 - **[2026.11.26]** Added six process scores for every framework to both leaderboards.
@@ -72,11 +72,11 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 <a id="leaderboard"></a>
 ## 📊 Leaderboard
 
-Explore research-agent performance across **5 tasks, 7 frameworks, and 4 backbone models**, with task scores, experimental progress, and evidence-linked process assessments. The leaderboard includes a post-snapshot VeriLoop row (08) on all five tasks.
+Explore research-agent performance across **5 tasks, 8 frameworks, and 4 backbone models (160 design cells)**, with task scores, experimental progress, and evidence-linked process assessments. VeriLoop (08) is a post-snapshot addition and is not part of the paper snapshot.
 
 [**Interactive Leaderboard**](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/) · [Full Results](results/leaderboard.md) · [Evaluation Details](results/README.md)
 
-**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
+**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist) · [VeriLoop](https://github.com/shangliy/VeriLoop) (post-snapshot addition)
 
 <a id="tasks"></a>
 ### Outcome Evaluation
@@ -123,7 +123,7 @@ python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
 ```
 
-`list` shows the available tasks, adapters, and route statuses. The dry run prints the 35 framework–task pairs without starting a container.
+`list` shows the available tasks, adapters, and route statuses. The dry run prints the 40 framework–task pairs without starting a container.
 
 ### 2. Configure a model provider
 
@@ -150,7 +150,7 @@ The runner prepares the datasets for the selected task and writes `runs/<batch>/
 # all eight adapters on one task
 python3 scripts/arena.py run --topic psydefdetect --framework all
 
-# all 35 framework–task routes, in sequence
+# all 40 framework–task routes, in sequence
 python3 scripts/arena.py run --topic all --framework all
 ```
 
