@@ -438,10 +438,13 @@ def framework_radar_cards_svg(snapshot: dict) -> str:
         anchor: str = "middle",
     ) -> str:
         # Coordinates follow the paper TikZ: millimetres, origin at bottom left.
+        # Use an explicit baseline offset instead of dominant-baseline: some
+        # Markdown/SVG renderers ignore that attribute and shift the text.
+        baseline_mm = y - 0.35 * size
         return (
-            f'<text x="{x * scale:.2f}" y="{(84 - y) * scale:.2f}" fill="{color}" font-family="{font}" '
-            f'font-size="{size * pt * scale:.3f}" font-weight="{weight}" text-anchor="{anchor}" '
-            f'dominant-baseline="middle">{html.escape(value)}</text>'
+            f'<text x="{x * scale:.2f}" y="{(84 - baseline_mm) * scale:.2f}" fill="{color}" '
+            f'font-family="{font}" font-size="{size * pt * scale:.3f}" font-weight="{weight}" '
+            f'text-anchor="{anchor}">{html.escape(value)}</text>'
         )
 
     def circle(
