@@ -64,6 +64,7 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 - **[2026.12.14]** Added reproducible attempt manifests, host-side scoring checks, offline preflight, and the 140-condition matrix scheduler (`scripts/run_matrix.py`). Release packaging is a candidate draft; nothing has been published automatically.
 - **[2026.11.26]** Added six process scores for every framework to both leaderboards.
 - **[2026.11.23]** Released the public Arena: five tasks, seven adapters, 35 routes, and leaderboard tables in English and Chinese.
+- **[2026.12.19]** Added the VeriLoop adapter and a post-snapshot community leaderboard covering all five tasks on two backbones, with ARC estimator-sandbox/interface and MountainCar starter-runtime contract fixes.
 - **[2026.10.30]** Froze the paper snapshot used by the leaderboard.
 - **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) with the final review fixes.
 
@@ -71,7 +72,7 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 <a id="leaderboard"></a>
 ## 📊 Leaderboard
 
-Explore research-agent performance across **5 tasks, 7 frameworks, and 4 backbone models**, with task scores, experimental progress, and evidence-linked process assessments.
+Explore research-agent performance across **5 tasks, 7 frameworks, and 4 backbone models**, with task scores, experimental progress, and evidence-linked process assessments. The [community leaderboard](results/community-leaderboard.md) adds post-snapshot VeriLoop runs on all five tasks.
 
 [**Interactive Leaderboard**](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/) · [Full Results](results/leaderboard.md) · [Community Results](results/community-leaderboard.md) · [Evaluation Details](results/README.md)
 

@@ -21,7 +21,7 @@ entry.
 | conditions with an independent formal score | **1** (`independent_score`, `host_scorer`, `rank_eligible: true`, score `0.11975784520844131`) |
 | conditions comparable to the paper | **0** — the new run is not a mapped historical model label and its score is not a paper value |
 
-All 35 routes remain `experimental`. A route declaration, a dry-run, or an
+All 40 routes remain `experimental`. A route declaration, a dry-run, or an
 offline preflight is not evidence that the route works.
 
 ## Route probe for PsyDefDetect (2026-12-14)

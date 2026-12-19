@@ -20,7 +20,7 @@ records one completed `rceval-arena` route, not a historical result.
 
 | missing item | why it is needed | affected scope | next command when available |
 |---|---|---|---|
-| Docker Engine (server reachable) | every built-in route runs in a container | all 35 routes / 140 conditions | `docker info` |
+| Docker Engine (server reachable) | every built-in route runs in a container | all 40 routes / 160 conditions | `docker info` |
 | Linux x86_64 host | ARIS ships an upstream x86_64 release binary | 5 ARIS routes × 4 model labels = 20 conditions | `uname -m` |
 | GPU where a route declares `gpu: true` | native framework requirement | 8 conditions: AutoResearchClaw and EvoScientist on BabyLM × 4 model labels; all other built-in routes declare no GPU | `nvidia-smi` |
 | Dataset downloads | ARC, TDC, PsyDefDetect, MountainCar, BabyLM inputs | all five topics | `bash scripts/setup_datasets.sh` |
