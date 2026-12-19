@@ -105,9 +105,6 @@ judge/run_identity.py
 judge/trajectory_judge.py
 judge/trajectory_metrics.py
 results/README.md
-results/community-leaderboard.csv
-results/community-leaderboard.md
-results/community-leaderboard.zh-CN.md
 results/historical-evidence.json
 results/leaderboard.csv
 results/leaderboard.md
@@ -144,7 +141,6 @@ scripts/check_native_marker.sh
 scripts/forbidden-hosts.txt
 scripts/gitleaks.toml
 scripts/preflight.py
-scripts/render_community_leaderboard.py
 scripts/render_leaderboard.py
 scripts/run_matrix.py
 scripts/run_record.py
@@ -208,7 +204,6 @@ tests/test_validate_schemas.py
 website/.gitignore
 website/PAPER-ALIGNMENT.md
 website/README.md
-website/app/community/page.tsx
 website/app/documentation/page.tsx
 website/app/frameworks/page.tsx
 website/app/globals.css
@@ -217,7 +212,6 @@ website/app/leaderboard/page.tsx
 website/app/methodology/page.tsx
 website/app/page.tsx
 website/app/tasks/page.tsx
-website/app/zh/community/page.tsx
 website/app/zh/documentation/page.tsx
 website/app/zh/frameworks/page.tsx
 website/app/zh/layout.tsx
@@ -230,7 +224,6 @@ website/components/leaderboard.tsx
 website/components/shared.tsx
 website/components/site-chrome.tsx
 website/components/ui/button.tsx
-website/data/community.json
 website/data/frameworks.json
 website/data/leaderboard.json
 website/data/runs.json
@@ -244,7 +237,6 @@ website/package-lock.json
 website/package.json
 website/postcss.config.mjs
 website/schemas/common.schema.json
-website/schemas/community.schema.json
 website/schemas/frameworks.schema.json
 website/schemas/leaderboard.schema.json
 website/schemas/runs.schema.json

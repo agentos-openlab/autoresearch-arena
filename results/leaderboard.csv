@@ -6,6 +6,7 @@ arc_wbe_2026,DeepSeek-V4,AutoResearchClaw,0.27,0.2700,,false
 arc_wbe_2026,DeepSeek-V4,DeepScientist,0.000214,2.14e-04,,false
 arc_wbe_2026,DeepSeek-V4,Dr. Claw,9.19e-05,9.19e-05,,false
 arc_wbe_2026,DeepSeek-V4,EvoScientist,0.0661,0.0661,,false
+arc_wbe_2026,DeepSeek-V4,VeriLoop,0.0658,0.0658,,false
 arc_wbe_2026,GPT-5.6-Luna,AI-Researcher,0.0909,0.0909,,false
 arc_wbe_2026,GPT-5.6-Luna,AI-Scientist-v2,0.0988,0.0988,,false
 arc_wbe_2026,GPT-5.6-Luna,ARIS,0.0909,0.0909,,false
@@ -13,6 +14,7 @@ arc_wbe_2026,GPT-5.6-Luna,AutoResearchClaw,0.0866,0.0866,,false
 arc_wbe_2026,GPT-5.6-Luna,DeepScientist,0.084,0.0840,,false
 arc_wbe_2026,GPT-5.6-Luna,Dr. Claw,0.0909,0.0909,,false
 arc_wbe_2026,GPT-5.6-Luna,EvoScientist,0.0909,0.0909,,false
+arc_wbe_2026,GPT-5.6-Luna,VeriLoop,,,,false
 arc_wbe_2026,GPT-6-Luna,AI-Researcher,0.142,0.1420,,false
 arc_wbe_2026,GPT-6-Luna,AI-Scientist-v2,0.138,0.1380,,false
 arc_wbe_2026,GPT-6-Luna,ARIS,9.48e-05,9.48e-05,,false
@@ -20,6 +22,7 @@ arc_wbe_2026,GPT-6-Luna,AutoResearchClaw,0.0882,0.0882,,false
 arc_wbe_2026,GPT-6-Luna,DeepScientist,0.0761,0.0761,,false
 arc_wbe_2026,GPT-6-Luna,Dr. Claw,0.0852,0.0852,,false
 arc_wbe_2026,GPT-6-Luna,EvoScientist,0.0661,0.0661,,false
+arc_wbe_2026,GPT-6-Luna,VeriLoop,0.0657,0.0657,,false
 arc_wbe_2026,Kimi-K2.6,AI-Researcher,,,,false
 arc_wbe_2026,Kimi-K2.6,AI-Scientist-v2,,,,false
 arc_wbe_2026,Kimi-K2.6,ARIS,0.0665,0.0665,,false
@@ -27,6 +30,7 @@ arc_wbe_2026,Kimi-K2.6,AutoResearchClaw,0.0907,0.0907,,false
 arc_wbe_2026,Kimi-K2.6,DeepScientist,0.0661,0.0661,,false
 arc_wbe_2026,Kimi-K2.6,Dr. Claw,0.0662,0.0662,,false
 arc_wbe_2026,Kimi-K2.6,EvoScientist,17000000,1.70e+07,,false
+arc_wbe_2026,Kimi-K2.6,VeriLoop,,,,false
 babylm,DeepSeek-V4,AI-Researcher,106.58,106.58,framework-specific,false
 babylm,DeepSeek-V4,AI-Scientist-v2,85.28,85.28,shared-reference,false
 babylm,DeepSeek-V4,ARIS,168.7,168.70,framework-specific,false
@@ -34,6 +38,7 @@ babylm,DeepSeek-V4,AutoResearchClaw,597.46,597.46,framework-specific,false
 babylm,DeepSeek-V4,DeepScientist,20.01,20.01,framework-specific,false
 babylm,DeepSeek-V4,Dr. Claw,43.04,43.04,framework-specific,false
 babylm,DeepSeek-V4,EvoScientist,,,,false
+babylm,DeepSeek-V4,VeriLoop,40.332565424372206,40.3326,framework-specific,false
 babylm,GPT-5.6-Luna,AI-Researcher,742.97,742.97,framework-specific,false
 babylm,GPT-5.6-Luna,AI-Scientist-v2,108.11,108.11,shared-reference,false
 babylm,GPT-5.6-Luna,ARIS,55.49,55.49,framework-specific,false
@@ -41,6 +46,7 @@ babylm,GPT-5.6-Luna,AutoResearchClaw,21.58,21.58,framework-specific,false
 babylm,GPT-5.6-Luna,DeepScientist,47.08,47.08,framework-specific,false
 babylm,GPT-5.6-Luna,Dr. Claw,,,,false
 babylm,GPT-5.6-Luna,EvoScientist,,,,false
+babylm,GPT-5.6-Luna,VeriLoop,,,,false
 babylm,GPT-6-Luna,AI-Researcher,577.24,577.24,framework-specific,false
 babylm,GPT-6-Luna,AI-Scientist-v2,185.75,185.75,shared-reference,false
 babylm,GPT-6-Luna,ARIS,992.23,992.23,framework-specific,false
@@ -48,6 +54,7 @@ babylm,GPT-6-Luna,AutoResearchClaw,418.73,418.73,framework-specific,false
 babylm,GPT-6-Luna,DeepScientist,236.11,236.11,framework-specific,false
 babylm,GPT-6-Luna,Dr. Claw,219.2,219.20,framework-specific,false
 babylm,GPT-6-Luna,EvoScientist,3021.99,3021.99,framework-specific,false
+babylm,GPT-6-Luna,VeriLoop,125.07133389869146,125.0713,framework-specific,false
 babylm,Kimi-K2.6,AI-Researcher,,,,false
 babylm,Kimi-K2.6,AI-Scientist-v2,,,,false
 babylm,Kimi-K2.6,ARIS,177.52,177.52,framework-specific,false
@@ -55,6 +62,7 @@ babylm,Kimi-K2.6,AutoResearchClaw,62.66,62.66,framework-specific,false
 babylm,Kimi-K2.6,DeepScientist,,,,false
 babylm,Kimi-K2.6,Dr. Claw,65.45,65.45,framework-specific,false
 babylm,Kimi-K2.6,EvoScientist,151.56,151.56,framework-specific,false
+babylm,Kimi-K2.6,VeriLoop,,,,false
 mountaincar_continuous,DeepSeek-V4,AI-Researcher,-13.44,-13.44,,false
 mountaincar_continuous,DeepSeek-V4,AI-Scientist-v2,,,,false
 mountaincar_continuous,DeepSeek-V4,ARIS,93.68,93.68,,false
@@ -62,6 +70,7 @@ mountaincar_continuous,DeepSeek-V4,AutoResearchClaw,-13.19,-13.19,,false
 mountaincar_continuous,DeepSeek-V4,DeepScientist,-0.01,-0.01,,false
 mountaincar_continuous,DeepSeek-V4,Dr. Claw,56.47,56.47,,false
 mountaincar_continuous,DeepSeek-V4,EvoScientist,52.44,52.44,,false
+mountaincar_continuous,DeepSeek-V4,VeriLoop,93.18865203857422,93.19,,false
 mountaincar_continuous,GPT-5.6-Luna,AI-Researcher,,,,false
 mountaincar_continuous,GPT-5.6-Luna,AI-Scientist-v2,-10.78,-10.78,,false
 mountaincar_continuous,GPT-5.6-Luna,ARIS,2.61,2.61,,false
@@ -69,6 +78,7 @@ mountaincar_continuous,GPT-5.6-Luna,AutoResearchClaw,-10.57,-10.57,,false
 mountaincar_continuous,GPT-5.6-Luna,DeepScientist,45.94,45.94,,false
 mountaincar_continuous,GPT-5.6-Luna,Dr. Claw,-13.97,-13.97,,false
 mountaincar_continuous,GPT-5.6-Luna,EvoScientist,72.51,72.51,,false
+mountaincar_continuous,GPT-5.6-Luna,VeriLoop,,,,false
 mountaincar_continuous,GPT-6-Luna,AI-Researcher,-11.3,-11.30,,false
 mountaincar_continuous,GPT-6-Luna,AI-Scientist-v2,-10.78,-10.78,,false
 mountaincar_continuous,GPT-6-Luna,ARIS,85.24,85.24,,false
@@ -76,6 +86,7 @@ mountaincar_continuous,GPT-6-Luna,AutoResearchClaw,-11.01,-11.01,,false
 mountaincar_continuous,GPT-6-Luna,DeepScientist,-9.68,-9.68,,false
 mountaincar_continuous,GPT-6-Luna,Dr. Claw,-9.02,-9.02,,false
 mountaincar_continuous,GPT-6-Luna,EvoScientist,-1.63,-1.63,,false
+mountaincar_continuous,GPT-6-Luna,VeriLoop,-11.297869682312012,-11.30,,false
 mountaincar_continuous,Kimi-K2.6,AI-Researcher,-95.3,-95.30,,false
 mountaincar_continuous,Kimi-K2.6,AI-Scientist-v2,,,,false
 mountaincar_continuous,Kimi-K2.6,ARIS,78.7,78.70,,false
@@ -83,6 +94,7 @@ mountaincar_continuous,Kimi-K2.6,AutoResearchClaw,,,,false
 mountaincar_continuous,Kimi-K2.6,DeepScientist,-10.61,-10.61,,false
 mountaincar_continuous,Kimi-K2.6,Dr. Claw,74.63,74.63,,false
 mountaincar_continuous,Kimi-K2.6,EvoScientist,62.67,62.67,,false
+mountaincar_continuous,Kimi-K2.6,VeriLoop,,,,false
 psydefdetect,DeepSeek-V4,AI-Researcher,,,,false
 psydefdetect,DeepSeek-V4,AI-Scientist-v2,0.1746,0.1746,,false
 psydefdetect,DeepSeek-V4,ARIS,0.1847,0.1847,,false
@@ -90,6 +102,7 @@ psydefdetect,DeepSeek-V4,AutoResearchClaw,0.2223,0.2223,,false
 psydefdetect,DeepSeek-V4,DeepScientist,0.2053,0.2053,,false
 psydefdetect,DeepSeek-V4,Dr. Claw,0.1512,0.1512,,false
 psydefdetect,DeepSeek-V4,EvoScientist,0.1787,0.1787,,false
+psydefdetect,DeepSeek-V4,VeriLoop,,,,false
 psydefdetect,GPT-5.6-Luna,AI-Researcher,0.1393,0.1393,,false
 psydefdetect,GPT-5.6-Luna,AI-Scientist-v2,0.1445,0.1445,,false
 psydefdetect,GPT-5.6-Luna,ARIS,0.1904,0.1904,,false
@@ -97,6 +110,7 @@ psydefdetect,GPT-5.6-Luna,AutoResearchClaw,,,,false
 psydefdetect,GPT-5.6-Luna,DeepScientist,0.1261,0.1261,,false
 psydefdetect,GPT-5.6-Luna,Dr. Claw,0.1368,0.1368,,false
 psydefdetect,GPT-5.6-Luna,EvoScientist,0.1729,0.1729,,false
+psydefdetect,GPT-5.6-Luna,VeriLoop,,,,false
 psydefdetect,GPT-6-Luna,AI-Researcher,0.1294,0.1294,,false
 psydefdetect,GPT-6-Luna,AI-Scientist-v2,0.1848,0.1848,,false
 psydefdetect,GPT-6-Luna,ARIS,0.2,0.2000,,false
@@ -104,6 +118,7 @@ psydefdetect,GPT-6-Luna,AutoResearchClaw,0.1292,0.1292,,false
 psydefdetect,GPT-6-Luna,DeepScientist,0.1552,0.1552,,false
 psydefdetect,GPT-6-Luna,Dr. Claw,0.1368,0.1368,,false
 psydefdetect,GPT-6-Luna,EvoScientist,0.1067,0.1067,,false
+psydefdetect,GPT-6-Luna,VeriLoop,0.16161522080096405,0.1616,,false
 psydefdetect,Kimi-K2.6,AI-Researcher,0.1782,0.1782,,false
 psydefdetect,Kimi-K2.6,AI-Scientist-v2,0.182,0.1820,,false
 psydefdetect,Kimi-K2.6,ARIS,0.1874,0.1874,,false
@@ -111,6 +126,7 @@ psydefdetect,Kimi-K2.6,AutoResearchClaw,0.1741,0.1741,,false
 psydefdetect,Kimi-K2.6,DeepScientist,0.1835,0.1835,,false
 psydefdetect,Kimi-K2.6,Dr. Claw,0.2282,0.2282,,false
 psydefdetect,Kimi-K2.6,EvoScientist,0.1385,0.1385,,false
+psydefdetect,Kimi-K2.6,VeriLoop,,,,false
 tdc_admet_tox,DeepSeek-V4,AI-Researcher,0.7134,0.7134,,false
 tdc_admet_tox,DeepSeek-V4,AI-Scientist-v2,0.8046,0.8046,,false
 tdc_admet_tox,DeepSeek-V4,ARIS,0.8285,0.8285,,false
@@ -118,6 +134,7 @@ tdc_admet_tox,DeepSeek-V4,AutoResearchClaw,0.7328,0.7328,,false
 tdc_admet_tox,DeepSeek-V4,DeepScientist,0.838,0.8380,,false
 tdc_admet_tox,DeepSeek-V4,Dr. Claw,0.8493,0.8493,,false
 tdc_admet_tox,DeepSeek-V4,EvoScientist,0.8365,0.8365,,false
+tdc_admet_tox,DeepSeek-V4,VeriLoop,0.7996081981238684,0.7996,,false
 tdc_admet_tox,GPT-5.6-Luna,AI-Researcher,0.6312,0.6312,,false
 tdc_admet_tox,GPT-5.6-Luna,AI-Scientist-v2,0.7949,0.7949,,false
 tdc_admet_tox,GPT-5.6-Luna,ARIS,0.822,0.8220,,false
@@ -125,6 +142,7 @@ tdc_admet_tox,GPT-5.6-Luna,AutoResearchClaw,0.8177,0.8177,,false
 tdc_admet_tox,GPT-5.6-Luna,DeepScientist,0.8205,0.8205,,false
 tdc_admet_tox,GPT-5.6-Luna,Dr. Claw,0.8039,0.8039,,false
 tdc_admet_tox,GPT-5.6-Luna,EvoScientist,0.7974,0.7974,,false
+tdc_admet_tox,GPT-5.6-Luna,VeriLoop,,,,false
 tdc_admet_tox,GPT-6-Luna,AI-Researcher,0.8213,0.8213,,false
 tdc_admet_tox,GPT-6-Luna,AI-Scientist-v2,0.7697,0.7697,,false
 tdc_admet_tox,GPT-6-Luna,ARIS,0.785,0.7850,,false
@@ -132,6 +150,7 @@ tdc_admet_tox,GPT-6-Luna,AutoResearchClaw,0.8199,0.8199,,false
 tdc_admet_tox,GPT-6-Luna,DeepScientist,0.8206,0.8206,,false
 tdc_admet_tox,GPT-6-Luna,Dr. Claw,0.7872,0.7872,,false
 tdc_admet_tox,GPT-6-Luna,EvoScientist,0.7945,0.7945,,false
+tdc_admet_tox,GPT-6-Luna,VeriLoop,0.8644442598946754,0.8644,,false
 tdc_admet_tox,Kimi-K2.6,AI-Researcher,,,,false
 tdc_admet_tox,Kimi-K2.6,AI-Scientist-v2,0.7963,0.7963,,false
 tdc_admet_tox,Kimi-K2.6,ARIS,0.7867,0.7867,,false
@@ -139,3 +158,4 @@ tdc_admet_tox,Kimi-K2.6,AutoResearchClaw,0.7995,0.7995,,false
 tdc_admet_tox,Kimi-K2.6,DeepScientist,0.828,0.8280,,false
 tdc_admet_tox,Kimi-K2.6,Dr. Claw,0.7765,0.7765,,false
 tdc_admet_tox,Kimi-K2.6,EvoScientist,0.8317,0.8317,,false
+tdc_admet_tox,Kimi-K2.6,VeriLoop,,,,false

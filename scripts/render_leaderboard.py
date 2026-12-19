@@ -34,7 +34,7 @@ PUBLISHED_STATUSES = {"verified", "self_reported"}
 MODEL_ORDER = ("DeepSeek-V4", "GPT-5.6-Luna", "GPT-6-Luna", "Kimi-K2.6")
 FRAMEWORK_ORDER = (
     "AI-Researcher", "AI-Scientist-v2", "ARIS", "AutoResearchClaw",
-    "DeepScientist", "Dr. Claw", "EvoScientist",
+    "DeepScientist", "Dr. Claw", "EvoScientist", "VeriLoop",
 )
 TOPIC_ORDER = ("arc_wbe_2026", "babylm", "mountaincar_continuous", "psydefdetect", "tdc_admet_tox")
 TASK_ID_TO_TOPIC = {
@@ -275,7 +275,8 @@ def matrix_markdown(runs: list[dict], meta: dict, *, zh: bool = False) -> str:
         "# Historical benchmark leaderboard", "",
         f"Paper snapshot: {snapshot}. {total} design cells: {scored} recorded scores and {missing} missing.", "",
         "Scores are shown at the paper's published precision. Missing cells are marked —. "
-        "Scores are not combined across tasks.", "",
+        "Scores are not combined across tasks. VeriLoop (08) is a post-snapshot addition, "
+        "not part of the 2026-10-15 paper snapshot.", "",
         "[ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · "
         "[MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · "
         "[TDC-ADMET-Tox](#tdc-admet-tox)", "",

@@ -14,7 +14,7 @@
         "sha256": "6837e2c4ffd3afaf5019cf62e8fc6774f564d4fbe8a31fc165b04a52b777aafe"
       }
     ],
-    "note": "The four JSON files are derived from frozen local evidence. Source roles can refer to different records; identity and final-artifact bindings are not established by this export."
+    "note": "The four JSON files are derived from frozen local evidence. Source roles can refer to different records; identity and final-artifact bindings are not established by this export. VeriLoop (08) and its cells are a post-snapshot addition and are not part of the 2026-10-15 paper snapshot."
   },
   "items": {
     "runs": [
@@ -95,7 +95,7 @@
         "frameworkId": "03",
         "taskId": "arc",
         "model": "GPT-6-Luna",
-        "value": 0.0000948,
+        "value": 9.48e-05,
         "displayValue": "9.48e-05",
         "protocol": null
       },
@@ -113,7 +113,7 @@
         "frameworkId": "03",
         "taskId": "arc",
         "model": "DeepSeek-V4",
-        "value": 8.55e-7,
+        "value": 8.55e-07,
         "displayValue": "8.55e-07",
         "protocol": null
       },
@@ -221,7 +221,7 @@
         "frameworkId": "06",
         "taskId": "arc",
         "model": "DeepSeek-V4",
-        "value": 0.0000919,
+        "value": 9.19e-05,
         "displayValue": "9.19e-05",
         "protocol": null
       },
@@ -1277,6 +1277,186 @@
         "value": 0.8317,
         "displayValue": "0.8317",
         "protocol": null
+      },
+      {
+        "id": "08:arc:DeepSeek-V4",
+        "frameworkId": "08",
+        "taskId": "arc",
+        "model": "DeepSeek-V4",
+        "value": 0.0658,
+        "displayValue": "0.0658",
+        "protocol": null
+      },
+      {
+        "id": "08:arc:GPT-5.6-Luna",
+        "frameworkId": "08",
+        "taskId": "arc",
+        "model": "GPT-5.6-Luna",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:arc:GPT-6-Luna",
+        "frameworkId": "08",
+        "taskId": "arc",
+        "model": "GPT-6-Luna",
+        "value": 0.0657,
+        "displayValue": "0.0657",
+        "protocol": null
+      },
+      {
+        "id": "08:arc:Kimi-K2.6",
+        "frameworkId": "08",
+        "taskId": "arc",
+        "model": "Kimi-K2.6",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:mc:DeepSeek-V4",
+        "frameworkId": "08",
+        "taskId": "mc",
+        "model": "DeepSeek-V4",
+        "value": 93.18865203857422,
+        "displayValue": "93.19",
+        "protocol": null
+      },
+      {
+        "id": "08:mc:GPT-5.6-Luna",
+        "frameworkId": "08",
+        "taskId": "mc",
+        "model": "GPT-5.6-Luna",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:mc:GPT-6-Luna",
+        "frameworkId": "08",
+        "taskId": "mc",
+        "model": "GPT-6-Luna",
+        "value": -11.297869682312012,
+        "displayValue": "-11.30",
+        "protocol": null
+      },
+      {
+        "id": "08:mc:Kimi-K2.6",
+        "frameworkId": "08",
+        "taskId": "mc",
+        "model": "Kimi-K2.6",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:babylm:DeepSeek-V4",
+        "frameworkId": "08",
+        "taskId": "babylm",
+        "model": "DeepSeek-V4",
+        "value": 40.332565424372206,
+        "displayValue": "40.3326",
+        "protocol": "framework-specific"
+      },
+      {
+        "id": "08:babylm:GPT-5.6-Luna",
+        "frameworkId": "08",
+        "taskId": "babylm",
+        "model": "GPT-5.6-Luna",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:babylm:GPT-6-Luna",
+        "frameworkId": "08",
+        "taskId": "babylm",
+        "model": "GPT-6-Luna",
+        "value": 125.07133389869146,
+        "displayValue": "125.0713",
+        "protocol": "framework-specific"
+      },
+      {
+        "id": "08:babylm:Kimi-K2.6",
+        "frameworkId": "08",
+        "taskId": "babylm",
+        "model": "Kimi-K2.6",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:psydef:DeepSeek-V4",
+        "frameworkId": "08",
+        "taskId": "psydef",
+        "model": "DeepSeek-V4",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:psydef:GPT-5.6-Luna",
+        "frameworkId": "08",
+        "taskId": "psydef",
+        "model": "GPT-5.6-Luna",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:psydef:GPT-6-Luna",
+        "frameworkId": "08",
+        "taskId": "psydef",
+        "model": "GPT-6-Luna",
+        "value": 0.16161522080096405,
+        "displayValue": "0.1616",
+        "protocol": null
+      },
+      {
+        "id": "08:psydef:Kimi-K2.6",
+        "frameworkId": "08",
+        "taskId": "psydef",
+        "model": "Kimi-K2.6",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:tdc:DeepSeek-V4",
+        "frameworkId": "08",
+        "taskId": "tdc",
+        "model": "DeepSeek-V4",
+        "value": 0.7996081981238684,
+        "displayValue": "0.7996",
+        "protocol": null
+      },
+      {
+        "id": "08:tdc:GPT-5.6-Luna",
+        "frameworkId": "08",
+        "taskId": "tdc",
+        "model": "GPT-5.6-Luna",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
+      },
+      {
+        "id": "08:tdc:GPT-6-Luna",
+        "frameworkId": "08",
+        "taskId": "tdc",
+        "model": "GPT-6-Luna",
+        "value": 0.8644442598946754,
+        "displayValue": "0.8644",
+        "protocol": null
+      },
+      {
+        "id": "08:tdc:Kimi-K2.6",
+        "frameworkId": "08",
+        "taskId": "tdc",
+        "model": "Kimi-K2.6",
+        "value": null,
+        "displayValue": null,
+        "protocol": null
       }
     ],
     "profiles": [
@@ -1393,6 +1573,10 @@
       {
         "frameworkId": "07",
         "percent": 90
+      },
+      {
+        "frameworkId": "08",
+        "percent": 45.0
       }
     ],
     "trajectory": [
