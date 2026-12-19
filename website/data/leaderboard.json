@@ -14,7 +14,7 @@
         "sha256": "6837e2c4ffd3afaf5019cf62e8fc6774f564d4fbe8a31fc165b04a52b777aafe"
       }
     ],
-    "note": "The four JSON files are derived from frozen local evidence. Source roles can refer to different records; identity and final-artifact bindings are not established by this export. VeriLoop (08) and its cells are a post-snapshot addition and are not part of the 2026-10-15 paper snapshot."
+    "note": "The four JSON files are derived from frozen local evidence. Source roles can refer to different records; identity and final-artifact bindings are not established by this export. VeriLoop (08) and its cells are a post-snapshot addition and are not part of the 2026-10-15 paper snapshot. VeriLoop process profile uses nine post-snapshot conditions from the two available backbone labels."
   },
   "items": {
     "runs": [
@@ -1543,6 +1543,18 @@
           0.675
         ],
         "conditions": 10
+      },
+      {
+        "frameworkId": "08",
+        "values": [
+          0.511,
+          0.472,
+          0.694,
+          0.778,
+          0.583,
+          0.5
+        ],
+        "conditions": 9
       }
     ],
     "availability": [

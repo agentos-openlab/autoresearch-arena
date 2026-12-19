@@ -310,7 +310,7 @@ def readme_figure_svg(snapshot: dict) -> str:
     profile_data = json.loads((ROOT / "website/data/leaderboard.json").read_text(encoding="utf-8"))["items"]
     framework_data = json.loads((ROOT / "website/data/frameworks.json").read_text(encoding="utf-8"))["items"]
     framework_names = {entry["id"]: entry["name"] for entry in framework_data}
-    profiles = profile_data["profiles"]
+    profiles = [p for p in profile_data["profiles"] if p["frameworkId"] != "08"]
     dimensions = [
         "Plan quality",
         "Plan–execution alignment",
@@ -407,7 +407,7 @@ def framework_radar_cards_svg(snapshot: dict) -> str:
     profile_data = json.loads((ROOT / "website/data/leaderboard.json").read_text(encoding="utf-8"))["items"]
     framework_data = json.loads((ROOT / "website/data/frameworks.json").read_text(encoding="utf-8"))["items"]
     framework_names = {entry["id"]: entry["name"] for entry in framework_data}
-    profiles = sorted(profile_data["profiles"], key=lambda entry: entry["frameworkId"])
+    profiles = sorted((p for p in profile_data["profiles"] if p["frameworkId"] != "08"), key=lambda entry: entry["frameworkId"])
     if len(profiles) != 7 or any(profile.get("conditions") != 10 for profile in profiles):
         raise ValueError("expected seven profiles on the same ten conditions")
 

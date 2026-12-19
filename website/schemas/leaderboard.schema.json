@@ -40,7 +40,10 @@
                 "$ref": "common.schema.json#/$defs/frameworkId"
               },
               "conditions": {
-                "const": 10
+                "enum": [
+                  9,
+                  10
+                ]
               },
               "values": {
                 "type": "array",
