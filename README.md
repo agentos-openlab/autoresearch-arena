@@ -100,6 +100,12 @@ Evidence-linked process evaluation assesses planning, execution, observation use
   </a>
 </p>
 
+<p><strong>VeriLoop process profile (post-snapshot).</strong> Measured only on the two backbones available for its leaderboard row — nine conditions in total (five and four runs). The figure names the two backbones. The profile is descriptive and is not comparable to the historical ten-condition cohort.</p>
+
+<p align="center">
+  <img src="assets/veriloop-process-profile.svg" alt="VeriLoop six-dimensional process profile on nine post-snapshot conditions from the two available backbones" width="100%">
+</p>
+
 [Explore experimental trajectories](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/#trajectory)
 
 <a id="quick-start"></a>
