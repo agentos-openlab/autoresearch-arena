@@ -112,7 +112,7 @@ Acceptance commands:
 set -euo pipefail
 git rev-parse HEAD
 python3 scripts/arena.py list
-python3 scripts/arena.py run --topic all --framework all --dry-run   # 35 routes
+python3 scripts/arena.py run --topic all --framework all --dry-run   # 40 routes
 python3 scripts/validate_schemas.py --all-repo                      # 8 manifests incl. example
 for f in adapters/*/adapter.json; do python3 scripts/validate_schemas.py --manifest "$f"; done
 for m in trajectory_metrics trajectory_judge orchestrator hybrid_judge; do python3 judge/$m.py --help >/dev/null; done
@@ -127,7 +127,7 @@ Matrix acceptance:
 
 ```bash
 export TMPDIR="$(mktemp -d)"
-python3 scripts/run_matrix.py --dry-run --out "$TMPDIR/arena-plan.json"       # 140 conditions
+python3 scripts/run_matrix.py --dry-run --out "$TMPDIR/arena-plan.json"       # 160 conditions
 python3 scripts/run_matrix.py --preflight --out "$TMPDIR/arena-preflight.json"
 ```
 
@@ -135,7 +135,7 @@ Release candidate:
 
 ```bash
 python3 scripts/build_release.py --out-dir dist --version 0.3.0-rc1
-# verifies extraction without .git: list, 35-route dry-run, schema validation
+# verifies extraction without .git: list, 40-route dry-run, schema validation
 # writes dist/SHA256SUMS and dist/release-manifest.json (published: false)
 ```
 
@@ -144,7 +144,7 @@ python3 scripts/build_release.py --out-dir dist --version 0.3.0-rc1
 | level | achieved here | evidence |
 |---|---|---|
 | **Historical prior campaigns** | **yes** | complete `real_eval` runs and task scores exist for all seven frameworks on PsyDefDetect and for several other tasks; see [`historical-run-index.md`](historical-run-index.md). These are not new arena runs. |
-| **Dry-run success** | yes | 35 routes enumerate; 140 logical conditions enumerate; all are `experimental`/planned |
+| **Dry-run success** | yes | 40 routes enumerate; 160 logical conditions enumerate; all are `experimental`/planned |
 | **Real framework start** | **yes, four route starts** | AutoResearchClaw × PsyDefDetect (first attempt failed on an empty `goal.md`; Bianxie follow-up passed Stage 01–03; a later attempt completed all 23 stages), AutoResearchClaw × ARC-WBE-2026 (Stage 01 passed), and an EvoScientist prebuilt-runtime smoke (started, no contract artifacts). See `docs/real-start-20261214.md`, `docs/bounded-multi-route-20261214.md`, and [`autoresearchclaw-psydefdetect-evidence-20261214.md`](autoresearchclaw-psydefdetect-evidence-20261214.md). |
 | **Real run success** | **yes, one route completed** | AutoResearchClaw × PsyDefDetect finished 23/23 stages, promoted the root contract artifacts through the handoff, and passed idea verification. One route is not a matrix: the other 34 routes remain untested in the new runner. Token/cost is not recorded. |
 | **Formal scoring success** | **yes, one independent score** | the completed route has `scoring.state = independent_score`, `score_source = host_scorer`, `split = eval`, `rank_eligible = true`, score `0.11975784520844131`; independently recomputed from the prediction file. Process review is `not_requested`. |
