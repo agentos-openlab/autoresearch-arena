@@ -59,7 +59,6 @@ adapters/veriloop/launch.py
 assets/autoresearch-arena-overview.png
 assets/leaderboard-snapshot.svg
 assets/process-profiles.svg
-assets/veriloop-process-profile.svg
 configs/model-map.example.json
 configs/provider.example.toml
 contracts/arc_wbe_2026_contract.md
@@ -143,7 +142,6 @@ scripts/forbidden-hosts.txt
 scripts/gitleaks.toml
 scripts/preflight.py
 scripts/render_leaderboard.py
-scripts/render_veriloop_process_profile.py
 scripts/run_matrix.py
 scripts/run_record.py
 scripts/runner/my_framework_wrapper.sh
@@ -230,7 +228,6 @@ website/data/frameworks.json
 website/data/leaderboard.json
 website/data/runs.json
 website/data/tasks.json
-website/data/veriloop-process-profile.json
 website/lib/data.ts
 website/lib/export.mjs
 website/lib/participation.ts

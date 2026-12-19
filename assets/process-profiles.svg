@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1992" height="1008" viewBox="0 0 1992 1008" role="img" aria-labelledby="profiles-title profiles-desc">
 <title id="profiles-title">Six-dimensional process profiles</title>
-<desc id="profiles-desc">Seven radar charts, one per framework, using the same ten task–model conditions and a shared 0 to 1 scale. The profiles describe process behavior and do not form an overall ranking.</desc>
+<desc id="profiles-desc">Eight radar charts: the historical seven frameworks on the same ten task–model conditions, and VeriLoop on nine post-snapshot conditions measured only on the two available backbones. Shared 0 to 1 scale; descriptive, not an overall ranking.</desc>
 <rect width="1992" height="1008" fill="#ffffff"/>
 <text x="12.00" y="24.00" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.713" font-weight="700" text-anchor="start" dominant-baseline="middle">Six-dimensional process profiles</text>
-<text x="1980.00" y="24.00" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.363" font-weight="400" text-anchor="end" dominant-baseline="middle">Same ten task–model conditions per framework</text>
+<text x="1980.00" y="24.00" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.363" font-weight="400" text-anchor="end" dominant-baseline="middle">Ten conditions each · VeriLoop uses nine</text>
 <text x="246.00" y="87.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">AI-Researcher</text>
 <circle cx="246.00" cy="276.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
 <circle cx="246.00" cy="276.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
@@ -158,6 +158,28 @@
 <circle cx="1246.80" cy="817.56" r="5.76" fill="#006CA9"/>
 <circle cx="1184.65" cy="767.88" r="5.76" fill="#006CA9"/>
 <circle cx="1182.26" cy="694.74" r="5.76" fill="#006CA9"/>
+<text x="1747.20" y="543.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="34.290" font-weight="700" text-anchor="middle" dominant-baseline="middle">VeriLoop · 9 conditions</text>
+<circle cx="1747.20" cy="732.00" r="55.20" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<circle cx="1747.20" cy="732.00" r="110.40" fill="none" stroke="#D5DEE6" stroke-width="1.482"/>
+<line x1="1747.20" y1="732.00" x2="1747.20" y2="621.60" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="732.00" x2="1842.81" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="732.00" x2="1842.81" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="732.00" x2="1747.20" y2="842.40" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="732.00" x2="1651.59" y2="787.20" stroke="#D5DEE6" stroke-width="1.270"/>
+<line x1="1747.20" y1="732.00" x2="1651.59" y2="676.80" stroke="#D5DEE6" stroke-width="1.270"/>
+<text x="1747.20" y="584.40" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PQ</text>
+<text x="1875.03" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">PEA</text>
+<text x="1875.03" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ER</text>
+<text x="1747.20" y="879.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">OU</text>
+<text x="1619.37" y="805.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">ECC</text>
+<text x="1619.37" y="658.20" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="400" text-anchor="middle" dominant-baseline="middle">SC</text>
+<polygon points="1747.20,675.59 1792.33,705.95 1813.55,770.31 1747.20,817.89 1691.46,764.18 1699.40,704.40" fill="#0072B2" fill-opacity="0.20" stroke="#0067A0" stroke-width="3.175"/>
+<circle cx="1747.20" cy="675.59" r="5.76" fill="#006CA9"/>
+<circle cx="1792.33" cy="705.95" r="5.76" fill="#006CA9"/>
+<circle cx="1813.55" cy="770.31" r="5.76" fill="#006CA9"/>
+<circle cx="1747.20" cy="817.89" r="5.76" fill="#006CA9"/>
+<circle cx="1691.46" cy="764.18" r="5.76" fill="#006CA9"/>
+<circle cx="1699.40" cy="704.40" r="5.76" fill="#006CA9"/>
 <rect x="1502.40" y="516.00" width="480.00" height="444.00" rx="9.60" fill="none" stroke="#D5DEE6" stroke-width="1.693"/>
 <text x="1526.40" y="556.80" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="28.787" font-weight="700" text-anchor="start" dominant-baseline="middle">Scale: 0–1; rings at 0.5 and 1.0</text>
 <text x="1526.40" y="609.60" fill="#22384A" font-family="Arial, Helvetica, sans-serif" font-size="27.093" font-weight="400" text-anchor="start" dominant-baseline="middle">PQ: Plan Quality</text>
