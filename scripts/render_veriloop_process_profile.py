@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the post-snapshot VeriLoop six-dimensional process profile figure."""
+"""Render the combined VeriLoop process profile in the README card style."""
 
 from __future__ import annotations
 
@@ -12,30 +12,37 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "website/data/veriloop-process-profile.json"
 OUT = ROOT / "assets/veriloop-process-profile.svg"
-DIMENSIONS = ("PQ", "PEA", "ER", "OU", "ECC", "SC")
-COLORS = {"all": "#1a4b7c", "gpt": "#a76931", "ds": "#457d71"}
-DASHES = {"all": "", "gpt": ' stroke-dasharray="7 4"', "ds": ' stroke-dasharray="2 4"'}
-WIDTH, HEIGHT = 1000, 560
-CX, CY, RADIUS = 360.0, 320.0, 200.0
+CODES = ("PQ", "PEA", "ER", "OU", "ECC", "SC")
+INK = "#22384A"
+GRID = "#D5DEE6"
+BLUE = "#0072B2"
+BLUE_EDGE = "#0067A0"
+BLUE_DOT = "#006CA9"
+FONT = "Arial, Helvetica, sans-serif"
+WIDTH, HEIGHT = 1000, 620
+CX, CY, RADIUS = 500.0, 300.0, 170.0
+LABEL_RADIUS = 212.0
+ANGLES = [90.0, 30.0, -30.0, -90.0, -150.0, 150.0]
 
 
-def text(x: float, y: float, value: str, *, size: int = 13, color: str = "#24384a",
-         weight: str = "400", anchor: str = "start") -> str:
+def polar(angle: float, radius: float) -> tuple[float, float]:
+    radians = math.radians(angle)
+    return CX + radius * math.cos(radians), CY + radius * math.sin(radians)
+
+
+def text(x: float, y: float, value: str, *, size: float = 16, color: str = INK,
+         weight: str = "400", anchor: str = "middle") -> str:
     return (
-        f'<text x="{x:.1f}" y="{y:.1f}" fill="{color}" font-family="Arial,sans-serif" '
-        f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(value)}</text>'
+        f'<text x="{x:.2f}" y="{y:.2f}" fill="{color}" font-family="{FONT}" '
+        f'font-size="{size:.3f}" font-weight="{weight}" text-anchor="{anchor}" '
+        f'dominant-baseline="middle">{html.escape(value)}</text>'
     )
 
 
-def points(values: list[float]) -> str:
-    return " ".join(
-        f"{CX + RADIUS * value * math.cos(angle):.1f},{CY + RADIUS * value * math.sin(angle):.1f}"
-        for value, angle in zip(values, angles(), strict=True)
-    )
-
-
-def angles() -> list[float]:
-    return [-math.pi / 2 + index * math.tau / len(DIMENSIONS) for index in range(len(DIMENSIONS))]
+def circle(x: float, y: float, radius: float, *, fill: str,
+           stroke: str = "none", stroke_width: float = 0.0) -> str:
+    stroke_attr = f' stroke="{stroke}" stroke-width="{stroke_width:.3f}"' if stroke != "none" else ""
+    return f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="{fill}"{stroke_attr}/>'
 
 
 def main() -> int:
@@ -43,69 +50,43 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="fail if the figure is stale")
     args = parser.parse_args()
     payload = json.loads(DATA.read_text(encoding="utf-8"))
-    meta, series = payload["meta"], payload["series"]
-    assert [s["id"] for s in series] == ["all", "gpt", "ds"]
+    meta = payload["meta"]
+    combined = next(item for item in payload["series"] if item["id"] == "all")
+    gpt = next((item for item in payload["series"] if item["id"] == "gpt"), None)
+    ds = next((item for item in payload["series"] if item["id"] == "ds"), None)
+    values = combined["values"]
+    if len(values) != len(ANGLES):
+        raise SystemExit("expected six combined values")
 
     pieces = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="vl-title vl-desc">',
-        '<title id="vl-title">VeriLoop six-dimensional process profile</title>',
-        '<desc id="vl-desc">Post-snapshot VeriLoop process profile measured on nine conditions from the two backbones available for its leaderboard row: five runs from one backbone and four from the other.</desc>',
-        '<rect width="100%" height="100%" fill="#f4f7fa"/>',
-        text(48, 44, "AUTORESEARCH ARENA · POST-SNAPSHOT COMMUNITY ROW", size=12, color="#397e78", weight="700"),
-        text(48, 82, "VeriLoop · process profile", size=30, color="#183149", weight="700"),
-        text(48, 110, "Nine conditions · measured only on the two backbones available for the VeriLoop leaderboard row", size=14, color="#61788a"),
-        '<rect x="48" y="140" width="904" height="376" rx="14" fill="#ffffff" stroke="#dce5ec"/>',
+        '<title id="vl-title">VeriLoop process profile</title>',
+        '<desc id="vl-desc">Combined six-dimensional process profile for the post-snapshot VeriLoop row: nine conditions, measured only on the two backbones available for that row (five runs from one, four from the other), shared 0 to 1 scale.</desc>',
+        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#ffffff"/>',
+        text(24, 46, "VeriLoop process profile", size=32, weight="700", anchor="start"),
+        text(WIDTH - 24, 46, "Nine post-snapshot conditions · two backbones", size=22, anchor="end"),
     ]
 
-    for step in range(5, 0, -1):
-        scale = step / 5
-        ring = " ".join(
-            f"{CX + RADIUS * scale * math.cos(angle):.1f},{CY + RADIUS * scale * math.sin(angle):.1f}"
-            for angle in angles()
-        )
-        pieces.append(f'<polygon points="{ring}" fill="{"#f4f8fb" if step % 2 else "#ffffff"}" stroke="#dce5ec"/>')
+    for ring in (RADIUS / 2, RADIUS):
+        pieces.append(circle(CX, CY, ring, fill="none", stroke=GRID, stroke_width=1.6))
+    for angle in ANGLES:
+        end_x, end_y = polar(angle, RADIUS)
+        pieces.append(f'<line x1="{CX:.2f}" y1="{CY:.2f}" x2="{end_x:.2f}" y2="{end_y:.2f}" stroke="{GRID}" stroke-width="1.3"/>')
+    for code, angle in zip(CODES, ANGLES, strict=True):
+        label_x, label_y = polar(angle, LABEL_RADIUS)
+        pieces.append(text(label_x, label_y, code, size=20))
 
-    for index, angle in enumerate(angles()):
-        x_end = CX + RADIUS * math.cos(angle)
-        y_end = CY + RADIUS * math.sin(angle)
-        pieces.append(f'<line x1="{CX}" y1="{CY}" x2="{x_end:.1f}" y2="{y_end:.1f}" stroke="#dce5ec"/>')
-        label_x = CX + (RADIUS + 30) * math.cos(angle)
-        label_y = CY + (RADIUS + 30) * math.sin(angle) + 4
-        pieces.append(text(label_x, label_y, DIMENSIONS[index], size=14, color="#4f6576", weight="700", anchor="middle"))
-
-    for item in series:
-        pieces.append(
-            f'<polygon points="{points(item["values"])}" fill="{COLORS[item["id"]]}" fill-opacity="0.06" '
-            f'stroke="{COLORS[item["id"]]}" stroke-width="2" {DASHES[item["id"]]}/>'
-        )
-        for value, angle in zip(item["values"], angles(), strict=True):
-            pieces.append(
-                f'<circle cx="{CX + RADIUS * value * math.cos(angle):.1f}" '
-                f'cy="{CY + RADIUS * value * math.sin(angle):.1f}" r="2.6" fill="{COLORS[item["id"]]}"/>'
-            )
-
-    # Legend and values table on the right.
-    legend_x = 640
-    pieces.append(text(legend_x, 190, "SERIES", size=11, color="#667d8d", weight="700"))
-    for index, item in enumerate(series):
-        y = 216 + index * 26
-        pieces.append(f'<line x1="{legend_x}" y1="{y - 4}" x2="{legend_x + 26}" y2="{y - 4}" stroke="{COLORS[item["id"]]}" stroke-width="3" {DASHES[item["id"]]}/>')
-        pieces.append(text(legend_x + 34, y, item["label"], size=13, color="#24384a"))
-
-    pieces.append(text(legend_x, 330, "DIMENSION MEANS", size=11, color="#667d8d", weight="700"))
-    pieces.append(text(legend_x + 96, 330, "ALL", size=10, color="#667d8d", weight="700", anchor="end"))
-    pieces.append(text(legend_x + 176, 330, "GPT", size=10, color="#667d8d", weight="700", anchor="end"))
-    pieces.append(text(legend_x + 256, 330, "DS", size=10, color="#667d8d", weight="700", anchor="end"))
-    for index, dimension in enumerate(DIMENSIONS):
-        y = 356 + index * 24
-        pieces.append(text(legend_x, y, dimension, size=12, color="#24384a", weight="700"))
-        for offset, item in ((96, series[0]), (176, series[1]), (256, series[2])):
-            pieces.append(text(legend_x + offset, y, f"{item['values'][index]:.3f}", size=12, color="#40576a", anchor="end"))
+    vertices = [polar(angle, RADIUS * value) for value, angle in zip(values, ANGLES, strict=True)]
+    points = " ".join(f"{x:.2f},{y:.2f}" for x, y in vertices)
+    pieces.append(f'<polygon points="{points}" fill="{BLUE}" fill-opacity="0.20" stroke="{BLUE_EDGE}" stroke-width="1.8"/>')
+    for x, y in vertices:
+        pieces.append(circle(x, y, 5.0, fill=BLUE_DOT))
 
     pieces.extend([
-        text(48, 502, f"Judge: {meta['judgeVersion']} · nine runs from the two available backbones · descriptive means, not an overall ranking.", size=12, color="#667d8d"),
-        text(48, 524, "The judge model shares a family with one backbone; the profile is not comparable to the seven-framework ten-condition historical cohort.", size=12, color="#667d8d"),
+        text(24, 552, "Scale 0–1; rings at 0.5 and 1.0 · shared axes", size=16, color="#61788a", anchor="start"),
+        text(24, 578, f"Measured only on the two backbones available for its leaderboard row: {gpt['label']} and {ds['label']}.", size=16, color="#61788a", anchor="start"),
+        text(24, 602, f"Judge {meta['judgeVersion']} · descriptive means, not an overall ranking; not comparable to the seven-framework ten-condition historical cohort.", size=16, color="#61788a", anchor="start"),
         "</svg>",
     ])
     content = "\n".join(pieces) + "\n"
