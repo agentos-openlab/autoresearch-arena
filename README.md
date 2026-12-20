@@ -61,10 +61,11 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 
 > **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 40-route catalogue, and the 160-condition matrix scheduler.
 
+- **[2026.12.20]** Merged VeriLoop into the main leaderboard as framework 08 (160 design cells, 134 outcomes) and added its six-dimensional process profile from nine post-snapshot runs (five and four from the two available backbones). The README process figure now covers all eight frameworks and is rendered as a fixed-size PNG so it displays identically in every Markdown viewer.
+- **[2026.12.19]** Added the VeriLoop adapter and a post-snapshot VeriLoop row in the leaderboard covering all five tasks on two backbones, with ARC estimator-sandbox/interface and MountainCar starter-runtime contract fixes.
 - **[2026.12.14]** Added reproducible attempt manifests, host-side scoring checks, offline preflight, and the 140-condition matrix scheduler (`scripts/run_matrix.py`). Release packaging is a candidate draft; nothing has been published automatically.
 - **[2026.11.26]** Added six process scores for every framework to both leaderboards.
 - **[2026.11.23]** Released the public Arena: five tasks, seven adapters, 35 routes, and leaderboard tables in English and Chinese.
-- **[2026.12.19]** Added the VeriLoop adapter and a post-snapshot VeriLoop row in the leaderboard covering all five tasks on two backbones, with ARC estimator-sandbox/interface and MountainCar starter-runtime contract fixes.
 - **[2026.10.30]** Froze the paper snapshot used by the leaderboard.
 - **[2026.10.22]** Tagged [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) with the final review fixes.
 
