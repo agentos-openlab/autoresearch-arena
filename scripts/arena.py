@@ -813,7 +813,7 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--topic", choices=(*TOPICS, "all"), required=True,
                      help="Task ID, or 'all' to select all five tasks")
     choice = run.add_mutually_exclusive_group(required=True)
-    choice.add_argument("--framework", help="Built-in framework ID, or 'all' to select all seven frameworks")
+    choice.add_argument("--framework", help="Built-in framework ID, or 'all' to select all built-in frameworks")
     choice.add_argument("--adapter", type=Path, help="Directory containing a local adapter.json")
     run.add_argument("--dry-run", action="store_true", help="Show selected routes without setup or credentials")
     run.add_argument("--env-file", type=Path, help="Plain API environment assignments, not a shell script")

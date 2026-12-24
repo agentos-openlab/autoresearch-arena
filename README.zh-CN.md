@@ -30,9 +30,9 @@
 
 设计对应论文的三项贡献：
 
-- **保留原生流程的评测接口**：七个框架通过各自的原生入口运行；任务、模型、框架和评测批次条件被记录，输出映射为四类带来源引用的证据角色：计划、实验轨迹、最终报告和执行日志。
+- **保留原生流程的评测接口**：八个框架通过各自的原生入口运行；任务、模型、框架和评测批次条件被记录，输出映射为四类带来源引用的证据角色：计划、实验轨迹、最终报告和执行日志。
 - **证据关联的结果与过程评估**：任务专属的最终产物成绩，配合数值进展轨迹和六个过程维度：计划质量、计划—执行一致性、执行稳健性、观察利用、证据—结论闭合、状态一致性。
-- **实证评测与测量审计**：覆盖七个框架、五项任务和四个模型配置；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
+- **实证评测与测量审计**：覆盖八个框架、五项任务和四个模型配置（VeriLoop 为 post-snapshot 补充）；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
 
 五项任务以无基线为主：四项从零开始，MountainCar-Continuous 使用一个已记录、冻结的 MLGym PPO 起始实现。
 
@@ -59,7 +59,7 @@
 <a id="news"></a>
 ## 📰 动态
 
-> **仓库版本说明。** [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) 是旧的三任务发布包，不包含 `scripts/arena.py` 和 `adapters/`。本 README 中的五任务运行器、35 条路由目录和 140 条件矩阵调度命令，请使用当前 `main` 分支或 `e25bb6e1` 之后的提交。
+> **仓库版本说明。** [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) 是旧的三任务发布包，不包含 `scripts/arena.py` 和 `adapters/`。本 README 中的五任务运行器、40 条路由目录和 160 条件矩阵调度命令，请使用当前 `main` 分支或 `e25bb6e1` 之后的提交。
 
 - **[2026.12.14]** 新增可复核的 attempt 清单、主机侧评分校验、离线预检和 140 条件矩阵调度器（`scripts/run_matrix.py`）。发布包仅为候选草稿，未自动发布。
 - **[2026.11.26]** 为中英文榜单补充每个框架的六项过程评分。
@@ -71,7 +71,7 @@
 <a id="leaderboard"></a>
 ## 📊 榜单
 
-查看科研智能体在 **5 项任务、7 个框架和 4 个骨干模型**下的表现，包括任务成绩、实验进展，以及关联证据的过程评估。
+查看科研智能体在 **5 项任务、8 个框架和 4 个骨干模型**下的表现，包括任务成绩、实验进展，以及关联证据的过程评估（VeriLoop 为 post-snapshot 补充）。
 
 [**交互式榜单**](https://agentos-openlab.github.io/autoresearch-arena/zh/leaderboard/) · [完整结果](results/leaderboard.zh-CN.md) · [评测说明](results/README.md)
 
@@ -95,7 +95,7 @@
 
 <p align="center">
   <a href="results/leaderboard.zh-CN.md">
-    <img src="assets/process-profiles.svg" alt="七个框架各自的六维雷达图，统一使用 0–1 刻度" width="100%">
+    <img src="assets/process-profiles.png" alt="八个框架的六维雷达图（七个历史框架与 VeriLoop），统一使用 0–1 刻度" width="100%">
   </a>
 </p>
 
@@ -122,7 +122,7 @@ python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
 ```
 
-`list` 会列出可用任务、适配器和路线状态。试运行只打印 35 组框架–任务组合，不启动容器。
+`list` 会列出可用任务、适配器和路线状态。试运行只打印 40 组框架–任务组合，不启动容器。
 
 ### 2. 配置模型服务
 
@@ -146,10 +146,10 @@ python3 scripts/arena.py run --topic psydefdetect --framework autoresearchclaw
 ### 4. 运行更多路线
 
 ```bash
-# 在同一任务上运行全部七个适配器
+# 在同一任务上运行全部八个适配器
 python3 scripts/arena.py run --topic psydefdetect --framework all
 
-# 按顺序运行完整的 35 条路线
+# 按顺序运行完整的 40 条路线
 python3 scripts/arena.py run --topic all --framework all
 ```
 
@@ -178,7 +178,7 @@ python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 
 ```text
 autoresearch-arena/
-├── adapters/        # 七个框架适配器：Dockerfile、adapter.json、launch.py
+├── adapters/        # 八个框架适配器：Dockerfile、adapter.json、launch.py
 ├── configs/         # 模型服务配置示例
 ├── contracts/       # 冻结的任务契约：数据边界、指标、预算
 ├── docs/            # 快速开始、规则、指标体系、FAQ、验证语义

@@ -16,7 +16,7 @@ export default function Page() {
         <span className="index">01 / CURRENT BENCHMARK</span>
         <h2>Run the Arena topics</h2>
         <p>
-          The Arena repository provides five topics, adapters for seven research-agent frameworks, a local batch runner, and instructions for adding another framework. The runner lets you choose one topic across the built-in adapters or one framework across its available topics. It reports unsupported combinations in the run summary.
+          The Arena repository provides five topics, adapters for eight research-agent frameworks, a local batch runner, and instructions for adding another framework. The runner lets you choose one topic across the built-in adapters or one framework across its available topics. It reports unsupported combinations in the run summary.
         </p>
         <p>
           Choose a model API provider that works with your framework and configure its endpoint, API key, and model name locally. The repository does not select a provider. Results are grouped by topic, model, and protocol, and require evidence review before publication.

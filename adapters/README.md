@@ -1,6 +1,6 @@
 # Built-in adapter notes
 
-The seven built-in adapters provide launch commands for all five topics (35 framework/topic routes). Every route remains `experimental` until it completes a fresh end-to-end run and artifact review. Check the route catalogue before starting a batch:
+The eight built-in adapters provide launch commands for all five topics (40 framework/topic routes). Every route remains `experimental` until it completes a fresh end-to-end run and artifact review. Check the route catalogue before starting a batch:
 
 ```bash
 python3 scripts/arena.py list

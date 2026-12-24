@@ -1,4 +1,4 @@
-# Release candidate draft — v0.3.0-rc1
+# Release candidate draft — v0.3.0-rc2
 
 Status: **candidate only; not published**. No tag, GitHub Release, website
 deploy, or package upload has been performed. Publication requires the project
@@ -7,14 +7,14 @@ owner's authorization.
 ## Why this candidate exists
 
 The legacy `v0.2.3` package predates `scripts/arena.py` and `adapters/`. A reader
-who downloads that archive cannot run the five-task runner, the 35-route
-catalogue, or the 140-condition matrix described in the current documentation.
-This candidate is built from the `fix/arena-community-repro` candidate branch
-commit recorded in `dist/release-manifest.json`; it is not merged or published.
+who downloads that archive cannot run the five-task runner, the 40-route
+catalogue, or the 160-condition matrix described in the current documentation.
+This candidate is built from the current `main` commit; the commit and artifact
+hashes are recorded in `dist/release-manifest.json`; it is not published.
 
 ## Candidate contents
 
-- 7 built-in adapter manifests and their launch code
+- 8 built-in adapter manifests and their launch code (including VeriLoop)
 - 5 task contracts
 - frozen split manifests with SHA-256
 - `scripts/arena.py`, `scripts/preflight.py`, `scripts/run_matrix.py`,
@@ -28,14 +28,14 @@ commit recorded in `dist/release-manifest.json`; it is not merged or published.
 ## Build and verification
 
 ```bash
-python3 scripts/build_release.py --out-dir dist --version 0.3.0-rc1
+python3 scripts/build_release.py --out-dir dist --version 0.3.0-rc2
 ```
 
 The builder:
 
 1. reads Git-tracked files (never private runs or local data);
-2. writes `autoresearch-arena-0.3.0-rc1.zip` and `.tar.gz`;
-3. extracts the ZIP without `.git` and runs `arena.py list`, the 35-route
+2. writes `autoresearch-arena-0.3.0-rc2.zip` and `.tar.gz`;
+3. extracts the ZIP without `.git` and runs `arena.py list`, the 40-route
    dry-run, and `validate_schemas.py --all-repo`;
 4. writes `dist/SHA256SUMS` and `dist/release-manifest.json` with
    `published: false`.
@@ -57,9 +57,10 @@ end-to-end research run.
 
 ## Known limitations
 
-- One bounded real-start attempt was made (AutoResearchClaw × PsyDefDetect); it
-  failed at Stage 01 with an empty `goal.md`, so there is no completed real run
-  or formal score for this candidate.
+- One bounded real-run route has completed: AutoResearchClaw × PsyDefDetect
+  received an independent host score (`0.11975784520844131`, `rank_eligible:
+  true`). The matrix still has no completed run for the other routes; planning a
+  condition is not evidence that it ran.
 - No historical score was recomputed; only table rendering is reproducible.
 - The private paper snapshot root is not included.
 - ARIS is x86_64-only; AI-Scientist-v2's native model allowlist remains in force.

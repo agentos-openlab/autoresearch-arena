@@ -29,8 +29,9 @@ records one completed `rceval-arena` route, not a historical result.
 
 One real run has completed and one independent formal score was produced:
 AutoResearchClaw × PsyDefDetect, score `0.11975784520844131`,
-`rank_eligible: true`, no process review requested. The matrix still reports 140
-enumerable conditions; 1 condition has a completed new-runner attempt and score,
+`rank_eligible: true`, no process review requested. The matrix currently reports
+160 enumerable conditions (40 routes; the 140-cell paper snapshot remains the
+historical design); 1 condition has a completed new-runner attempt and score,
 1 condition was attempted twice before completion (the earlier attempts are not
 counted as success), and two additional routes were smoke-started
 (AutoResearchClaw × ARC-WBE-2026, EvoScientist × PsyDefDetect). The evidence is

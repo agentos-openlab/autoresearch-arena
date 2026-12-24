@@ -4,7 +4,7 @@
 
 ## §0 评测范围
 
-当前版本提供五个任务：BabyLM-10M、MountainCar-Continuous、ARC-WBE-2026、PsyDefDetect 和 TDC-ADMET-Tox。仓库包含七个框架适配器，共 35 组任务路由；启动状态以 `python3 scripts/arena.py list` 显示的结果为准。
+当前版本提供五个任务：BabyLM-10M、MountainCar-Continuous、ARC-WBE-2026、PsyDefDetect 和 TDC-ADMET-Tox。仓库包含八个框架适配器，共 40 组任务路由；启动状态以 `python3 scripts/arena.py list` 显示的结果为准。
 
 ## §1 榜单口径
 
@@ -78,7 +78,7 @@ python3 scripts/arena.py run --topic psydefdetect --framework all
 python3 scripts/arena.py run --topic all --framework autoresearchclaw
 ```
 
-运行完整的 35 组组合：
+运行完整的 40 组组合：
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all

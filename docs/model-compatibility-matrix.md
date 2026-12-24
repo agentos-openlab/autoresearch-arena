@@ -1,7 +1,9 @@
 # Model compatibility matrix
 
 The matrix is the historical design **5 tasks × 7 frameworks × 4 recorded model
-labels = 140 logical conditions**. The four display labels are read from
+labels = 140 logical conditions**. The current scheduler enumerates **160**
+conditions (eight frameworks, including VeriLoop); the 140-cell paper snapshot
+remains the historical design. The four display labels are read from
 [`results/leaderboard.csv`](../results/leaderboard.csv); this document calls
 them **M1–M4** because a display label is not a service model ID. The scheduler
 maps them only through an explicit `--model-map` or `ARENA_MODEL_ALIASES`
@@ -11,11 +13,11 @@ entry.
 
 | claim | status |
 |---|---|
-| routes declared by the seven built-in adapters | 35 |
+| routes declared by the eight built-in adapters | 40 |
 | prior `real_eval` complete runs | **yes** for all seven frameworks on PsyDefDetect and several other tasks; see [`historical-run-index.md`](historical-run-index.md) |
 | routes with a fresh end-to-end run in this work | **1 route**: AutoResearchClaw × PsyDefDetect; see [`autoresearchclaw-psydefdetect-evidence-20261214.md`](autoresearchclaw-psydefdetect-evidence-20261214.md) |
 | routes with a real framework start | **4 route starts**: AutoResearchClaw × PsyDefDetect (completed), AutoResearchClaw × ARC-WBE-2026, and one EvoScientist prebuilt-runtime smoke (not an official adapter run) |
-| conditions enumerable offline | 140 |
+| conditions enumerable offline | 160 current (140 in the historical paper design) |
 | conditions with a local service-model mapping | 0 for the historical M1–M4 labels (no map supplied); the completed route used an explicitly supplied service model |
 | conditions attempted with a real model | **1 condition** completed and scored (PsyDefDetect × AutoResearchClaw); earlier attempts on the same condition plus 2 additional route smoke starts are not counted as success |
 | conditions with an independent formal score | **1** (`independent_score`, `host_scorer`, `rank_eligible: true`, score `0.11975784520844131`) |
@@ -96,7 +98,7 @@ python3 scripts/run_matrix.py --preflight \
 
 `--preflight` reports counts by status and one row per condition. `--run`
 creates a fresh attempt directory for every try and never reuses a historical
-score. Expanding the plan to 140 rows is **not** 140 valid runs.
+score. Expanding the plan to 160 rows is **not** 160 valid runs.
 
 ## Missing evidence needed for a stronger claim
 

@@ -97,7 +97,7 @@ Keep `.env` local. Do not put credentials in adapter files, command-line argumen
 python3 scripts/arena.py list
 ```
 
-The catalogue shows all five topics and seven built-in adapters, including the status of each route. Check [adapter notes](../adapters/README.md) for model and platform requirements. `unsupported` means that adapter has no declared launch command for the topic. `experimental` means a launch configuration exists but has not completed full public verification. A dry run prints the selected routes without requiring Docker, data downloads, or API settings:
+The catalogue shows all five topics and eight built-in adapters, including the status of each route. Check [adapter notes](../adapters/README.md) for model and platform requirements. `unsupported` means that adapter has no declared launch command for the topic. `experimental` means a launch configuration exists but has not completed full public verification. A dry run prints the selected routes without requiring Docker, data downloads, or API settings:
 
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --framework all --dry-run
@@ -118,7 +118,7 @@ Run one framework on all topics:
 python3 scripts/arena.py run --topic all --framework autoresearchclaw
 ```
 
-Run the complete 35-route matrix sequentially:
+Run the complete 40-route matrix sequentially:
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all
@@ -126,9 +126,9 @@ python3 scripts/arena.py run --topic all --framework all
 
 Every attempt writes `run_manifest.json` at its run root. It records the attempt id, logical condition id, artifact hashes, execution/scoring/review states, and whether the score is rank-eligible. See [`run-record.md`](run-record.md). Legacy `workspace/`, `logs/e2e.log`, `local_metrics.json`, and batch `summary.json` remain readable.
 
-## Plan the 140 conditions
+## Plan the 160 conditions (140 historical)
 
-The historical design is 5 tasks × 7 frameworks × 4 recorded model labels = 140 logical conditions. Enumerate and preflight them offline (no Docker, data download, or model call):
+The historical design is 5 tasks × 7 frameworks × 4 recorded model labels = 140 logical conditions; the current scheduler enumerates 160 conditions (eight frameworks, including VeriLoop). Enumerate and preflight them offline (no Docker, data download, or model call):
 
 ```bash
 export TMPDIR="$(mktemp -d)"
@@ -136,7 +136,7 @@ python3 scripts/run_matrix.py --dry-run --out "$TMPDIR/arena-plan.json"
 python3 scripts/run_matrix.py --preflight --out "$TMPDIR/arena-preflight.json"
 ```
 
-A historical label is not a service model ID. Map it explicitly with `--model-map configs/model-map.example.json` or `ARENA_MODEL_ALIASES`; unmapped labels stay blocked before any paid call. `scripts/run_matrix.py --run` is explicit, serial by default, writes an atomic state file, resumes completed conditions, and creates a new attempt directory for retries. Planning 140 conditions is not evidence that any of them ran.
+A historical label is not a service model ID. Map it explicitly with `--model-map configs/model-map.example.json` or `ARENA_MODEL_ALIASES`; unmapped labels stay blocked before any paid call. `scripts/run_matrix.py --run` is explicit, serial by default, writes an atomic state file, resumes completed conditions, and creates a new attempt directory for retries. Planning 160 conditions is not evidence that any of them ran.
 
 The runner prepares only the selected topics, then executes each declared route in a separate container. Unsupported routes appear in the batch summary. The command returns a nonzero status if any route is unsupported, fails, or its local scorer reports an error; completed runs and their local metrics remain in the batch directory. Select a single topic and framework to rerun a specific combination.
 

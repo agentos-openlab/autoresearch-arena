@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Offline-first matrix scheduler for the 140 logical Arena conditions.
+"""Offline-first matrix scheduler for the 160 current Arena conditions.
 
-The matrix is task × framework × historical model label (5 × 7 × 4). It never
-treats a historical score as a new-run input. Dry-run and preflight are fully
-offline; `--run` is explicit and serial by default.
+The current matrix is task × framework × historical model label (5 × 8 × 4 =
+160); the paper snapshot is 5 × 7 × 4 = 140. It never treats a historical score
+as a new-run input. Dry-run and preflight are fully offline; `--run` is explicit
+and serial by default.
 
 State is stored atomically in one JSON file. Each attempt gets its own
 directory and attempt id; a retry never reuses an old success directory.

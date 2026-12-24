@@ -6,11 +6,11 @@
 
 **Which topics and frameworks are included?**
 
-There are five topics: BabyLM-10M, MountainCar-Continuous, ARC-WBE-2026, PsyDefDetect, and TDC-ADMET-Tox. Seven built-in framework adapters are listed by `python3 scripts/arena.py list`, together with their route status.
+There are five topics: BabyLM-10M, MountainCar-Continuous, ARC-WBE-2026, PsyDefDetect, and TDC-ADMET-Tox. Eight built-in framework adapters are listed by `python3 scripts/arena.py list`, together with their route status.
 
 **Can I run all topics and frameworks with one command?**
 
-Yes. All seven built-in adapters declare launch commands for all five topics. Run the complete 35-route matrix sequentially with:
+Yes. All eight built-in adapters declare launch commands for all five topics. Run the complete 40-route matrix sequentially with:
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all

@@ -91,7 +91,7 @@ python3 scripts/arena.py run \
 python3 scripts/arena.py list
 ```
 
-目录会列出五项任务、七个内置适配器及其路由状态。具体模型和平台要求见[适配器说明](../adapters/README.md)。`unsupported` 表示该组合没有启动命令；`experimental` 表示已有启动配置，但尚未完成公开端到端验证。可先用 `--dry-run` 查看组合，无需 Docker、数据或 API 配置：
+目录会列出五项任务、八个内置适配器及其路由状态。具体模型和平台要求见[适配器说明](../adapters/README.md)。`unsupported` 表示该组合没有启动命令；`experimental` 表示已有启动配置，但尚未完成公开端到端验证。可先用 `--dry-run` 查看组合，无需 Docker、数据或 API 配置：
 
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --framework all --dry-run
@@ -112,7 +112,7 @@ python3 scripts/arena.py run --topic psydefdetect --framework all
 python3 scripts/arena.py run --topic all --framework autoresearchclaw
 ```
 
-按顺序运行完整的 35 组组合：
+按顺序运行完整的 40 组组合：
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all
@@ -120,9 +120,9 @@ python3 scripts/arena.py run --topic all --framework all
 
 每次尝试都会在运行根目录写入 `run_manifest.json`，记录 attempt id、逻辑条件 id、产物哈希、执行/评分/评审状态和是否具备榜单资格。字段定义见 [`run-record.md`](run-record.md)。旧的 `workspace/`、`logs/e2e.log`、`local_metrics.json` 和批次 `summary.json` 仍可读取。
 
-## 规划 140 个条件
+## 规划 160 个条件（140 为历史设计）
 
-历史设计为 5 个任务 × 7 个框架 × 4 个记录模型标签 = 140 个逻辑条件。以下命令完全离线枚举和预检，不启动 Docker、不下载数据、不调用模型：
+历史设计为 5 个任务 × 7 个框架 × 4 个记录模型标签 = 140 个逻辑条件；当前调度器枚举 160 个条件（八个框架，含 VeriLoop）。以下命令完全离线枚举和预检，不启动 Docker、不下载数据、不调用模型：
 
 ```bash
 export TMPDIR="$(mktemp -d)"
@@ -130,7 +130,7 @@ python3 scripts/run_matrix.py --dry-run --out "$TMPDIR/arena-plan.json"
 python3 scripts/run_matrix.py --preflight --out "$TMPDIR/arena-preflight.json"
 ```
 
-历史标签不是服务模型 ID。请用 `--model-map configs/model-map.example.json` 或 `ARENA_MODEL_ALIASES` 显式映射；未映射的标签会在任何付费调用前保持阻塞。`scripts/run_matrix.py --run` 必须显式启用，默认串行，使用原子状态文件断点续跑，重试会创建新的 attempt 目录。枚举出 140 个条件不等于其中任何一条已经真实运行。
+历史标签不是服务模型 ID。请用 `--model-map configs/model-map.example.json` 或 `ARENA_MODEL_ALIASES` 显式映射；未映射的标签会在任何付费调用前保持阻塞。`scripts/run_matrix.py --run` 必须显式启用，默认串行，使用原子状态文件断点续跑，重试会创建新的 attempt 目录。枚举出 160 个条件不等于其中任何一条已经真实运行。
 
 运行器只准备所选任务，并在独立容器中逐项执行。未支持的组合会记入批次摘要；只要有组合不支持、运行失败或评分器报错，命令就会以非零状态退出。已完成的运行及本地指标仍保存在批次目录中。需要重跑单项时，明确选择一个任务和一个框架。
 

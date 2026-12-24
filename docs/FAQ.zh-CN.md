@@ -6,11 +6,11 @@
 
 **当前提供哪些任务和框架？**
 
-当前有 BabyLM-10M、MountainCar-Continuous、ARC-WBE-2026、PsyDefDetect 和 TDC-ADMET-Tox 五项任务。七个内置框架适配器及各任务路由状态可通过 `python3 scripts/arena.py list` 查看。
+当前有 BabyLM-10M、MountainCar-Continuous、ARC-WBE-2026、PsyDefDetect 和 TDC-ADMET-Tox 五项任务。八个内置框架适配器及各任务路由状态可通过 `python3 scripts/arena.py list` 查看。
 
 **能否一条命令运行全部任务和框架？**
 
-可以。七个内置适配器均声明了五项任务的启动命令。使用以下命令按顺序运行完整的 35 组组合：
+可以。八个内置适配器均声明了五项任务的启动命令。使用以下命令按顺序运行完整的 40 组组合：
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all

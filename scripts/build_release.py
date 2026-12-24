@@ -2,7 +2,7 @@
 """Build a deterministic release candidate from Git-tracked files.
 
 The archive is not published. It is extracted to a temporary directory without
-Git metadata and must pass `arena.py list`, the 35-route dry-run, and schema
+Git metadata and must pass `arena.py list`, the 40-route dry-run, and schema
 validation before the manifest is written.
 """
 from __future__ import annotations
