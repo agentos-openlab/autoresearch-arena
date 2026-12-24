@@ -263,14 +263,19 @@ def prepare_image(adapter: dict, route: dict, cache: Path) -> str:
     recipe = adapter["directory"] / route["dockerfile"]
     signature = hashlib.sha256(recipe.read_bytes() + adapter["upstream_commit"].encode()).hexdigest()[:16]
     tag = f"rceval-arena/{adapter['id']}:{signature}"
-    with (cache / ".build.lock").open("a") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+    lock_path = cache / f".build-{signature}.lock"
+    lock_fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR | os.O_CLOEXEC)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX)
         found = subprocess.run(["docker", "image", "inspect", tag], env=tool_env(),
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         if found.returncode != 0:
             checkout = checkout_framework(adapter, cache)
             check_call(["docker", "build", "--file", str(recipe), "--tag", tag, str(checkout)],
                        f"Build runtime for {adapter['id']}", timeout=3600)
+    finally:
+        fcntl.flock(lock_fd, fcntl.LOCK_UN)
+        os.close(lock_fd)
     return tag
 
 
