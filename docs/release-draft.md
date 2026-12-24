@@ -1,8 +1,9 @@
 # Release candidate draft — v0.3.0-rc2
 
-Status: **candidate only; not published**. No tag, GitHub Release, website
-deploy, or package upload has been performed. Publication requires the project
-owner's authorization.
+Status: **published as a GitHub pre-release** (`v0.3.0-rc2`, 2026-12-24) after
+explicit owner approval. The archive is an offline-verified candidate: no
+Docker image, dataset, or model API was used to build it, and publication does
+not turn the offline checks into end-to-end research runs.
 
 ## Why this candidate exists
 
@@ -76,9 +77,9 @@ untouched.
 
 ## Publication checklist (owner)
 
-- [ ] Re-run the full offline acceptance commands on the candidate commit.
-- [ ] Confirm `git status` is clean and the allowlist/release gate passes.
-- [ ] Review the candidate manifest and `docs/remaining-issues.md`.
-- [ ] Decide whether an authorized real run is required before publication.
-- [ ] Build the final archive from the candidate commit; record SHA-256.
-- [ ] Publish only after explicit approval; do not include private runs or keys.
+- [x] Re-run the full offline acceptance commands on the candidate commit.
+- [x] Confirm `git status` is clean and the allowlist/release gate passes.
+- [x] Review the candidate manifest and `docs/remaining-issues.md`.
+- [x] Decide whether an authorized real run is required before publication.
+- [x] Build the final archive from the candidate commit; record SHA-256.
+- [x] Publish only after explicit approval; do not include private runs or keys.
