@@ -14,7 +14,7 @@ Usage:
 
 The runner is serial by design: one step runs at a time, and a failing step does
 not stop the remaining steps. Use ``scripts/run_matrix.py`` for the full
-task-by-framework-by-model design matrix.
+task / framework / model design matrix.
 """
 from __future__ import annotations
 

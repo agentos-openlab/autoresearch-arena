@@ -1,0 +1,3 @@
+# False positive: prose in the first workflow-runner commit looked like an
+# sk- style token; the phrase was reworded after that commit.
+4d878d5f7ddfd4247f14f706151dee35d699d85b:scripts/run_workflow.py:openai-sk-style:17

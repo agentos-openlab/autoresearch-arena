@@ -248,3 +248,11 @@ website/scripts/data.test.mjs
 website/scripts/export.test.mjs
 website/scripts/validate-data.mjs
 website/tsconfig.json
+docs/workflows.md
+docs/workflows.zh-CN.md
+schemas/workflow.schema.json
+scripts/run_workflow.py
+tests/test_run_workflow.py
+workflows/custom-adapter.example.json
+workflows/example.json
+.gitleaksignore
