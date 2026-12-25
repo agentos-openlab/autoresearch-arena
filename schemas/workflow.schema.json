@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentos-openlab.github.io/autoresearch-arena/schemas/workflow.schema.json",
+  "title": "AutoResearch Arena workflow",
+  "description": "Multi-step workflow consumed by scripts/run_workflow.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "steps"],
+  "properties": {
+    "schema_version": {"const": "arena-workflow/v1"},
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "description": {"type": "string"},
+    "settings": {"$ref": "#/$defs/settings"},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/step"}
+    }
+  },
+  "$defs": {
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "env_file": {"type": "string", "minLength": 1},
+        "data_dir": {"type": "string", "minLength": 1},
+        "timeout": {"type": "integer", "minimum": 1},
+        "judge": {"type": "boolean"}
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "topic": {
+          "enum": [
+            "arc_wbe_2026",
+            "babylm",
+            "mountaincar_continuous",
+            "psydefdetect",
+            "tdc_admet_tox"
+          ]
+        },
+        "framework": {"type": "string", "minLength": 1},
+        "adapter": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "env_file": {"type": "string", "minLength": 1},
+        "data_dir": {"type": "string", "minLength": 1},
+        "timeout": {"type": "integer", "minimum": 1},
+        "judge": {"type": "boolean"}
+      },
+      "anyOf": [
+        {"required": ["framework"]},
+        {"required": ["adapter"]}
+      ]
+    }
+  }
+}

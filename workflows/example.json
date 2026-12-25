@@ -1,0 +1,21 @@
+{
+  "schema_version": "arena-workflow/v1",
+  "name": "two-topic-check",
+  "description": "Run AutoResearchClaw on PsyDefDetect, then ARIS on ARC-WBE-2026, and summarize both runs.",
+  "settings": {
+    "timeout": 7200,
+    "judge": false
+  },
+  "steps": [
+    {
+      "id": "psydef",
+      "topic": "psydefdetect",
+      "framework": "autoresearchclaw"
+    },
+    {
+      "id": "arc",
+      "topic": "arc_wbe_2026",
+      "framework": "aris"
+    }
+  ]
+}

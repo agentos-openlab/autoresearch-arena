@@ -13,6 +13,7 @@ Usage:
   python3 scripts/validate_schemas.py --provenance FILE
   python3 scripts/validate_schemas.py --trace      FILE
   python3 scripts/validate_schemas.py --environment FILE
+  python3 scripts/validate_schemas.py --workflow     FILE
   python3 scripts/validate_schemas.py --all-repo        # the templates shipped in this repo
 
 All modes print one JSON payload on stdout and exit 0 (passed) or 1
@@ -29,7 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ADAPTER_SCHEMA = ROOT / "schemas" / "adapter.schema.json"
 RUNS_SCHEMA = ROOT / "schemas" / "runs.schema.json"
+WORKFLOW_SCHEMA = ROOT / "schemas" / "workflow.schema.json"
 MANIFEST = ROOT / "templates" / "example-adapter" / "adapter.json"
+EXAMPLE_WORKFLOW = ROOT / "workflows" / "example.json"
+EXAMPLE_CUSTOM_WORKFLOW = ROOT / "workflows" / "custom-adapter.example.json"
 GOLDEN = ROOT / "templates" / "submission" / "golden_tdc_admet_tox"
 
 
@@ -170,6 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--provenance", type=Path)
     parser.add_argument("--trace", type=Path)
     parser.add_argument("--environment", type=Path)
+    parser.add_argument("--workflow", type=Path)
     parser.add_argument("--all-repo", action="store_true")
     args = parser.parse_args(argv)
 
@@ -180,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
             ("provenance", RUNS_SCHEMA, "provenance", GOLDEN / "PROVENANCE.json"),
             ("trace", RUNS_SCHEMA, "trace", GOLDEN / "workspace" / "experiment_trace.json"),
             ("environment", RUNS_SCHEMA, "environment", GOLDEN / "workspace" / "environment.json"),
+            ("workflow", WORKFLOW_SCHEMA, None, EXAMPLE_WORKFLOW),
+            ("workflow/custom-adapter", WORKFLOW_SCHEMA, None, EXAMPLE_CUSTOM_WORKFLOW),
         ]
         checks.extend(
             (f"manifest/{path.parent.name}", ADAPTER_SCHEMA, None, path)
@@ -194,8 +201,12 @@ def main(argv: list[str] | None = None) -> int:
             checks.append(("trace", RUNS_SCHEMA, "trace", args.trace))
         if args.environment:
             checks.append(("environment", RUNS_SCHEMA, "environment", args.environment))
+        if args.workflow:
+            checks.append(("workflow", WORKFLOW_SCHEMA, None, args.workflow))
     if not checks:
-        parser.error("pass one of --manifest / --provenance / --trace / --environment / --all-repo")
+        parser.error(
+            "pass one of --manifest / --provenance / --trace / --environment / --workflow / --all-repo"
+        )
 
     results: dict[str, list[str]] = {}
     failed = False

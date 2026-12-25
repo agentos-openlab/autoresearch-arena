@@ -18,8 +18,9 @@ hashes are recorded in `dist/release-manifest.json`; it is not published.
 - 8 built-in adapter manifests and their launch code (including VeriLoop)
 - 5 task contracts
 - frozen split manifests with SHA-256
-- `scripts/arena.py`, `scripts/preflight.py`, `scripts/run_matrix.py`,
-  `scripts/run_record.py`
+- `scripts/arena.py`, `scripts/preflight.py`, `scripts/run_workflow.py`,
+  `scripts/run_matrix.py`, `scripts/run_record.py`
+- multi-step workflow schema and example configurations (`schemas/workflow.schema.json`, `workflows/`)
 - host-side scoring code, including TDC private-label preparation
 - judge prompts and the independent `process_review.json` writer
 - English and Chinese README/quickstart

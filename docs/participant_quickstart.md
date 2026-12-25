@@ -126,6 +126,17 @@ python3 scripts/arena.py run --topic all --framework all
 
 Every attempt writes `run_manifest.json` at its run root. It records the attempt id, logical condition id, artifact hashes, execution/scoring/review states, and whether the score is rank-eligible. See [`run-record.md`](run-record.md). Legacy `workspace/`, `logs/e2e.log`, `local_metrics.json`, and batch `summary.json` remain readable.
 
+## Run a multi-step workflow
+
+Combine several task/framework steps (including custom adapters) in one JSON file and run them with one command:
+
+```bash
+python3 scripts/run_workflow.py workflows/example.json --dry-run
+python3 scripts/run_workflow.py workflows/example.json
+```
+
+The dry run prints the resolved routes, run settings and exact commands without Docker or credentials. A real run writes `workflow_summary.json` with per-step status, batch directories, console logs and available scores; a failing step does not stop the remaining steps. See [`workflows.md`](workflows.md) for the config format, output layout and a custom-adapter example.
+
 ## Plan the 160 conditions (140 historical)
 
 The historical design is 5 tasks × 7 frameworks × 4 recorded model labels = 140 logical conditions; the current scheduler enumerates 160 conditions (eight frameworks, including VeriLoop). Enumerate and preflight them offline (no Docker, data download, or model call):

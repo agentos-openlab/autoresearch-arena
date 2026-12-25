@@ -120,6 +120,17 @@ python3 scripts/arena.py run --topic all --framework all
 
 每次尝试都会在运行根目录写入 `run_manifest.json`，记录 attempt id、逻辑条件 id、产物哈希、执行/评分/评审状态和是否具备榜单资格。字段定义见 [`run-record.md`](run-record.md)。旧的 `workspace/`、`logs/e2e.log`、`local_metrics.json` 和批次 `summary.json` 仍可读取。
 
+## 运行多步骤工作流
+
+把多个任务/框架步骤（可含自定义适配器）写进一个 JSON 文件，用一条命令运行：
+
+```bash
+python3 scripts/run_workflow.py workflows/example.json --dry-run
+python3 scripts/run_workflow.py workflows/example.json
+```
+
+dry run 不需要 Docker 或凭证，只打印解析后的路由、运行设置和完整命令。真实运行会写出 `workflow_summary.json`，包含每步状态、批次目录、console 日志和可用分数；某一步失败不会中止其余步骤。配置格式、输出结构和自定义适配器示例见 [`workflows.zh-CN.md`](workflows.zh-CN.md)。
+
 ## 规划 160 个条件（140 为历史设计）
 
 历史设计为 5 个任务 × 7 个框架 × 4 个记录模型标签 = 140 个逻辑条件；当前调度器枚举 160 个条件（八个框架，含 VeriLoop）。以下命令完全离线枚举和预检，不启动 Docker、不下载数据、不调用模型：

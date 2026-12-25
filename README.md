@@ -61,6 +61,7 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 
 > **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 40-route catalogue, and the 160-condition matrix scheduler.
 
+- **[2026.12.25]** Added a one-command multi-step workflow runner (`scripts/run_workflow.py`): reusable JSON configs, a dry-run preview, per-step logs and scores, and a custom-adapter example. See [multi-step workflows](docs/workflows.md).
 - **[2026.12.20]** Merged VeriLoop into the main leaderboard as framework 08 (160 design cells, 134 outcomes) and added its six-dimensional process profile from nine post-snapshot runs (five and four from the two available backbones). The README process figure now covers all eight frameworks and is rendered as a fixed-size PNG so it displays identically in every Markdown viewer.
 - **[2026.12.19]** Added the VeriLoop adapter and a post-snapshot VeriLoop row in the leaderboard covering all five tasks on two backbones, with ARC estimator-sandbox/interface and MountainCar starter-runtime contract fixes.
 - **[2026.12.14]** Added reproducible attempt manifests, host-side scoring checks, offline preflight, and the 140-condition matrix scheduler (`scripts/run_matrix.py`). Release packaging is a candidate draft; nothing has been published automatically.
@@ -157,6 +158,17 @@ python3 scripts/arena.py run --topic psydefdetect --framework all
 python3 scripts/arena.py run --topic all --framework all
 ```
 
+### 5. Run a multi-step workflow
+
+Combine several runs, including custom adapters, in one file and execute them with one command:
+
+```bash
+python3 scripts/run_workflow.py workflows/example.json --dry-run
+python3 scripts/run_workflow.py workflows/example.json
+```
+
+Each step is an ordinary `arena.py` run; `workflow_summary.json` records per-step status, batch directories, console logs and available scores. See [multi-step workflows](docs/workflows.md).
+
 See the [participant quickstart](docs/participant_quickstart.md) for the full walkthrough and output details.
 
 <a id="add-your-framework"></a>
@@ -190,10 +202,11 @@ autoresearch-arena/
 ├── results/         # reviewed leaderboard, CSV, evidence data
 ├── schemas/         # JSON schemas for adapters, topics, and runs
 ├── scoring/         # task scorers and official metric glue
-├── scripts/         # arena.py runner and dataset setup
+├── scripts/         # arena.py runner, workflow orchestrator and dataset setup
 ├── splits/          # canonical evaluation splits
 ├── templates/       # example adapter and submission templates
 ├── tests/           # unit and end-to-end checks
+├── workflows/       # multi-step workflow configs
 └── website/         # bilingual historical-results site (GitHub Pages)
 ```
 

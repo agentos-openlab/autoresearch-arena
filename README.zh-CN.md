@@ -61,6 +61,9 @@
 
 > **仓库版本说明。** [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) 是旧的三任务发布包，不包含 `scripts/arena.py` 和 `adapters/`。本 README 中的五任务运行器、40 条路由目录和 160 条件矩阵调度命令，请使用当前 `main` 分支或 `e25bb6e1` 之后的提交。
 
+- **[2026.12.25]** 新增一条命令运行多步骤工作流（`scripts/run_workflow.py`）：可复用 JSON 配置、dry run 预览、按步骤保存日志与分数，并提供自定义适配器示例。详见[多步骤工作流](docs/workflows.zh-CN.md)。
+- **[2026.12.20]** 将 VeriLoop 作为第 08 个框架并入主榜单（160 个设计单元、134 项结果），并根据九次快照后运行补充其六维过程画像。README 过程图现覆盖八个框架，并改为固定尺寸 PNG。
+- **[2026.12.19]** 新增 VeriLoop 适配器及快照后榜单行，覆盖两个可用骨干模型上的五项任务，并修复 ARC 估计器沙箱/接口与 MountainCar 起始运行时契约。
 - **[2026.12.14]** 新增可复核的 attempt 清单、主机侧评分校验、离线预检和 140 条件矩阵调度器（`scripts/run_matrix.py`）。发布包仅为候选草稿，未自动发布。
 - **[2026.11.26]** 为中英文榜单补充每个框架的六项过程评分。
 - **[2026.11.23]** 公开发布 Arena：五项任务、七个适配器、35 条路线，以及中英文榜单。
@@ -155,6 +158,17 @@ python3 scripts/arena.py run --topic all --framework all
 
 完整流程和产物说明见[参与者快速开始](docs/participant_quickstart.zh-CN.md)。
 
+### 5. 运行多步骤工作流
+
+把多个运行（可含自定义适配器）写进一个文件，用一条命令执行：
+
+```bash
+python3 scripts/run_workflow.py workflows/example.json --dry-run
+python3 scripts/run_workflow.py workflows/example.json
+```
+
+每一步都是普通的 `arena.py` 运行；`workflow_summary.json` 记录每步状态、批次目录、console 日志和可用分数。详见[多步骤工作流](docs/workflows.zh-CN.md)。
+
 <a id="add-your-framework"></a>
 ## 🧩 接入自己的框架
 
@@ -186,10 +200,11 @@ autoresearch-arena/
 ├── results/         # 复核后的榜单、CSV、证据数据
 ├── schemas/         # 适配器、任务和运行的 JSON Schema
 ├── scoring/         # 任务评分器和官方指标适配
-├── scripts/         # arena.py 运行器与数据集准备脚本
+├── scripts/         # arena.py 运行器、工作流编排与数据集准备脚本
 ├── splits/          # 规范化的评测切分
 ├── templates/       # 示例适配器和提交模板
 ├── tests/           # 单元与端到端测试
+├── workflows/       # 多步骤工作流配置
 └── website/         # 中英双语历史榜单网站（GitHub Pages）
 ```
 
