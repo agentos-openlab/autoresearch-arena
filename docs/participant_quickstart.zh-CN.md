@@ -91,7 +91,7 @@ python3 scripts/arena.py run \
 python3 scripts/arena.py list
 ```
 
-目录会列出五项任务、八个内置适配器及其路由状态。具体模型和平台要求见[适配器说明](../adapters/README.md)。`unsupported` 表示该组合没有启动命令；`experimental` 表示已有启动配置，但尚未完成公开端到端验证。可先用 `--dry-run` 查看组合，无需 Docker、数据或 API 配置：
+目录会列出五项任务、九个内置适配器及其路由状态。具体模型和平台要求见[适配器说明](../adapters/README.md)。`unsupported` 表示该组合没有启动命令；`experimental` 表示已有启动配置，但尚未完成公开端到端验证。可先用 `--dry-run` 查看组合，无需 Docker、数据或 API 配置：
 
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --framework all --dry-run
@@ -112,7 +112,7 @@ python3 scripts/arena.py run --topic psydefdetect --framework all
 python3 scripts/arena.py run --topic all --framework autoresearchclaw
 ```
 
-按顺序运行完整的 40 组组合：
+按顺序运行完整的 45 组组合：
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all

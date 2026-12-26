@@ -13,7 +13,7 @@ entry.
 
 | claim | status |
 |---|---|
-| routes declared by the eight built-in adapters | 40 |
+| routes declared by the nine built-in adapters | 45 |
 | prior `real_eval` complete runs | **yes** for all seven frameworks on PsyDefDetect and several other tasks; see [`historical-run-index.md`](historical-run-index.md) |
 | routes with a fresh end-to-end run in this work | **1 route**: AutoResearchClaw × PsyDefDetect; see [`autoresearchclaw-psydefdetect-evidence-20261214.md`](autoresearchclaw-psydefdetect-evidence-20261214.md) |
 | routes with a real framework start | **4 route starts**: AutoResearchClaw × PsyDefDetect (completed), AutoResearchClaw × ARC-WBE-2026, and one EvoScientist prebuilt-runtime smoke (not an official adapter run) |
@@ -23,7 +23,7 @@ entry.
 | conditions with an independent formal score | **1** (`independent_score`, `host_scorer`, `rank_eligible: true`, score `0.11975784520844131`) |
 | conditions comparable to the paper | **0** — the new run is not a mapped historical model label and its score is not a paper value |
 
-All 40 routes remain `experimental`. A route declaration, a dry-run, or an
+All 45 routes remain `experimental`. A route declaration, a dry-run, or an
 offline preflight is not evidence that the route works.
 
 ## Route probe for PsyDefDetect (2026-12-14)

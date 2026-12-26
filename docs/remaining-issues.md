@@ -20,7 +20,7 @@ records one completed `rceval-arena` route, not a historical result.
 
 | missing item | why it is needed | affected scope | next command when available |
 |---|---|---|---|
-| Docker Engine (server reachable) | every built-in route runs in a container | all 40 routes / 160 conditions | `docker info` |
+| Docker Engine (server reachable) | every built-in route runs in a container | all 45 routes / 160 conditions | `docker info` |
 | Linux x86_64 host | ARIS ships an upstream x86_64 release binary | 5 ARIS routes × 4 model labels = 20 conditions | `uname -m` |
 | GPU where a route declares `gpu: true` | native framework requirement | 8 conditions: AutoResearchClaw and EvoScientist on BabyLM × 4 model labels; all other built-in routes declare no GPU | `nvidia-smi` |
 | Dataset downloads | ARC, TDC, PsyDefDetect, MountainCar, BabyLM inputs | all five topics | `bash scripts/setup_datasets.sh` |
@@ -30,7 +30,7 @@ records one completed `rceval-arena` route, not a historical result.
 One real run has completed and one independent formal score was produced:
 AutoResearchClaw × PsyDefDetect, score `0.11975784520844131`,
 `rank_eligible: true`, no process review requested. The matrix currently reports
-160 enumerable conditions (40 routes; the 140-cell paper snapshot remains the
+160 enumerable conditions (45 routes; the 140-cell paper snapshot remains the
 historical design); 1 condition has a completed new-runner attempt and score,
 1 condition was attempted twice before completion (the earlier attempts are not
 counted as success), and two additional routes were smoke-started

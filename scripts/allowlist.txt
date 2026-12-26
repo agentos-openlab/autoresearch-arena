@@ -256,3 +256,6 @@ tests/test_run_workflow.py
 workflows/custom-adapter.example.json
 workflows/example.json
 .gitleaksignore
+adapters/aide/Dockerfile
+adapters/aide/adapter.json
+adapters/aide/launch.py

@@ -8,14 +8,14 @@ not turn the offline checks into end-to-end research runs.
 ## Why this candidate exists
 
 The legacy `v0.2.3` package predates `scripts/arena.py` and `adapters/`. A reader
-who downloads that archive cannot run the five-task runner, the 40-route
+who downloads that archive cannot run the five-task runner, the 45-route
 catalogue, or the 160-condition matrix described in the current documentation.
 This candidate is built from the current `main` commit; the commit and artifact
 hashes are recorded in `dist/release-manifest.json`; it is not published.
 
 ## Candidate contents
 
-- 8 built-in adapter manifests and their launch code (including VeriLoop)
+- 9 built-in adapter manifests and their launch code (including VeriLoop and AIDE ML)
 - 5 task contracts
 - frozen split manifests with SHA-256
 - `scripts/arena.py`, `scripts/preflight.py`, `scripts/run_workflow.py`,
@@ -37,7 +37,7 @@ The builder:
 
 1. reads Git-tracked files (never private runs or local data);
 2. writes `autoresearch-arena-0.3.0-rc2.zip` and `.tar.gz`;
-3. extracts the ZIP without `.git` and runs `arena.py list`, the 40-route
+3. extracts the ZIP without `.git` and runs `arena.py list`, the 45-route
    dry-run, and `validate_schemas.py --all-repo`;
 4. writes `dist/SHA256SUMS` and `dist/release-manifest.json` with
    `published: false`.

@@ -30,9 +30,9 @@
 
 设计对应论文的三项贡献：
 
-- **保留原生流程的评测接口**：八个框架通过各自的原生入口运行；任务、模型、框架和评测批次条件被记录，输出映射为四类带来源引用的证据角色：计划、实验轨迹、最终报告和执行日志。
+- **保留原生流程的评测接口**：九个适配器通过各自的原生入口运行；任务、模型、框架和评测批次条件被记录，输出映射为四类带来源引用的证据角色：计划、实验轨迹、最终报告和执行日志。
 - **证据关联的结果与过程评估**：任务专属的最终产物成绩，配合数值进展轨迹和六个过程维度：计划质量、计划—执行一致性、执行稳健性、观察利用、证据—结论闭合、状态一致性。
-- **实证评测与测量审计**：覆盖八个框架、五项任务和四个模型配置（VeriLoop 为 post-snapshot 补充）；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
+- **实证评测与测量审计**：覆盖八个框架、五项任务和四个模型配置（VeriLoop 为 post-snapshot 补充；AIDE ML 目前仅接入适配器）；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
 
 五项任务以无基线为主：四项从零开始，MountainCar-Continuous 使用一个已记录、冻结的 MLGym PPO 起始实现。
 
@@ -59,8 +59,9 @@
 <a id="news"></a>
 ## 📰 动态
 
-> **仓库版本说明。** [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) 是旧的三任务发布包，不包含 `scripts/arena.py` 和 `adapters/`。本 README 中的五任务运行器、40 条路由目录和 160 条件矩阵调度命令，请使用当前 `main` 分支或 `e25bb6e1` 之后的提交。
+> **仓库版本说明。** [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) 是旧的三任务发布包，不包含 `scripts/arena.py` 和 `adapters/`。本 README 中的五任务运行器、45 条路由目录和 160 条件矩阵调度命令，请使用当前 `main` 分支或 `e25bb6e1` 之后的提交。
 
+- **[2026.12.26]** 新增 AIDE ML 作为第九个内置适配器：experimental 的 PsyDefDetect 路由，保留其原生 tree search，并从 journal 生成证据、由宿主机评分；目前还没有 Arena 结果。
 - **[2026.12.25]** 新增一条命令运行多步骤工作流（`scripts/run_workflow.py`）：可复用 JSON 配置、dry run 预览、按步骤保存日志与分数，并提供自定义适配器示例。详见[多步骤工作流](docs/workflows.zh-CN.md)。
 - **[2026.12.20]** 将 VeriLoop 作为第 08 个框架并入主榜单（160 个设计单元、134 项结果），并根据九次快照后运行补充其六维过程画像。README 过程图现覆盖八个框架，并改为固定尺寸 PNG。
 - **[2026.12.19]** 新增 VeriLoop 适配器及快照后榜单行，覆盖两个可用骨干模型上的五项任务，并修复 ARC 估计器沙箱/接口与 MountainCar 起始运行时契约。
@@ -125,7 +126,7 @@ python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
 ```
 
-`list` 会列出可用任务、适配器和路线状态。试运行只打印 40 组框架–任务组合，不启动容器。
+`list` 会列出可用任务、适配器和路线状态。试运行只打印 45 组框架–任务组合，不启动容器。
 
 ### 2. 配置模型服务
 
@@ -149,10 +150,10 @@ python3 scripts/arena.py run --topic psydefdetect --framework autoresearchclaw
 ### 4. 运行更多路线
 
 ```bash
-# 在同一任务上运行全部八个适配器
+# 在同一任务上运行全部九个适配器
 python3 scripts/arena.py run --topic psydefdetect --framework all
 
-# 按顺序运行完整的 40 条路线
+# 按顺序运行完整的 45 条路线
 python3 scripts/arena.py run --topic all --framework all
 ```
 
@@ -192,7 +193,7 @@ python3 scripts/arena.py run --topic psydefdetect --adapter ./path/to/adapter
 
 ```text
 autoresearch-arena/
-├── adapters/        # 八个框架适配器：Dockerfile、adapter.json、launch.py
+├── adapters/        # 九个框架适配器：Dockerfile、adapter.json、launch.py
 ├── configs/         # 模型服务配置示例
 ├── contracts/       # 冻结的任务契约：数据边界、指标、预算
 ├── docs/            # 快速开始、规则、指标体系、FAQ、验证语义

@@ -14,7 +14,7 @@ export default function ChineseLeaderboardPage() {
       <div className="arena-entry">
         <div>
           <strong>运行当前公开基准</strong>
-          <p>Arena 仓库提供五项任务、八个框架适配器和自定义框架接入说明。新运行结果保存在本地，不会更改此处的历史排行榜；快照后结果会以标记的框架行展示。</p>
+          <p>Arena 仓库提供五项任务、九个框架适配器和自定义框架接入说明。新运行结果保存在本地，不会更改此处的历史排行榜；快照后结果会以标记的框架行展示。</p>
         </div>
         <a className="button secondary" href={arenaQuickstart}>查看运行指南 <span aria-hidden="true">↗</span></a>
       </div>

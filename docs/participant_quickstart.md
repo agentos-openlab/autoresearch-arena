@@ -97,7 +97,7 @@ Keep `.env` local. Do not put credentials in adapter files, command-line argumen
 python3 scripts/arena.py list
 ```
 
-The catalogue shows all five topics and eight built-in adapters, including the status of each route. Check [adapter notes](../adapters/README.md) for model and platform requirements. `unsupported` means that adapter has no declared launch command for the topic. `experimental` means a launch configuration exists but has not completed full public verification. A dry run prints the selected routes without requiring Docker, data downloads, or API settings:
+The catalogue shows all five topics and nine built-in adapters, including the status of each route. Check [adapter notes](../adapters/README.md) for model and platform requirements. `unsupported` means that adapter has no declared launch command for the topic. `experimental` means a launch configuration exists but has not completed full public verification. A dry run prints the selected routes without requiring Docker, data downloads, or API settings:
 
 ```bash
 python3 scripts/arena.py run --topic psydefdetect --framework all --dry-run
@@ -118,7 +118,7 @@ Run one framework on all topics:
 python3 scripts/arena.py run --topic all --framework autoresearchclaw
 ```
 
-Run the complete 40-route matrix sequentially:
+Run the complete 45-route matrix sequentially:
 
 ```bash
 python3 scripts/arena.py run --topic all --framework all
