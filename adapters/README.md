@@ -8,7 +8,7 @@ python3 scripts/arena.py list
 
 Adapter manifests pin upstream revisions and declare the available topics. Two routes have additional requirements:
 
-- **AIDE ML** currently declares only the PsyDefDetect route; the other four topics are explicit unsupported routes. It runs its native tree search in-process and is host-scored like the other adapters.
+- **AIDE ML** currently declares only the PsyDefDetect route; the other four topics are explicit unsupported routes. It runs its native tree search in-process and is host-scored like the other adapters. A completed real run scored 0.1352 macro-F1 (`rank_eligible: true`); see `docs/aide-psydefdetect-evidence-20261227.md`.
 - **AI-Scientist-v2** currently accepts `gpt-4o-2024-05-13`, `gpt-4o-2024-08-06`, or `gpt-4o-mini-2024-07-18`. Its native ideation and feedback paths share this allowlist. The configured API service must provide the selected model.
 - **ARIS** uses the upstream Linux x86_64 release binary. Its image cannot be built for other CPU architectures.
 - **AutoResearchClaw** applies a small startup patch to the pinned upstream `topic_init` stage. If the model returns empty content, it retries once with a larger token budget and then fails with a concrete error instead of writing a zero-byte `goal.md`. The patch does not invent goal text or change the model; see `autoresearchclaw/topic_init_patch.py`. A Bianxie service-model run passed Stage 01–03 with a 13,296-byte `goal.md`; see `docs/real-start-20261214.md`.

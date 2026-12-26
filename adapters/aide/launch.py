@@ -19,8 +19,21 @@ import hashlib
 import json
 import os
 import subprocess
+import shutil
 import sys
 from pathlib import Path
+
+# OpenBLAS sizes its thread pool from the host's visible CPUs. The runner
+# caps container processes, so a 384-CPU host makes the AIDE child fail with
+# pthread_create errors. Keep BLAS single-threaded and pin to a small CPU set.
+for _key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_key, "1")
+try:
+    _visible = sorted(os.sched_getaffinity(0))[:16]
+    os.sched_setaffinity(0, set(_visible))
+except (AttributeError, OSError):
+    pass
 
 TOPIC = os.environ.get("ARENA_TOPIC", "psydefdetect")
 DATASET_ROOT = Path(os.environ.get("DATASET_ROOT", "/dataset"))
@@ -101,14 +114,21 @@ def eval_text() -> str:
     )
 
 
-def run_aide(data_dir: Path) -> subprocess.CompletedProcess:
+def write_task_description(path: Path) -> Path:
+    path.write_text(
+        "# Task goal\n\n" + goal_text() + "\n\n# Task evaluation\n\n" + eval_text() + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def run_aide(data_dir: Path, desc_file: Path) -> subprocess.CompletedProcess:
     log_dir = WORKSPACE / "aide_logs"
     work_dir = WORKSPACE / "aide_work"
     command = [
         sys.executable, "-m", "aide.run",
         f"data_dir={data_dir}",
-        f"goal={goal_text()}",
-        f"eval={eval_text()}",
+        f"desc_file={desc_file}",
         f"log_dir={log_dir}",
         f"workspace_dir={work_dir}",
         "exp_name=aide",
@@ -193,6 +213,48 @@ def select_experiments(nodes: list[dict], maximize: bool) -> tuple[list[dict], d
     return experiments, best
 
 
+def _id_key(value: str) -> str:
+    value = str(value).strip()
+    if value.endswith(".0"):
+        value = value[:-2]
+    try:
+        return str(int(value))
+    except ValueError:
+        return value
+
+
+def regenerate_best_submission() -> None:
+    best = newest("aide_logs/*/best_solution.py")
+    if best is None:
+        return
+    experiment_workspace = WORKSPACE / "aide_work" / best.parent.name
+    if not experiment_workspace.is_dir():
+        print("AIDE adapter: best-solution workspace is missing", flush=True)
+        return
+    current = newest("aide_work/*/working/submission.csv")
+    backup = WORKSPACE / "aide_last_submission.csv"
+    if current is not None:
+        shutil.copyfile(current, backup)
+    try:
+        result = subprocess.run(
+            [sys.executable, str(best)], cwd=str(experiment_workspace), text=True,
+            capture_output=True, timeout=EXEC_TIMEOUT,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print(f"AIDE adapter: best-solution replay failed: {exc}", flush=True)
+        result = None
+    if result is not None and result.returncode == 0:
+        print("AIDE adapter: replayed best_solution.py for the final submission", flush=True)
+        return
+    if result is not None:
+        print("AIDE adapter: best-solution replay exited "
+              f"{result.returncode}; keeping the last submission", flush=True)
+        if result.stderr:
+            print(result.stderr[-1500:], flush=True)
+    if backup.exists() and current is not None:
+        shutil.copyfile(backup, current)
+
+
 def promote_submission(test_ids: list[str]) -> Path:
     source = newest("aide_work/*/working/submission.csv") or newest("aide_work/**/submission.csv")
     if source is None:
@@ -218,16 +280,16 @@ def promote_submission(test_ids: list[str]) -> Path:
             break
     if label_index is None:
         label_index = 1 if len(header) > 1 else len(header) - 1
+    by_key = {_id_key(record_id): record_id for record_id in test_ids}
     predictions = {}
     for row in body:
         if not row:
             continue
         if id_index is None:
-            record_id = None
+            record_id = test_ids[len(predictions)] if len(predictions) < len(test_ids) else None
         else:
-            record_id = row[id_index].strip() if id_index < len(row) else ""
-        if not record_id and len(predictions) < len(test_ids):
-            record_id = test_ids[len(predictions)]
+            raw_id = row[id_index].strip() if id_index < len(row) else ""
+            record_id = by_key.get(_id_key(raw_id))
         try:
             label = int(float(row[label_index]))
         except (ValueError, IndexError):
@@ -273,6 +335,26 @@ def write_trace(journal: dict, journal_path: Path | None, test_count: int) -> di
     return trace
 
 
+def write_idea(trace: dict) -> None:
+    selected = next(
+        (experiment for experiment in trace["experiments"]
+         if experiment["experiment_id"] == trace["selected_experiment_id"]),
+        None,
+    )
+    idea = (selected or {}).get("plan") or goal_text()
+    payload = {
+        "framework": "aide",
+        "topic": TOPIC,
+        "idea": idea,
+        "selected_experiment_id": trace["selected_experiment_id"],
+        "model": MODEL,
+        "experiments": [experiment["experiment_id"] for experiment in trace["experiments"]],
+    }
+    (WORKSPACE / "research_idea.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def write_report(trace: dict) -> None:
     experiments = trace["experiments"]
     lines = [
@@ -308,12 +390,15 @@ def main() -> int:
         return 0
     if not MODEL or MODEL == "unknown" or not BASE_URL:
         fail("OPENAI_MODEL and OPENAI_BASE_URL must be configured")
-    process = run_aide(data_dir)
+    desc_file = write_task_description(WORKSPACE / "aide_task.md")
+    process = run_aide(data_dir, desc_file)
     if process.returncode:
         fail(f"AIDE exited with code {process.returncode}; see the container log")
+    regenerate_best_submission()
     promote_submission(info["test_ids"])
     journal, journal_path = load_journal()
     trace = write_trace(journal, journal_path, info["test"])
+    write_idea(trace)
     write_report(trace)
     if len(trace["experiments"]) < 2:
         fail("AIDE produced fewer than two completed experiments; contract needs 2-4")

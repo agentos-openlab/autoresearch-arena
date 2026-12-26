@@ -259,3 +259,4 @@ workflows/example.json
 adapters/aide/Dockerfile
 adapters/aide/adapter.json
 adapters/aide/launch.py
+docs/aide-psydefdetect-evidence-20261227.md
