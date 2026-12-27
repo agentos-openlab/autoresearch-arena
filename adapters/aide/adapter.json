@@ -17,7 +17,14 @@
       "status": "experimental"
     },
     "mountaincar_continuous": {
-      "reason": "AIDE task scaffold not ported yet; PsyDefDetect is the first route."
+      "image": "arena-aide-mc:0229047c137f",
+      "dockerfile": "Dockerfile.mc",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_MC_RUN_COMPLETE",
+      "status": "experimental"
     },
     "arc_wbe_2026": {
       "image": "arena-aide:b39bb0e145e7",

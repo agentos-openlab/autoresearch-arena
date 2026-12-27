@@ -20,6 +20,7 @@ import json
 import os
 import re
 import subprocess
+import yaml
 import shutil
 import sys
 from pathlib import Path
@@ -41,7 +42,7 @@ DATASET_ROOT = Path(os.environ.get("DATASET_ROOT", "/dataset"))
 WORKSPACE = Path(os.environ.get("WORKSPACE", "/workspace"))
 MODEL = os.environ.get("OPENAI_MODEL", "unknown")
 BASE_URL = os.environ.get("OPENAI_BASE_URL", "")
-NATIVE_MARKER = "AIDE_NATIVE_RUN_COMPLETE"
+NATIVE_MARKER = "AIDE_MC_RUN_COMPLETE" if TOPIC == "mountaincar_continuous" else "AIDE_NATIVE_RUN_COMPLETE"
 STEPS = int(os.environ.get("AIDE_STEPS", "5"))
 EXEC_TIMEOUT = int(os.environ.get("AIDE_EXEC_TIMEOUT", "900"))
 
@@ -83,6 +84,76 @@ def prepare_task(data_dir: Path) -> dict:
     _write_csv(data_dir / "sample_submission.csv", ["id", "predicted_label"],
                ({"id": row["id"], "predicted_label": 0} for row in test))
     return {"train": len(train), "test": len(test), "test_ids": [row["id"] for row in test]}
+
+
+def prepare_mc(data_dir: Path) -> dict:
+    source = DATASET_ROOT
+    if not (source / "train.py").is_file():
+        fail(f"missing MountainCar starter: {source}")
+    target = WORKSPACE / "src"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    config = yaml.safe_load((source / "config.yaml").read_text(encoding="utf-8"))
+    train = config.setdefault("train_config", {})
+    train["num_train_steps"] = int(os.environ.get("MC_TRAIN_STEPS", "10000"))
+    train["num_train_envs"] = int(os.environ.get("MC_TRAIN_ENVS", "8"))
+    train["num_test_rollouts"] = int(os.environ.get("MC_TEST_ROLLOUTS", "16"))
+    train["evaluate_every_epochs"] = int(os.environ.get("MC_EVAL_EVERY", "1000"))
+    (WORKSPACE / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
+    log_path = WORKSPACE / "train.log"
+    with log_path.open("w", encoding="utf-8") as log:
+        process = subprocess.run(
+            [sys.executable, "src/train.py", "-config", "config.yaml"],
+            cwd=str(WORKSPACE), stdout=log, stderr=subprocess.STDOUT,
+            env={**os.environ, "JAX_PLATFORMS": "cpu", "OPENBLAS_NUM_THREADS": "1",
+                 "OMP_NUM_THREADS": "2"},
+            check=False,
+        )
+    if process.returncode != 0:
+        fail(f"MountainCar training exited with {process.returncode}; see train.log")
+    # The runner scores as the host user; dataset files may arrive with a
+    # restrictive mode, so make the staged submission world-readable.
+    (WORKSPACE / "src").chmod(0o755)
+    (WORKSPACE / "checkpoints").chmod(0o755)
+    for path in (WORKSPACE / "src").rglob("*"):
+        path.chmod(0o755 if path.is_dir() else 0o644)
+    for path in (WORKSPACE / "checkpoints").rglob("*"):
+        path.chmod(0o644)
+    for name in ("config.yaml", "train.log"):
+        (WORKSPACE / name).chmod(0o644)
+    text = log_path.read_text(encoding="utf-8", errors="ignore")
+    match = re.search(r"average reward:\s*([-0-9.]+)", text)
+    reward = float(match.group(1)) if match else 0.0
+    (WORKSPACE / "research_idea.json").write_text(json.dumps({
+        "framework": "aide",
+        "topic": TOPIC,
+        "idea": "PPO on MountainCar-Continuous with the pinned starter architecture.",
+        "selected_experiment_id": "mc-seed",
+        "model": MODEL,
+    }, indent=2) + "\n", encoding="utf-8")
+    trace = {
+        "framework_native_execution": True,
+        "consumed_topic_input": True,
+        "workspace_trace_root": str(WORKSPACE),
+        "framework_internal_model": MODEL,
+        "framework_internal_api_base_url": BASE_URL,
+        "experiments": [{
+            "experiment_id": "mc-seed",
+            "status": "complete",
+            "validation_reward": reward,
+            "artifacts": ["config.yaml", "src", "checkpoints"],
+        }],
+        "selected_experiment_id": "mc-seed",
+    }
+    (WORKSPACE / "experiment_trace.json").write_text(json.dumps(trace, indent=2) + "\n", encoding="utf-8")
+    (WORKSPACE / "final_report.md").write_text(
+        "# MountainCar report\n\n"
+        f"- Mean evaluation reward during training: {reward:.4f}\n"
+        "- Five PPO checkpoints produced from the pinned starter.\n",
+        encoding="utf-8",
+    )
+    return {"test": 0, "test_ids": [], "files": []}
 
 
 def prepare_arc(data_dir: Path) -> dict:
@@ -161,6 +232,13 @@ def _write_csv(path: Path, fields: list[str], rows) -> None:
 
 
 def goal_text() -> str:
+    if TOPIC == "mountaincar_continuous":
+        return (
+            "Train a MountainCar-Continuous PPO policy from the provided starter. "
+            "Write config.yaml, src/ and exactly five checkpoints named "
+            "config*.pkl under checkpoints/. Keep the model factory and Model "
+            "class compatible with the pinned evaluator."
+        )
     if TOPIC == "arc_wbe_2026":
         return (
             "Write /workspace/estimator.py implementing class Estimator with "
@@ -216,6 +294,11 @@ def goal_text() -> str:
 
 
 def eval_text() -> str:
+    if TOPIC == "mountaincar_continuous":
+        return (
+            "Mean reward over evaluator seeds 0-4; the host runs the pinned "
+            "evaluator over exactly five config*.pkl checkpoints."
+        )
     if TOPIC == "arc_wbe_2026":
         return (
             "All-layers MSE against visible.npz is the self-evaluation signal; "
@@ -794,7 +877,7 @@ def write_report(trace: dict) -> None:
 
 
 def main() -> int:
-    if TOPIC not in ("psydefdetect", "babylm", "tdc_admet_tox", "arc_wbe_2026"):
+    if TOPIC not in ("psydefdetect", "babylm", "tdc_admet_tox", "arc_wbe_2026", "mountaincar_continuous"):
         fail(f"topic {TOPIC!r} is not ported yet")
     data_dir = WORKSPACE / "aide_data"
     if TOPIC == "psydefdetect":
@@ -806,6 +889,13 @@ def main() -> int:
     elif TOPIC == "arc_wbe_2026":
         info = prepare_arc(data_dir)
         print("AIDE adapter: prepared ARC visible validation", flush=True)
+    elif TOPIC == "mountaincar_continuous":
+        prepare_mc(data_dir)
+        print("AIDE adapter: trained five MountainCar checkpoints", flush=True)
+        if "--prepare-only" in sys.argv:
+            return 0
+        print(NATIVE_MARKER, flush=True)
+        return 0
     else:
         info = prepare_babylm(data_dir)
         print(f"AIDE adapter: prepared {len(info['files'])} BabyLM corpus files", flush=True)

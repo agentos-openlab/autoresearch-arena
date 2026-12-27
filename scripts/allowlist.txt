@@ -268,3 +268,6 @@ docs/aide-tdc-admet-tox-evidence-20261227.md
 adapters/aide/arc_helper.py
 adapters/aide/arc_starter.py
 docs/aide-arc-wbe-2026-evidence-20261227.md
+adapters/aide/Dockerfile.mc
+docs/aide-mountaincar-evidence-20261227.md
+pytest.ini
