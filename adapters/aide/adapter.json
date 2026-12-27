@@ -33,7 +33,14 @@
       "status": "experimental"
     },
     "tdc_admet_tox": {
-      "reason": "AIDE task scaffold not ported yet; PsyDefDetect is the first route."
+      "image": "arena-aide:b39bb0e145e7",
+      "dockerfile": "Dockerfile",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
+      "status": "experimental"
     }
   }
 }

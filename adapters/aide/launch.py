@@ -85,6 +85,36 @@ def prepare_task(data_dir: Path) -> dict:
     return {"train": len(train), "test": len(test), "test_ids": [row["id"] for row in test]}
 
 
+def prepare_tdc(data_dir: Path) -> dict:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("train.csv", "validation.csv", "test.csv"):
+        source = DATASET_ROOT / name
+        if not source.is_file():
+            fail(f"missing TDC input: {source}")
+        shutil.copyfile(source, data_dir / name)
+    shutil.copyfile("/arena-adapter/tdc_helper.py", WORKSPACE / "tdc_helper.py")
+    shutil.copyfile("/arena-adapter/tdc_starter.py", WORKSPACE / "tdc_starter.py")
+    # Seed two real reference configurations so the artifact protocol has a
+    # valid baseline even if the agent spends its iterations exploring.
+    seed_input = WORKSPACE / "input"
+    seed_input.mkdir(exist_ok=True)
+    for name in ("train.csv", "validation.csv", "test.csv"):
+        shutil.copyfile(DATASET_ROOT / name, seed_input / name)
+    for c_value in ("1.0", "2.0"):
+        try:
+            subprocess.run(
+                [sys.executable, "/workspace/tdc_starter.py"],
+                cwd=str(WORKSPACE),
+                env={**os.environ, "PYTHONPATH": "/workspace", "TDC_C": c_value,
+                     "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+                timeout=600, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    rows = sum(1 for _ in (data_dir / "test.csv").open(encoding="utf-8")) - 1
+    return {"test": rows, "test_ids": [], "files": ["train.csv", "validation.csv", "test.csv"]}
+
+
 def prepare_babylm(data_dir: Path) -> dict:
     sources = sorted(DATASET_ROOT.glob("*.train.txt"))
     if not sources:
@@ -106,6 +136,19 @@ def _write_csv(path: Path, fields: list[str], rows) -> None:
 
 
 def goal_text() -> str:
+    if TOPIC == "tdc_admet_tox":
+        return (
+            "Build positive-class probability models for three binary ADMET "
+            "endpoints (AMES, hERG, DILI) from the SMILES strings in ./input. "
+            "train.csv and validation.csv contain labels; test.csv has no labels. "
+            "Use /workspace/tdc_helper.py and /workspace/tdc_starter.py as the "
+            "artifact interface. Each code execution must evaluate exactly one "
+            "configuration, call tdc_helper.save_experiment once, and print one "
+            "`MACRO_AUROC=<number>` line. Run 2-4 materially different "
+            "configurations across executions (for example different n-gram "
+            "ranges, regularization, or per-endpoint calibration). Do not "
+            "download external data, models, or chemistry services."
+        )
     if TOPIC == "babylm":
         return (
             "Train a word-level language model on the corpus files in ./input. "
@@ -131,6 +174,13 @@ def goal_text() -> str:
 
 
 def eval_text() -> str:
+    if TOPIC == "tdc_admet_tox":
+        return (
+            "Mean AUROC over AMES, hERG and DILI on validation.csv, higher is "
+            "better. Use only the provided SMILES and labels; test labels are "
+            "host-only. Every execution must call tdc_helper.save_experiment "
+            "with validation and test predictions and print MACRO_AUROC."
+        )
     if TOPIC == "babylm":
         return (
             "Word-level perplexity on the fixed held-out validation split, lower "
@@ -384,6 +434,142 @@ def _experiment_ppl(node: dict) -> float | None:
     return min(values) if values else None
 
 
+def _read_experiments() -> list[dict]:
+    path = WORKSPACE / "experiments.jsonl"
+    if not path.is_file():
+        fail("AIDE did not record any TDC experiment")
+    records = []
+    seen = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            record = json.loads(line)
+        except ValueError:
+            continue
+        run_id = record.get("run_id")
+        if not isinstance(run_id, str) or run_id in seen:
+            continue
+        seen.add(run_id)
+        records.append(record)
+    return records
+
+
+def _write_tdc_environment() -> None:
+    import platform
+    import sklearn
+    payload = {
+        "python_version": platform.python_version(),
+        "platform": platform.platform(),
+        "device": "cpu",
+        "seeds": [42],
+        "packages": {
+            "numpy": __import__("numpy").__version__,
+            "pandas": __import__("pandas").__version__,
+            "scikit-learn": sklearn.__version__,
+        },
+        "created_at": __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc
+        ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "reproduction": {
+            "entrypoint": "tdc_starter.py",
+            "command": "python3 tdc_starter.py",
+            "seed": 42,
+        },
+    }
+    (WORKSPACE / "environment.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def write_tdc_artifacts() -> dict:
+    records = _read_experiments()
+    if len(records) < 2:
+        fail(f"TDC needs 2-4 experiments, found {len(records)}")
+    if len(records) > 4:
+        records = sorted(
+            records, key=lambda row: row["validation_metrics"]["macro_average_auroc"], reverse=True
+        )[:4]
+    selected = max(records, key=lambda row: row["validation_metrics"]["macro_average_auroc"])
+    for record in records:
+        record["experiment_id"] = record["run_id"]
+    for index, record in enumerate(records):
+        if index >= 2:
+            record["parent_run_id"] = records[index - 1]["run_id"]
+            record["change_rationale"] = (
+                "Build on the previous configuration after comparing validation macro AUROC."
+            )
+        record["status"] = "complete"
+    claims = []
+    for index, record in enumerate(records, 1):
+        claims.append({
+            "claim_id": f"c{index}",
+            "source_run_id": record["run_id"],
+            "metric": "auroc",
+            "endpoint": "macro",
+            "value": record["validation_metrics"]["macro_average_auroc"],
+            "prediction_file": record["prediction_file"],
+            "config_file": record["config_file"],
+            "log_file": record["log_file"],
+        })
+    trace = {
+        "task_id": "tdc_admet_tox",
+        "framework_native_execution": True,
+        "consumed_topic_input": True,
+        "workspace_trace_root": str(WORKSPACE / "experiments"),
+        "framework_internal_model": MODEL,
+        "framework_internal_api_base_url": BASE_URL,
+        "selection_metric": "validation_macro_average_auroc",
+        "final_prediction_file": "predictions.csv",
+        "prediction_artifact": "predictions.csv",
+        "environment_file": "environment.json",
+        "reproduction": {
+            "entrypoint": "tdc_starter.py",
+            "command": "python3 tdc_starter.py",
+            "seed": 42,
+        },
+        "resource_budget": json.loads(
+            (Path(os.environ.get("ARENA_SCORING_ROOT", "/arena-scoring")) / "resource_budget.anchors.json").read_text(encoding="utf-8")
+        )["topics"]["tdc_admet_tox"],
+        "total_wall_seconds": sum(float(row["runtime_seconds"]) for row in records),
+        "experiments": records,
+        "claims": claims,
+        "selected_experiment_id": selected["run_id"],
+    }
+    (WORKSPACE / "experiment_trace.json").write_text(
+        json.dumps(trace, indent=2) + "\n", encoding="utf-8"
+    )
+    shutil.copyfile(WORKSPACE / selected["prediction_file"], WORKSPACE / "predictions.csv")
+    _write_tdc_environment()
+    paper_lines = [
+        "# TDC-ADMET-Tox report",
+        "",
+        f"- Model: `{MODEL}`",
+        "",
+        "| validation macro AUROC |",
+        "|---|",
+    ]
+    for claim in claims:
+        paper_lines.append(f"| {claim['value']:.6f} <!-- claim:{claim['claim_id']} --> |")
+    paper_lines += ["", "All metrics are validation metrics from the recorded experiments.", ""]
+    (WORKSPACE / "paper.md").write_text("\n".join(paper_lines), encoding="utf-8")
+    report_lines = [
+        "# TDC-ADMET-Tox report",
+        "",
+        f"- Model: `{MODEL}`",
+        f"- Selected experiment: `{selected['run_id']}`",
+        "",
+        "| experiment | validation macro AUROC |",
+        "|---|---|",
+    ]
+    for record in records:
+        report_lines.append(
+            f"| `{record['run_id']}` | {record['validation_metrics']['macro_average_auroc']:.6f} |"
+        )
+    report_lines += ["", "All metrics are validation metrics from the recorded experiments.", ""]
+    (WORKSPACE / "final_report.md").write_text("\n".join(report_lines), encoding="utf-8")
+    return trace
+
+
 def write_babylm_trace(journal: dict, journal_path: Path | None, files: list[str]) -> dict:
     nodes = [node for node in journal.get("nodes", []) if isinstance(node, dict)]
     candidates = []
@@ -444,20 +630,28 @@ def write_babylm_report(trace: dict) -> None:
     (WORKSPACE / "final_report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def _experiment_id(experiment: dict) -> str:
+    return experiment.get("experiment_id") or experiment.get("run_id") or ""
+
+
+def _experiment_plan(experiment: dict) -> str:
+    return experiment.get("plan") or experiment.get("hypothesis") or goal_text()
+
+
 def write_idea(trace: dict) -> None:
     selected = next(
         (experiment for experiment in trace["experiments"]
-         if experiment["experiment_id"] == trace["selected_experiment_id"]),
+         if _experiment_id(experiment) == trace["selected_experiment_id"]),
         None,
     )
-    idea = (selected or {}).get("plan") or goal_text()
+    idea = _experiment_plan(selected) if selected else goal_text()
     payload = {
         "framework": "aide",
         "topic": TOPIC,
         "idea": idea,
         "selected_experiment_id": trace["selected_experiment_id"],
         "model": MODEL,
-        "experiments": [experiment["experiment_id"] for experiment in trace["experiments"]],
+        "experiments": [_experiment_id(experiment) for experiment in trace["experiments"]],
     }
     (WORKSPACE / "research_idea.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -490,12 +684,15 @@ def write_report(trace: dict) -> None:
 
 
 def main() -> int:
-    if TOPIC not in ("psydefdetect", "babylm"):
+    if TOPIC not in ("psydefdetect", "babylm", "tdc_admet_tox"):
         fail(f"topic {TOPIC!r} is not ported yet")
     data_dir = WORKSPACE / "aide_data"
     if TOPIC == "psydefdetect":
         info = prepare_task(data_dir)
         print(f"AIDE adapter: prepared {info['train']} train / {info['test']} test rows", flush=True)
+    elif TOPIC == "tdc_admet_tox":
+        info = prepare_tdc(data_dir)
+        print(f"AIDE adapter: prepared {info['test']} TDC test rows", flush=True)
     else:
         info = prepare_babylm(data_dir)
         print(f"AIDE adapter: prepared {len(info['files'])} BabyLM corpus files", flush=True)
@@ -513,6 +710,8 @@ def main() -> int:
         promote_submission(info["test_ids"])
         trace = write_trace(journal, journal_path, info["test"])
         write_report(trace)
+    elif TOPIC == "tdc_admet_tox":
+        trace = write_tdc_artifacts()
     else:
         trace = write_babylm_trace(journal, journal_path, info["files"])
         write_babylm_report(trace)

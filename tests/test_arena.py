@@ -51,7 +51,7 @@ class ArenaTests(unittest.TestCase):
         self.assertEqual(len(jobs), 45)
         self.assertEqual(len({(job["topic"], job["framework"]) for job in jobs}), 45)
         self.assertTrue(all(job["status"] in {"experimental", "verified", "unsupported"} for job in jobs))
-        self.assertEqual(sum(1 for job in jobs if job["status"] == "unsupported"), 3)
+        self.assertEqual(sum(1 for job in jobs if job["status"] == "unsupported"), 2)
 
     def test_custom_batch_continues_after_a_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
