@@ -18,6 +18,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import subprocess
 import shutil
 import sys
@@ -84,6 +85,18 @@ def prepare_task(data_dir: Path) -> dict:
     return {"train": len(train), "test": len(test), "test_ids": [row["id"] for row in test]}
 
 
+def prepare_babylm(data_dir: Path) -> dict:
+    sources = sorted(DATASET_ROOT.glob("*.train.txt"))
+    if not sources:
+        fail(f"no *.train.txt corpus files under {DATASET_ROOT}")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for source in sources:
+        target = data_dir / source.name
+        if not target.exists():
+            target.write_bytes(source.read_bytes())
+    return {"files": [source.name for source in sources], "test": 0, "test_ids": []}
+
+
 def _write_csv(path: Path, fields: list[str], rows) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -93,6 +106,19 @@ def _write_csv(path: Path, fields: list[str], rows) -> None:
 
 
 def goal_text() -> str:
+    if TOPIC == "babylm":
+        return (
+            "Train a word-level language model on the corpus files in ./input. "
+            "Hold out a deterministic validation split from the corpus (seed 42) "
+            "and never use it for training. Each code execution must evaluate "
+            "exactly one configuration (for example a smoothed bigram), and must "
+            "print exactly one line `VALIDATION_PPL=<number>` with its word-level "
+            "validation perplexity (lower is better). Use additional improvement "
+            "iterations for further configurations (trigram/backoff, etc.). Do "
+            "not print multiple VALIDATION_PPL lines in one execution. Save the "
+            "selected model artifact and a short method note. Do not download "
+            "external data or pretrained models."
+        )
     return (
         "Build a classifier for the PsyDefDetect shared task. Each row is one "
         "target help-seeker utterance plus its preceding supportive dialogue. "
@@ -105,6 +131,13 @@ def goal_text() -> str:
 
 
 def eval_text() -> str:
+    if TOPIC == "babylm":
+        return (
+            "Word-level perplexity on the fixed held-out validation split, lower "
+            "is better. Every experiment must print `VALIDATION_PPL=<number>`. "
+            "Keep the split, tokenizer and preprocessing identical across "
+            "experiments and record them in the method note."
+        )
     return (
         "Use macro-F1 over positive classes 1-8 (class 0 is excluded), computed "
         "on a held-out validation split inside train.csv. Save one prediction per "
@@ -135,7 +168,7 @@ def run_aide(data_dir: Path, desc_file: Path) -> subprocess.CompletedProcess:
         f"agent.steps={STEPS}",
         "agent.search.num_drafts=2",
         "agent.k_fold_validation=3",
-        "agent.metric_maximize=True",
+        f"agent.metric_maximize={TOPIC != 'babylm'}",
         f"agent.code.model={MODEL}",
         "agent.code.provider=openai",
         f"agent.feedback.model={MODEL}",
@@ -335,6 +368,82 @@ def write_trace(journal: dict, journal_path: Path | None, test_count: int) -> di
     return trace
 
 
+def _experiment_ppl(node: dict) -> float | None:
+    metric = node.get("metric")
+    if isinstance(metric, dict) and metric.get("value") is not None:
+        try:
+            value = float(metric["value"])
+        except (TypeError, ValueError):
+            value = None
+        if value is not None and value > 0:
+            return value
+    output = node.get("_term_out")
+    text = "\n".join(output) if isinstance(output, list) else str(output or "")
+    matches = re.findall(r"VALIDATION_PPL\s*[:=]\s*([0-9]+(?:\.[0-9]+)?)", text)
+    values = [float(value) for value in matches if float(value) > 0]
+    return min(values) if values else None
+
+
+def write_babylm_trace(journal: dict, journal_path: Path | None, files: list[str]) -> dict:
+    nodes = [node for node in journal.get("nodes", []) if isinstance(node, dict)]
+    candidates = []
+    for node in nodes:
+        ppl = _experiment_ppl(node)
+        if ppl is not None:
+            candidates.append((node, ppl))
+    if not candidates:
+        fail("AIDE produced no experiment with a VALIDATION_PPL value")
+    selected_node, selected_ppl = min(candidates, key=lambda item: item[1])
+    chosen = candidates[-4:] if len(candidates) > 4 else candidates
+    if selected_node not in [node for node, _ in chosen]:
+        chosen[-1] = (selected_node, selected_ppl)
+    experiments = []
+    for node, ppl in chosen:
+        experiments.append({
+            "experiment_id": node.get("id") or f"step-{node.get('step')}",
+            "step": node.get("step"),
+            "validation_perplexity": ppl,
+            "artifacts": [str(path.relative_to(WORKSPACE))
+                          for path in sorted(WORKSPACE.glob("aide_work/*/working/*"))
+                          if path.is_file()][:20],
+        })
+    trace = {
+        "framework_native_execution": True,
+        "consumed_topic_input": True,
+        "workspace_trace_root": str(journal_path.parent) if journal_path else str(WORKSPACE / "aide_logs"),
+        "experiments": experiments,
+        "selected_experiment_id": selected_node.get("id") or f"step-{selected_node.get('step')}",
+        "framework_internal_model": MODEL,
+        "framework_internal_api_base_url": BASE_URL,
+        "task_id": "babylm",
+        "corpus_files": files,
+    }
+    (WORKSPACE / "experiment_trace.json").write_text(
+        json.dumps(trace, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return trace
+
+
+def write_babylm_report(trace: dict) -> None:
+    lines = [
+        "# AIDE BabyLM report",
+        "",
+        f"- Model: `{MODEL}`",
+        f"- Native journal: `{trace['workspace_trace_root']}`",
+        f"- Selected experiment: `{trace['selected_experiment_id']}`",
+        "",
+        "| experiment | step | validation perplexity |",
+        "|---|---|---|",
+    ]
+    for experiment in trace["experiments"]:
+        lines.append(
+            f"| `{experiment['experiment_id']}` | {experiment['step']} | "
+            f"{experiment['validation_perplexity']:.4f} |"
+        )
+    lines += ["", "Perplexity is word-level and self-reported by AIDE.", ""]
+    (WORKSPACE / "final_report.md").write_text("\n".join(lines), encoding="utf-8")
+
+
 def write_idea(trace: dict) -> None:
     selected = next(
         (experiment for experiment in trace["experiments"]
@@ -381,11 +490,15 @@ def write_report(trace: dict) -> None:
 
 
 def main() -> int:
-    if TOPIC != "psydefdetect":
-        fail(f"topic {TOPIC!r} is not ported; only psydefdetect is available")
+    if TOPIC not in ("psydefdetect", "babylm"):
+        fail(f"topic {TOPIC!r} is not ported yet")
     data_dir = WORKSPACE / "aide_data"
-    info = prepare_task(data_dir)
-    print(f"AIDE adapter: prepared {info['train']} train / {info['test']} test rows", flush=True)
+    if TOPIC == "psydefdetect":
+        info = prepare_task(data_dir)
+        print(f"AIDE adapter: prepared {info['train']} train / {info['test']} test rows", flush=True)
+    else:
+        info = prepare_babylm(data_dir)
+        print(f"AIDE adapter: prepared {len(info['files'])} BabyLM corpus files", flush=True)
     if "--prepare-only" in sys.argv:
         return 0
     if not MODEL or MODEL == "unknown" or not BASE_URL:
@@ -394,12 +507,16 @@ def main() -> int:
     process = run_aide(data_dir, desc_file)
     if process.returncode:
         fail(f"AIDE exited with code {process.returncode}; see the container log")
-    regenerate_best_submission()
-    promote_submission(info["test_ids"])
     journal, journal_path = load_journal()
-    trace = write_trace(journal, journal_path, info["test"])
+    if TOPIC == "psydefdetect":
+        regenerate_best_submission()
+        promote_submission(info["test_ids"])
+        trace = write_trace(journal, journal_path, info["test"])
+        write_report(trace)
+    else:
+        trace = write_babylm_trace(journal, journal_path, info["files"])
+        write_babylm_report(trace)
     write_idea(trace)
-    write_report(trace)
     if len(trace["experiments"]) < 2:
         fail("AIDE produced fewer than two completed experiments; contract needs 2-4")
     print(NATIVE_MARKER, flush=True)

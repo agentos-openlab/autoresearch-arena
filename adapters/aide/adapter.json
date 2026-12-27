@@ -7,7 +7,14 @@
   "native_docs": "https://github.com/WecoAI/aideml/blob/b39bb0e145e7785bcbc29e1b5d123f01d8f04c2c/README.md",
   "topics": {
     "babylm": {
-      "reason": "AIDE task scaffold not ported yet; PsyDefDetect is the first route."
+      "image": "arena-aide:b39bb0e145e7",
+      "dockerfile": "Dockerfile",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
+      "status": "experimental"
     },
     "mountaincar_continuous": {
       "reason": "AIDE task scaffold not ported yet; PsyDefDetect is the first route."
@@ -18,7 +25,10 @@
     "psydefdetect": {
       "image": "arena-aide:b39bb0e145e7",
       "dockerfile": "Dockerfile",
-      "command": ["python3", "/arena-adapter/launch.py"],
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
       "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
       "status": "experimental"
     },

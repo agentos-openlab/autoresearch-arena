@@ -32,7 +32,7 @@ The design follows three contributions from the paper:
 
 - **Workflow-preserving interface**: Nine adapters run through their own entry points. Task, model, framework, and campaign conditions are recorded, and outputs map to four source-referenced evidence roles: plans, experiment traces, final reports, and execution logs.
 - **Evidence-linked outcome and process evaluation**: Task-specific final-artifact scores are paired with numerical progress trajectories and six process dimensions: plan quality, plan–execution alignment, execution robustness, observation use, evidence–conclusion closure, and state consistency.
-- **Empirical evaluation and measurement audits**: Eight frameworks, five tasks, and four model configurations are evaluated (the VeriLoop row is a post-snapshot addition; AIDE ML has one completed PsyDefDetect run, not a full framework row); source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
+- **Empirical evaluation and measurement audits**: Eight frameworks, five tasks, and four model configurations are evaluated (the VeriLoop row is a post-snapshot addition; AIDE ML has completed PsyDefDetect and BabyLM runs, not a full framework row); source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
 
 The five-task suite is predominantly baseline-free: four tasks start from scratch, and MountainCar-Continuous uses a documented, frozen MLGym PPO starter implementation.
 
@@ -62,6 +62,7 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 > **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 45-route catalogue, and the 160-condition matrix scheduler.
 
 - **[2026.12.27]** AIDE ML completed its first real PsyDefDetect run (host macro-F1 0.1352, `rank_eligible: true`) with its native tree search and a replayed best solution. See [AIDE evidence](docs/aide-psydefdetect-evidence-20261227.md).
+- **[2026.12.27]** AIDE ML also completed both-model BabyLM runs (word-level validation perplexity 67.06 and 49.12, self-reported). See [BabyLM evidence](docs/aide-babylm-evidence-20261227.md).
 - **[2026.12.26]** Added AIDE ML as the ninth built-in adapter: an experimental PsyDefDetect route with its native tree search, journal-derived evidence, and host-scored submission; it has no published Arena results yet.
 - **[2026.12.25]** Added a one-command multi-step workflow runner (`scripts/run_workflow.py`): reusable JSON configs, a dry-run preview, per-step logs and scores, and a custom-adapter example. See [multi-step workflows](docs/workflows.md).
 - **[2026.12.20]** Merged VeriLoop into the main leaderboard as framework 08 (160 design cells, 134 outcomes) and added its six-dimensional process profile from nine post-snapshot runs (five and four from the two available backbones). The README process figure now covers all eight frameworks and is rendered as a fixed-size PNG so it displays identically in every Markdown viewer.

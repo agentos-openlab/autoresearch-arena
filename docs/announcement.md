@@ -24,7 +24,7 @@ bash scripts/setup_datasets.sh --dataset psydefdetect
 
 ## 框架与 API
 
-内置适配器涵盖 AI-Researcher、AI-Scientist-v2、AIDE ML、ARIS、AutoResearchClaw、DeepScientist、Dr. Claw、EvoScientist 和 VeriLoop（快照后补充）。AIDE ML 目前只声明 PsyDefDetect 路由。不同框架支持的任务组合不同，可用以下命令查看：
+内置适配器涵盖 AI-Researcher、AI-Scientist-v2、AIDE ML、ARIS、AutoResearchClaw、DeepScientist、Dr. Claw、EvoScientist 和 VeriLoop（快照后补充）。AIDE ML 目前声明 PsyDefDetect 和 BabyLM 路由。不同框架支持的任务组合不同，可用以下命令查看：
 
 ```bash
 python3 scripts/arena.py list
