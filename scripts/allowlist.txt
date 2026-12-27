@@ -271,3 +271,4 @@ docs/aide-arc-wbe-2026-evidence-20261227.md
 adapters/aide/Dockerfile.mc
 docs/aide-mountaincar-evidence-20261227.md
 pytest.ini
+docs/assets/aide-five-task-radar.png
