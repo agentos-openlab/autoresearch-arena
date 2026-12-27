@@ -272,3 +272,5 @@ adapters/aide/Dockerfile.mc
 docs/aide-mountaincar-evidence-20261227.md
 pytest.ini
 docs/assets/aide-five-task-radar.png
+docs/assets/aide-trajectory-radar.png
+docs/assets/frameworks-six-process-radar.png
