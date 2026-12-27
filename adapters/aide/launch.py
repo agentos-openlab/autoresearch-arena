@@ -41,7 +41,7 @@ WORKSPACE = Path(os.environ.get("WORKSPACE", "/workspace"))
 MODEL = os.environ.get("OPENAI_MODEL", "unknown")
 BASE_URL = os.environ.get("OPENAI_BASE_URL", "")
 NATIVE_MARKER = "AIDE_NATIVE_RUN_COMPLETE"
-STEPS = int(os.environ.get("AIDE_STEPS", "6"))
+STEPS = int(os.environ.get("AIDE_STEPS", "5"))
 EXEC_TIMEOUT = int(os.environ.get("AIDE_EXEC_TIMEOUT", "900"))
 
 
@@ -126,7 +126,7 @@ def run_aide(data_dir: Path, desc_file: Path) -> subprocess.CompletedProcess:
     log_dir = WORKSPACE / "aide_logs"
     work_dir = WORKSPACE / "aide_work"
     command = [
-        sys.executable, "-m", "aide.run",
+        sys.executable, "/arena-adapter/run_aide.py",
         f"data_dir={data_dir}",
         f"desc_file={desc_file}",
         f"log_dir={log_dir}",

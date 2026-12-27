@@ -72,3 +72,13 @@ host score on the held-out eval split is `0.1352`.
 AIDE needs an OpenAI-compatible endpoint that supports Chat Completions function
 calling. Use a non-`gpt-*` model name (for example the configured service model) so AIDE
 takes its chat-completions path instead of the OpenAI Responses path.
+
+## Second configured model
+
+A second service model completed the same five-iteration PsyDefDetect run:
+execution `completed`, host macro-F1 **0.09767316017316018**, `rank_eligible:
+true`, batch `runs/arena-uc72zusx/`. The trace selected 4 experiments and the
+adapter replayed `best_solution.py` for the final submission. AIDE's Responses
+client previously used the hardcoded public OpenAI base URL; `run_aide.py` now
+patches it to the injected `OPENAI_BASE_URL` so `gpt-*` model names stay on the
+benchmark proxy.
