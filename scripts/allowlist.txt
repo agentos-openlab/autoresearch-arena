@@ -265,3 +265,6 @@ docs/aide-babylm-evidence-20261227.md
 adapters/aide/tdc_helper.py
 adapters/aide/tdc_starter.py
 docs/aide-tdc-admet-tox-evidence-20261227.md
+adapters/aide/arc_helper.py
+adapters/aide/arc_starter.py
+docs/aide-arc-wbe-2026-evidence-20261227.md

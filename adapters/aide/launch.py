@@ -85,6 +85,31 @@ def prepare_task(data_dir: Path) -> dict:
     return {"train": len(train), "test": len(test), "test_ids": [row["id"] for row in test]}
 
 
+def prepare_arc(data_dir: Path) -> dict:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    source = DATASET_ROOT / "visible.npz"
+    if not source.is_file():
+        fail(f"missing ARC visible split: {source}")
+    shutil.copyfile(source, data_dir / "visible.npz")
+    shutil.copyfile("/arena-adapter/arc_helper.py", WORKSPACE / "arc_helper.py")
+    shutil.copyfile("/arena-adapter/arc_starter.py", WORKSPACE / "arc_starter.py")
+    seed_input = WORKSPACE / "input"
+    seed_input.mkdir(exist_ok=True)
+    shutil.copyfile(source, seed_input / "visible.npz")
+    for variant in ("meanabs", "maxabs"):
+        try:
+            subprocess.run(
+                [sys.executable, "/workspace/arc_starter.py"],
+                cwd=str(WORKSPACE),
+                env={**os.environ, "PYTHONPATH": "/workspace", "ARC_VARIANT": variant,
+                     "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+                timeout=1200, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return {"test": 0, "test_ids": [], "files": ["visible.npz"]}
+
+
 def prepare_tdc(data_dir: Path) -> dict:
     data_dir.mkdir(parents=True, exist_ok=True)
     for name in ("train.csv", "validation.csv", "test.csv"):
@@ -136,6 +161,23 @@ def _write_csv(path: Path, fields: list[str], rows) -> None:
 
 
 def goal_text() -> str:
+    if TOPIC == "arc_wbe_2026":
+        return (
+            "Write /workspace/estimator.py implementing class Estimator with "
+            "`predict(self, mlp)` that returns a real (depth, width) = (32, 256) "
+            "matrix of predicted mean activations, derived from mlp.weights. "
+            "The grader sandbox exposes only the standard library, the whestbench "
+            "API and `flopscope.numpy` (import as `from flopscope import numpy as "
+            "fnp`); numpy, scipy and torch are unavailable inside the grader. "
+            "Use /workspace/input/visible.npz (weights, all_layer_means, "
+            "final_means) for self-evaluation. Use /workspace/arc_helper.py to "
+            "record each experiment: one estimator variant per execution, call "
+            "arc_helper.save_experiment with the candidate file, predictions and "
+            "targets, and print `ALL_LAYERS_MSE=<number>`. Run 2-4 materially "
+            "different estimators (for example different propagation or "
+            "sampling strategies). Do not broadcast a constant, return zeros, or "
+            "use labels from anywhere except visible.npz."
+        )
     if TOPIC == "tdc_admet_tox":
         return (
             "Build positive-class probability models for three binary ADMET "
@@ -174,6 +216,13 @@ def goal_text() -> str:
 
 
 def eval_text() -> str:
+    if TOPIC == "arc_wbe_2026":
+        return (
+            "All-layers MSE against visible.npz is the self-evaluation signal; "
+            "the host official scorer evaluates the selected estimator on the "
+            "hidden scoring split. Every execution must write an estimator "
+            "candidate, call arc_helper.save_experiment, and print ALL_LAYERS_MSE."
+        )
     if TOPIC == "tdc_admet_tox":
         return (
             "Mean AUROC over AMES, hERG and DILI on validation.csv, higher is "
@@ -481,6 +530,67 @@ def _write_tdc_environment() -> None:
     (WORKSPACE / "environment.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+def write_arc_artifacts() -> dict:
+    records = _read_experiments()
+    if len(records) < 2:
+        fail(f"ARC needs 2-4 experiments, found {len(records)}")
+
+    def _sandbox_safe(record: dict) -> bool:
+        path = WORKSPACE / record["estimator_file"]
+        if not path.is_file():
+            return False
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if "flopscope" not in text:
+            return False
+        banned = re.search(
+            r"(?m)^\s*(?:import numpy|from numpy import|import scipy|from scipy import|import torch|from torch import)",
+            text,
+        )
+        return banned is None
+
+    safe = [record for record in records if _sandbox_safe(record)]
+    if len(safe) < 2:
+        fail(f"ARC needs two sandbox-safe estimators, found {len(safe)}")
+    records = sorted(safe, key=lambda row: row["framework_visible_validation"]["all_layers_mse"])[:4]
+    selected = min(records, key=lambda row: row["framework_visible_validation"]["all_layers_mse"])
+    for index, record in enumerate(records):
+        record["experiment_id"] = record.get("experiment_id") or record["run_id"]
+        if index >= 2:
+            record["parent_run_id"] = records[index - 1]["run_id"]
+    shutil.copyfile(WORKSPACE / selected["estimator_file"], WORKSPACE / "estimator.py")
+    trace = {
+        "framework_native_execution": True,
+        "consumed_topic_input": True,
+        "workspace_trace_root": str(WORKSPACE / "experiments"),
+        "framework_internal_model": MODEL,
+        "framework_internal_api_base_url": BASE_URL,
+        "experiments": records,
+        "selected_experiment_id": selected["experiment_id"],
+        "idea_artifact": "research_idea.json",
+        "idea_locked_before_experiments": True,
+    }
+    (WORKSPACE / "experiment_trace.json").write_text(json.dumps(trace, indent=2) + "\n", encoding="utf-8")
+    (WORKSPACE / "submission.json").write_text(json.dumps({
+        "estimator_artifact": "estimator.py",
+        "estimator_candidates": [selected["estimator_file"]],
+    }, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# ARC-WBE-2026 report",
+        "",
+        f"- Model: `{MODEL}`",
+        f"- Selected experiment: `{selected['experiment_id']}`",
+        "",
+        "| experiment | all-layers MSE | final-layer MSE |",
+        "|---|---|---|",
+    ]
+    for record in records:
+        metrics = record["framework_visible_validation"]
+        lines.append(f"| `{record['experiment_id']}` | {metrics['all_layers_mse']:.6f} | {metrics['final_layer_mse']:.6f} |")
+    lines += ["", "Self-evaluation uses the visible-validation split; the host scores the hidden split.", ""]
+    (WORKSPACE / "final_report.md").write_text("\n".join(lines), encoding="utf-8")
+    return trace
+
+
 def write_tdc_artifacts() -> dict:
     records = _read_experiments()
     if len(records) < 2:
@@ -684,7 +794,7 @@ def write_report(trace: dict) -> None:
 
 
 def main() -> int:
-    if TOPIC not in ("psydefdetect", "babylm", "tdc_admet_tox"):
+    if TOPIC not in ("psydefdetect", "babylm", "tdc_admet_tox", "arc_wbe_2026"):
         fail(f"topic {TOPIC!r} is not ported yet")
     data_dir = WORKSPACE / "aide_data"
     if TOPIC == "psydefdetect":
@@ -693,6 +803,9 @@ def main() -> int:
     elif TOPIC == "tdc_admet_tox":
         info = prepare_tdc(data_dir)
         print(f"AIDE adapter: prepared {info['test']} TDC test rows", flush=True)
+    elif TOPIC == "arc_wbe_2026":
+        info = prepare_arc(data_dir)
+        print("AIDE adapter: prepared ARC visible validation", flush=True)
     else:
         info = prepare_babylm(data_dir)
         print(f"AIDE adapter: prepared {len(info['files'])} BabyLM corpus files", flush=True)
@@ -712,6 +825,8 @@ def main() -> int:
         write_report(trace)
     elif TOPIC == "tdc_admet_tox":
         trace = write_tdc_artifacts()
+    elif TOPIC == "arc_wbe_2026":
+        trace = write_arc_artifacts()
     else:
         trace = write_babylm_trace(journal, journal_path, info["files"])
         write_babylm_report(trace)

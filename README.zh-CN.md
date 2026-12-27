@@ -32,7 +32,7 @@
 
 - **保留原生流程的评测接口**：九个适配器通过各自的原生入口运行；任务、模型、框架和评测批次条件被记录，输出映射为四类带来源引用的证据角色：计划、实验轨迹、最终报告和执行日志。
 - **证据关联的结果与过程评估**：任务专属的最终产物成绩，配合数值进展轨迹和六个过程维度：计划质量、计划—执行一致性、执行稳健性、观察利用、证据—结论闭合、状态一致性。
-- **实证评测与测量审计**：覆盖八个框架、五项任务和四个模型配置（VeriLoop 为 post-snapshot 补充；AIDE ML 已完成 PsyDefDetect、BabyLM 和 TDC-ADMET-Tox 运行，但还不是完整框架行）；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
+- **实证评测与测量审计**：覆盖八个框架、五项任务和四个模型配置（VeriLoop 为 post-snapshot 补充；AIDE ML 已完成 PsyDefDetect、BabyLM、TDC-ADMET-Tox 和 ARC-WBE-2026 运行，但还不是完整框架行）；通过来源级案例分析、记录敏感性测试和相同输入下的双评审审计，说明这些测量能够支持什么结论。
 
 五项任务以无基线为主：四项从零开始，MountainCar-Continuous 使用一个已记录、冻结的 MLGym PPO 起始实现。
 
@@ -64,6 +64,7 @@
 - **[2026.12.27]** AIDE ML 完成首次真实 PsyDefDetect 运行（宿主 macro-F1 0.1352，`rank_eligible: true`），使用其原生 tree search 并重放 best solution。详见 [AIDE 证据](docs/aide-psydefdetect-evidence-20261227.md)。
 - **[2026.12.27]** AIDE ML 还完成了 BabyLM 双模型运行（word-level validation perplexity 67.06 / 49.12，self-reported）。详见 [BabyLM 证据](docs/aide-babylm-evidence-20261227.md)。
 - **[2026.12.27]** AIDE ML 完成 TDC-ADMET-Tox 双模型运行（host mean AUROC 0.8238 / 0.7916，rank-eligible）。详见 [TDC 证据](docs/aide-tdc-admet-tox-evidence-20261227.md)。
+- **[2026.12.27]** AIDE ML 完成 ARC-WBE-2026 双模型运行（official whest score 0.0714，rank-eligible）。详见 [ARC 证据](docs/aide-arc-wbe-2026-evidence-20261227.md)。
 - **[2026.12.26]** 新增 AIDE ML 作为第九个内置适配器：experimental 的 PsyDefDetect 路由，保留其原生 tree search，并从 journal 生成证据、由宿主机评分；目前还没有 Arena 结果。
 - **[2026.12.25]** 新增一条命令运行多步骤工作流（`scripts/run_workflow.py`）：可复用 JSON 配置、dry run 预览、按步骤保存日志与分数，并提供自定义适配器示例。详见[多步骤工作流](docs/workflows.zh-CN.md)。
 - **[2026.12.20]** 将 VeriLoop 作为第 08 个框架并入主榜单（160 个设计单元、134 项结果），并根据九次快照后运行补充其六维过程画像。README 过程图现覆盖八个框架，并改为固定尺寸 PNG。
