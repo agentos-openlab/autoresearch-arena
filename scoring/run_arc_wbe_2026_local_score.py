@@ -459,8 +459,8 @@ def run_isolated(args: argparse.Namespace, parser: argparse.ArgumentParser) -> i
     output_root = args.output_score.parent / "arc_wbe_scoring"
     if output_root.exists() or output_root.is_symlink():
         parser.error(f"refusing to overwrite scorer output directory: {output_root}")
-    output_root.mkdir(parents=True, mode=0o777)
-    output_root.chmod(0o777)
+    output_root.mkdir(parents=True, mode=0o755)
+    output_root.chmod(0o755)
     name = f"arena-arc-score-{uuid.uuid4().hex}"
     try:
         command = isolated_scorer_command(

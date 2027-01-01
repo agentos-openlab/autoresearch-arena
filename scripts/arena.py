@@ -639,11 +639,14 @@ def run_pair(topic: Topic, adapter: dict, route: dict, batch: Path,
     data_dir, cache, timeout = paths
     run = batch / f"{topic.id}--{adapter['id']}"
     workspace = run / "workspace"
-    workspace.mkdir(parents=True)
-    # The sandbox may use a different uid. The enclosing batch stays private.
-    workspace.chmod(0o777)
-    (workspace / ".home").mkdir(mode=0o777)
-    (workspace / ".home").chmod(0o777)
+    workspace.mkdir(parents=True, mode=0o700)
+    # The sandbox runs as uid 0 for the built-in images, so it can write to a
+    # host-owned 0700 workspace without making the submission world-writable.
+    # A custom image that drops to another uid must keep the workspace writable
+    # itself rather than relying on a 0777 host directory.
+    workspace.chmod(0o700)
+    (workspace / ".home").mkdir(mode=0o700)
+    (workspace / ".home").chmod(0o700)
     inputs = run / "input"
     inputs.mkdir()
     (run / "logs").mkdir()
