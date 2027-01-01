@@ -12,7 +12,9 @@ The leaderboard shows the paper snapshot's fixed design: 5 tasks × 4 models × 
 | PsyDefDetect | [Open matrix](leaderboard.md#psydefdetect) |
 | TDC-ADMET-Tox | [Open matrix](leaderboard.md#tdc-admet-tox) |
 
-Read the matrix in [English](leaderboard.md) or [简体中文](leaderboard.zh-CN.md). The [CSV export](leaderboard.csv) has one row per design cell, including the 15 missing cells. The matrix is generated from [website/data/leaderboard.json](../website/data/leaderboard.json); the [paper snapshot data](../website/data/runs.json) adds source-role records. The [reviewed evidence](historical-evidence.json) is a stricter audit subset (35 verified and 13 self-reported scores) and is not used for the public matrix.
+Read the matrix in [English](leaderboard.md) or [简体中文](leaderboard.zh-CN.md). The [CSV export](leaderboard.csv) has one row per design cell, including the 15 missing cells.
+
+The matrix includes a post-snapshot VeriLoop row (framework 08); its cells are marked as a post-snapshot addition and are not paper bests. Its process profile aggregates the nine available runs (five and four from the two backbone labels), so it uses nine conditions instead of ten. The matrix is generated from [website/data/leaderboard.json](../website/data/leaderboard.json); the [paper snapshot data](../website/data/runs.json) adds source-role records. The [reviewed evidence](historical-evidence.json) is a stricter audit subset (35 verified and 13 self-reported scores) and is not used for the public matrix.
 
 ## What the matrix shows
 

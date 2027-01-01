@@ -1,0 +1,60 @@
+{
+  "id": "aide",
+  "name": "AIDE ML",
+  "upstream_url": "https://github.com/WecoAI/aideml.git",
+  "upstream_commit": "b39bb0e145e7785bcbc29e1b5d123f01d8f04c2c",
+  "license_spdx": "MIT",
+  "native_docs": "https://github.com/WecoAI/aideml/blob/b39bb0e145e7785bcbc29e1b5d123f01d8f04c2c/README.md",
+  "topics": {
+    "babylm": {
+      "image": "arena-aide:b39bb0e145e7",
+      "dockerfile": "Dockerfile",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
+      "status": "experimental"
+    },
+    "mountaincar_continuous": {
+      "image": "arena-aide-mc:0229047c137f",
+      "dockerfile": "Dockerfile.mc",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_MC_RUN_COMPLETE",
+      "status": "experimental"
+    },
+    "arc_wbe_2026": {
+      "image": "arena-aide:b39bb0e145e7",
+      "dockerfile": "Dockerfile",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
+      "status": "experimental"
+    },
+    "psydefdetect": {
+      "image": "arena-aide:b39bb0e145e7",
+      "dockerfile": "Dockerfile",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
+      "status": "experimental"
+    },
+    "tdc_admet_tox": {
+      "image": "arena-aide:b39bb0e145e7",
+      "dockerfile": "Dockerfile",
+      "command": [
+        "python3",
+        "/arena-adapter/launch.py"
+      ],
+      "native_marker": "AIDE_NATIVE_RUN_COMPLETE",
+      "status": "experimental"
+    }
+  }
+}

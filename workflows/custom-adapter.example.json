@@ -1,0 +1,16 @@
+{
+  "schema_version": "arena-workflow/v1",
+  "name": "custom-adapter-check",
+  "description": "Preview a custom adapter step before a real run. Replace the template image and native marker first.",
+  "settings": {
+    "timeout": 600
+  },
+  "steps": [
+    {
+      "id": "custom-psydef",
+      "topic": "psydefdetect",
+      "adapter": "../templates/example-adapter",
+      "description": "Template adapter; dry-run only until the image and marker are real."
+    }
+  ]
+}

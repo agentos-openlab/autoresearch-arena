@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.10395"><img src="https://img.shields.io/badge/arXiv-2612.10395-b31b1b?style=flat-square" alt="arXiv 2612.10395"></a>
   <a href="#tasks"><img src="https://img.shields.io/badge/tasks-5-blueviolet?style=flat-square" alt="5 tasks"></a>
-  <a href="#framework-adapters"><img src="https://img.shields.io/badge/adapters-7-orange?style=flat-square" alt="7 adapters"></a>
+  <a href="#framework-adapters"><img src="https://img.shields.io/badge/adapters-8-orange?style=flat-square" alt="8 adapters"></a>
   <a href="#leaderboard"><img src="https://img.shields.io/badge/models-4-teal?style=flat-square" alt="4 evaluated models"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT license"></a>
   <a href="THIRD_PARTY_NOTICES.md"><img src="https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey?style=flat-square" alt="Docs CC BY 4.0"></a>
@@ -30,9 +30,9 @@ This repository accompanies the paper [**AutoResearch Arena: An Evidence-Linked 
 
 The design follows three contributions from the paper:
 
-- **Workflow-preserving interface**: Seven frameworks run through their own entry points. Task, model, framework, and campaign conditions are recorded, and outputs map to four source-referenced evidence roles: plans, experiment traces, final reports, and execution logs.
+- **Workflow-preserving interface**: Nine adapters run through their own entry points. Task, model, framework, and campaign conditions are recorded, and outputs map to four source-referenced evidence roles: plans, experiment traces, final reports, and execution logs.
 - **Evidence-linked outcome and process evaluation**: Task-specific final-artifact scores are paired with numerical progress trajectories and six process dimensions: plan quality, plan–execution alignment, execution robustness, observation use, evidence–conclusion closure, and state consistency.
-- **Empirical evaluation and measurement audits**: Seven frameworks, five tasks, and four model configurations are evaluated; source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
+- **Empirical evaluation and measurement audits**: Eight frameworks, five tasks, and four model configurations are evaluated (the VeriLoop row is a post-snapshot addition; AIDE ML has completed all five benchmark tasks (two models each), but is not a full framework row); source-level case analysis, recording-sensitivity tests, and a matched-input dual-judge audit characterize what the measurements can support.
 
 The five-task suite is predominantly baseline-free: four tasks start from scratch, and MountainCar-Continuous uses a documented, frozen MLGym PPO starter implementation.
 
@@ -59,8 +59,17 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 <a id="news"></a>
 ## 📰 News
 
-> **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 35-route catalogue, and the 140-condition matrix scheduler.
+> **Repository version.** The [`v0.2.3`](https://github.com/agentos-openlab/autoresearch-arena/releases/tag/v0.2.3) release is the legacy three-task package and does not contain `scripts/arena.py` or `adapters/`. Use the current `main` branch (or a commit at or after `e25bb6e1`) for the commands in this README, including the five-task runner, the 45-route catalogue, and the 160-condition matrix scheduler.
 
+- **[2026.12.27]** AIDE ML completed its first real PsyDefDetect run (host macro-F1 0.1352, `rank_eligible: true`) with its native tree search and a replayed best solution. See [AIDE evidence](docs/aide-psydefdetect-evidence-20261227.md).
+- **[2026.12.27]** AIDE ML also completed both-model BabyLM runs (word-level validation perplexity 67.06 and 49.12, self-reported). See [BabyLM evidence](docs/aide-babylm-evidence-20261227.md).
+- **[2026.12.27]** AIDE ML completed both-model TDC-ADMET-Tox runs (host mean AUROC 0.8238 and 0.7916, rank-eligible). See [TDC evidence](docs/aide-tdc-admet-tox-evidence-20261227.md).
+- **[2026.12.27]** AIDE ML completed both-model ARC-WBE-2026 runs (official whest score 0.0714, rank-eligible). See [ARC evidence](docs/aide-arc-wbe-2026-evidence-20261227.md).
+- **[2026.12.27]** AIDE ML completed both-model MountainCar-Continuous runs (official evaluator Reward Mean -11.508, rank-eligible). See [MountainCar evidence](docs/aide-mountaincar-evidence-20261227.md).
+- **[2026.12.26]** Added AIDE ML as the ninth built-in adapter: an experimental PsyDefDetect route with its native tree search, journal-derived evidence, and host-scored submission; it has no published Arena results yet.
+- **[2026.12.25]** Added a one-command multi-step workflow runner (`scripts/run_workflow.py`): reusable JSON configs, a dry-run preview, per-step logs and scores, and a custom-adapter example. See [multi-step workflows](docs/workflows.md).
+- **[2026.12.20]** Merged VeriLoop into the main leaderboard as framework 08 (160 design cells, 134 outcomes) and added its six-dimensional process profile from nine post-snapshot runs (five and four from the two available backbones). The README process figure now covers all eight frameworks and is rendered as a fixed-size PNG so it displays identically in every Markdown viewer.
+- **[2026.12.19]** Added the VeriLoop adapter and a post-snapshot VeriLoop row in the leaderboard covering all five tasks on two backbones, with ARC estimator-sandbox/interface and MountainCar starter-runtime contract fixes.
 - **[2026.12.14]** Added reproducible attempt manifests, host-side scoring checks, offline preflight, and the 140-condition matrix scheduler (`scripts/run_matrix.py`). Release packaging is a candidate draft; nothing has been published automatically.
 - **[2026.11.26]** Added six process scores for every framework to both leaderboards.
 - **[2026.11.23]** Released the public Arena: five tasks, seven adapters, 35 routes, and leaderboard tables in English and Chinese.
@@ -71,11 +80,11 @@ The five-task suite is predominantly baseline-free: four tasks start from scratc
 <a id="leaderboard"></a>
 ## 📊 Leaderboard
 
-Explore research-agent performance across **5 tasks, 7 frameworks, and 4 backbone models**, with task scores, experimental progress, and evidence-linked process assessments.
+Explore research-agent performance across **5 tasks, 8 frameworks, and 4 backbone models (160 design cells)**, with task scores, experimental progress, and evidence-linked process assessments. VeriLoop (08) is a post-snapshot addition and is not part of the paper snapshot.
 
 [**Interactive Leaderboard**](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/) · [Full Results](results/leaderboard.md) · [Evaluation Details](results/README.md)
 
-**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist)
+**Evaluated frameworks:** [AI-Researcher](https://github.com/HKUDS/AI-Researcher) · [AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) · [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) · [DeepScientist](https://github.com/ResearAI/DeepScientist) · [Dr. Claw](https://github.com/OpenLAIR/dr-claw) · [EvoScientist](https://github.com/EvoScientist/EvoScientist) · [VeriLoop](https://github.com/shangliy/VeriLoop) (post-snapshot addition)
 
 <a id="tasks"></a>
 ### Outcome Evaluation
@@ -95,9 +104,13 @@ Evidence-linked process evaluation assesses planning, execution, observation use
 
 <p align="center">
   <a href="results/leaderboard.md">
-    <img src="assets/process-profiles.svg" alt="One six-dimensional radar chart per framework on a shared 0–1 scale" width="100%">
+    <img src="assets/process-profiles.png" alt="Nine six-dimensional radar cards: the seven historical frameworks, VeriLoop and AIDE ML on a shared 0–1 scale" width="100%">
   </a>
 </p>
+
+<p>The eighth card is <strong>VeriLoop</strong>: nine post-snapshot conditions from the two backbones available for its leaderboard row (five and four runs). It is not part of the ten-condition historical cohort.</p>
+
+<p>The ninth card is <strong>AIDE ML</strong>: ten runs (five benchmark tasks × two configured models), judge-coded with the same six-dimension rubric. AIDE is experimental and is not part of the 160-condition matrix or the historical leaderboard; its TDC, ARC and MountainCar runs include adapter-seeded baselines.</p>
 
 [Explore experimental trajectories](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/#trajectory)
 
@@ -122,7 +135,7 @@ python3 scripts/arena.py list
 python3 scripts/arena.py run --topic all --framework all --dry-run
 ```
 
-`list` shows the available tasks, adapters, and route statuses. The dry run prints the 35 framework–task pairs without starting a container.
+`list` shows the available tasks, adapters, and route statuses. The dry run prints the 45 framework–task pairs without starting a container.
 
 ### 2. Configure a model provider
 
@@ -146,12 +159,23 @@ The runner prepares the datasets for the selected task and writes `runs/<batch>/
 ### 4. Run more routes
 
 ```bash
-# all seven adapters on one task
+# all nine adapters on one task
 python3 scripts/arena.py run --topic psydefdetect --framework all
 
-# all 35 framework–task routes, in sequence
+# all 45 framework–task routes, in sequence
 python3 scripts/arena.py run --topic all --framework all
 ```
+
+### 5. Run a multi-step workflow
+
+Combine several runs, including custom adapters, in one file and execute them with one command:
+
+```bash
+python3 scripts/run_workflow.py workflows/example.json --dry-run
+python3 scripts/run_workflow.py workflows/example.json
+```
+
+Each step is an ordinary `arena.py` run; `workflow_summary.json` records per-step status, batch directories, console logs and available scores. See [multi-step workflows](docs/workflows.md).
 
 See the [participant quickstart](docs/participant_quickstart.md) for the full walkthrough and output details.
 
@@ -178,7 +202,7 @@ Required fields and output checks are documented in [Add an adapter](docs/partic
 
 ```text
 autoresearch-arena/
-├── adapters/        # seven framework adapters: Dockerfile, adapter.json, launch.py
+├── adapters/        # nine framework adapters: Dockerfile, adapter.json, launch.py
 ├── configs/         # example provider configuration
 ├── contracts/       # frozen task contracts: data boundary, metric, budget
 ├── docs/            # quickstart, rules, metric system, FAQ, validation semantics
@@ -186,10 +210,11 @@ autoresearch-arena/
 ├── results/         # reviewed leaderboard, CSV, evidence data
 ├── schemas/         # JSON schemas for adapters, topics, and runs
 ├── scoring/         # task scorers and official metric glue
-├── scripts/         # arena.py runner and dataset setup
+├── scripts/         # arena.py runner, workflow orchestrator and dataset setup
 ├── splits/          # canonical evaluation splits
 ├── templates/       # example adapter and submission templates
 ├── tests/           # unit and end-to-end checks
+├── workflows/       # multi-step workflow configs
 └── website/         # bilingual historical-results site (GitHub Pages)
 ```
 

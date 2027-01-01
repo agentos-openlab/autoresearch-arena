@@ -1,6 +1,6 @@
 # AutoResearch Arena 基准说明
 
-AutoResearch Arena 提供科研 Agent 框架的公开运行与结果比较工具。当前版本包含五项任务、七个内置框架适配器、自定义框架接入方式，以及按任务、模型和评测协议整理的历史榜单。
+AutoResearch Arena 提供科研 Agent 框架的公开运行与结果比较工具。当前版本包含五项任务、九个内置框架适配器、自定义框架接入方式、按任务、模型和评测协议整理的历史榜单，榜单中包含 VeriLoop 的快照后补充行。
 
 欢迎复现已有结果、提交新任务和接入框架。具体要求见[贡献指南](../CONTRIBUTING.md)。
 
@@ -24,7 +24,7 @@ bash scripts/setup_datasets.sh --dataset psydefdetect
 
 ## 框架与 API
 
-内置适配器涵盖 AI-Researcher、AI-Scientist-v2、ARIS、AutoResearchClaw、DeepScientist、Dr. Claw 和 EvoScientist。不同框架支持的任务组合不同，可用以下命令查看：
+内置适配器涵盖 AI-Researcher、AI-Scientist-v2、AIDE ML、ARIS、AutoResearchClaw、DeepScientist、Dr. Claw、EvoScientist 和 VeriLoop（快照后补充）。AIDE ML 已声明全部五项任务路由。不同框架支持的任务组合不同，可用以下命令查看：
 
 ```bash
 python3 scripts/arena.py list

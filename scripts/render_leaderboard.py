@@ -34,7 +34,7 @@ PUBLISHED_STATUSES = {"verified", "self_reported"}
 MODEL_ORDER = ("DeepSeek-V4", "GPT-5.6-Luna", "GPT-6-Luna", "Kimi-K2.6")
 FRAMEWORK_ORDER = (
     "AI-Researcher", "AI-Scientist-v2", "ARIS", "AutoResearchClaw",
-    "DeepScientist", "Dr. Claw", "EvoScientist",
+    "DeepScientist", "Dr. Claw", "EvoScientist", "VeriLoop",
 )
 TOPIC_ORDER = ("arc_wbe_2026", "babylm", "mountaincar_continuous", "psydefdetect", "tdc_admet_tox")
 TASK_ID_TO_TOPIC = {
@@ -275,7 +275,8 @@ def matrix_markdown(runs: list[dict], meta: dict, *, zh: bool = False) -> str:
         "# Historical benchmark leaderboard", "",
         f"Paper snapshot: {snapshot}. {total} design cells: {scored} recorded scores and {missing} missing.", "",
         "Scores are shown at the paper's published precision. Missing cells are marked —. "
-        "Scores are not combined across tasks.", "",
+        "Scores are not combined across tasks. VeriLoop (08) is a post-snapshot addition, "
+        "not part of the 2026-10-15 paper snapshot.", "",
         "[ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · "
         "[MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · "
         "[TDC-ADMET-Tox](#tdc-admet-tox)", "",
@@ -309,7 +310,7 @@ def readme_figure_svg(snapshot: dict) -> str:
     profile_data = json.loads((ROOT / "website/data/leaderboard.json").read_text(encoding="utf-8"))["items"]
     framework_data = json.loads((ROOT / "website/data/frameworks.json").read_text(encoding="utf-8"))["items"]
     framework_names = {entry["id"]: entry["name"] for entry in framework_data}
-    profiles = profile_data["profiles"]
+    profiles = [p for p in profile_data["profiles"] if p["frameworkId"] != "08"]
     dimensions = [
         "Plan quality",
         "Plan–execution alignment",
@@ -407,8 +408,11 @@ def framework_radar_cards_svg(snapshot: dict) -> str:
     framework_data = json.loads((ROOT / "website/data/frameworks.json").read_text(encoding="utf-8"))["items"]
     framework_names = {entry["id"]: entry["name"] for entry in framework_data}
     profiles = sorted(profile_data["profiles"], key=lambda entry: entry["frameworkId"])
-    if len(profiles) != 7 or any(profile.get("conditions") != 10 for profile in profiles):
-        raise ValueError("expected seven profiles on the same ten conditions")
+    if len(profiles) != 8 or any(
+        (profile.get("conditions") != 9 if profile["frameworkId"] == "08" else profile.get("conditions") != 10)
+        for profile in profiles
+    ):
+        raise ValueError("expected eight profiles: seven on ten conditions and VeriLoop on nine")
 
     blue = "#0072B2"
     blue_edge = "#0067A0"
@@ -434,10 +438,13 @@ def framework_radar_cards_svg(snapshot: dict) -> str:
         anchor: str = "middle",
     ) -> str:
         # Coordinates follow the paper TikZ: millimetres, origin at bottom left.
+        # Use an explicit baseline offset instead of dominant-baseline: some
+        # Markdown/SVG renderers ignore that attribute and shift the text.
+        baseline_mm = y - 0.35 * size
         return (
-            f'<text x="{x * scale:.2f}" y="{(84 - y) * scale:.2f}" fill="{color}" font-family="{font}" '
-            f'font-size="{size * pt * scale:.3f}" font-weight="{weight}" text-anchor="{anchor}" '
-            f'dominant-baseline="middle">{html.escape(value)}</text>'
+            f'<text x="{x * scale:.2f}" y="{(84 - baseline_mm) * scale:.2f}" fill="{color}" '
+            f'font-family="{font}" font-size="{size * pt * scale:.3f}" font-weight="{weight}" '
+            f'text-anchor="{anchor}">{html.escape(value)}</text>'
         )
 
     def circle(
@@ -457,13 +464,14 @@ def framework_radar_cards_svg(snapshot: dict) -> str:
         return f'<circle cx="{x * scale:.2f}" cy="{(84 - y) * scale:.2f}" r="{radius * scale:.2f}" fill="{fill}"{stroke_attr}/>'
 
     centers = [
-        (20.50, 61.00),
-        (62.20, 61.00),
-        (103.90, 61.00),
-        (145.60, 61.00),
-        (20.50, 23.00),
-        (62.20, 23.00),
-        (103.90, 23.00),
+        (15.00, 61.00),
+        (45.00, 61.00),
+        (75.00, 61.00),
+        (105.00, 61.00),
+        (15.00, 23.00),
+        (45.00, 23.00),
+        (75.00, 23.00),
+        (105.00, 23.00),
     ]
     angles = [90.0, 30.0, -30.0, -90.0, -150.0, 150.0]
     dimensions = ["PQ", "PEA", "ER", "OU", "ECC", "SC"]
@@ -474,14 +482,16 @@ def framework_radar_cards_svg(snapshot: dict) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {166 * scale:.0f} {84 * scale:.0f}" role="img" '
         'aria-labelledby="profiles-title profiles-desc">',
         '<title id="profiles-title">Six-dimensional process profiles</title>',
-        '<desc id="profiles-desc">Seven radar charts, one per framework, using the same ten task–model conditions and a shared 0 to 1 scale. The profiles describe process behavior and do not form an overall ranking.</desc>',
+        '<desc id="profiles-desc">Eight radar charts: the historical seven frameworks on the same ten task–model conditions, and VeriLoop on nine post-snapshot conditions measured only on the two available backbones. Shared 0 to 1 scale; descriptive, not an overall ranking.</desc>',
         f'<rect width="{166 * scale:.0f}" height="{84 * scale:.0f}" fill="#ffffff"/>',
         text(1, 82, "Six-dimensional process profiles", size=8.2, weight="700", anchor="start"),
-        text(165, 82, "Same ten task–model conditions per framework", size=6.7, anchor="end"),
+        text(165, 82, "Ten conditions each · VeriLoop uses nine", size=6.7, anchor="end"),
     ]
 
     for profile, (cx, cy) in zip(profiles, centers, strict=True):
         name = framework_names[profile["frameworkId"]]
+        if profile.get("conditions") == 9:
+            name += " · 9 conditions"
         pieces.append(text(cx, cy + 15.70, name, size=8.1, weight="700"))
 
         for ring in (4.60, 9.20):

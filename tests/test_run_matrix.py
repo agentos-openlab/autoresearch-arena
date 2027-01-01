@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline matrix scheduler tests: 140 conditions, mapping, resume and retries."""
+"""Offline matrix scheduler tests: 160 conditions, mapping, resume and retries."""
 from __future__ import annotations
 
 import csv
@@ -32,15 +32,15 @@ def fake_condition(index: int, *, topic: str | None = None) -> dict:
 
 
 class PlanTests(unittest.TestCase):
-    def test_leaderboard_enumerates_exactly_140_unique_conditions(self):
+    def test_leaderboard_enumerates_exactly_160_unique_conditions(self):
         conditions = run_matrix.load_conditions()
-        self.assertEqual(len(conditions), 140)
+        self.assertEqual(len(conditions), 160)
         triples = {(c["topic"], c["framework"], c["model"]) for c in conditions}
-        self.assertEqual(len(triples), 140)
+        self.assertEqual(len(triples), 160)
         self.assertEqual({c["topic"] for c in conditions}, {
             "arc_wbe_2026", "babylm", "mountaincar_continuous", "psydefdetect", "tdc_admet_tox",
         })
-        self.assertEqual(len({c["framework"] for c in conditions}), 7)
+        self.assertEqual(len({c["framework"] for c in conditions}), 8)
         self.assertEqual(len({c["model"] for c in conditions}), 4)
         ids = [c["condition_id"] for c in conditions]
         self.assertEqual(len(ids), len(set(ids)))
@@ -57,7 +57,7 @@ class PlanTests(unittest.TestCase):
         serialized = json.dumps(plan)
         self.assertNotIn('"value":', serialized)
         self.assertNotIn("paper_best", serialized)
-        self.assertEqual(plan["summary"]["conditions"], 140)
+        self.assertEqual(plan["summary"]["conditions"], 160)
 
     def test_cli_dry_run_writes_plan_without_docker_or_api(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -69,8 +69,8 @@ class PlanTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             payload = json.loads(out.read_text())
-            self.assertEqual(payload["summary"]["conditions"], 140)
-            self.assertEqual(len(payload["conditions"]), 140)
+            self.assertEqual(payload["summary"]["conditions"], 160)
+            self.assertEqual(len(payload["conditions"]), 160)
 
     def test_cli_preflight_classifies_all_conditions_offline(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -84,7 +84,7 @@ class PlanTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             payload = json.loads(out.read_text())
-            self.assertEqual(payload["summary"]["conditions"], 140)
+            self.assertEqual(payload["summary"]["conditions"], 160)
             self.assertEqual(payload["summary"]["fresh_runs_started"], 0)
             self.assertFalse(payload["summary"]["account_verified"])
             self.assertTrue(all(item["status"] in {"blocked", "unsupported", "needs_verification"}

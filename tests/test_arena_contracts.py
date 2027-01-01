@@ -259,6 +259,12 @@ class RunPairTests(unittest.TestCase):
                 (self.root / "data", self.root / "cache", 60), PROVIDER,
             )
 
+    def test_workspace_and_home_are_private(self):
+        outcome = self.run_pair()
+        workspace = Path(outcome["directory"]) / "workspace"
+        self.assertEqual(workspace.stat().st_mode & 0o777, 0o700)
+        self.assertEqual((workspace / ".home").stat().st_mode & 0o777, 0o700)
+
     def test_jsonl_run_records_manifest_and_success(self):
         outcome = self.run_pair()
         self.assertEqual(outcome["status"], "completed", outcome)

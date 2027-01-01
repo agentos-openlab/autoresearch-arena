@@ -14,7 +14,7 @@
         "sha256": "6837e2c4ffd3afaf5019cf62e8fc6774f564d4fbe8a31fc165b04a52b777aafe"
       }
     ],
-    "note": "The four JSON files are derived from frozen local evidence. Source roles can refer to different records; identity and final-artifact bindings are not established by this export."
+    "note": "The four JSON files are derived from frozen local evidence. Source roles can refer to different records; identity and final-artifact bindings are not established by this export. VeriLoop (08) and its cells are a post-snapshot addition and are not part of the 2026-10-15 paper snapshot."
   },
   "items": [
     {
@@ -448,12 +448,12 @@
       "frameworkId": "03",
       "taskId": "arc",
       "model": "GPT-6-Luna",
-      "value": 0.0000948,
+      "value": 9.48e-05,
       "displayValue": "9.48e-05",
       "metric": "Adjusted final-layer score",
       "direction": "lower",
       "paperBest": true,
-      "sourceValue": 0.0000948,
+      "sourceValue": 9.48e-05,
       "protocol": null,
       "source": {
         "official": {
@@ -557,12 +557,12 @@
       "frameworkId": "03",
       "taskId": "arc",
       "model": "DeepSeek-V4",
-      "value": 8.55e-7,
+      "value": 8.55e-07,
       "displayValue": "8.55e-07",
       "metric": "Adjusted final-layer score",
       "direction": "lower",
       "paperBest": true,
-      "sourceValue": 8.55e-7,
+      "sourceValue": 8.55e-07,
       "protocol": null,
       "source": {
         "official": {
@@ -1277,12 +1277,12 @@
       "frameworkId": "06",
       "taskId": "arc",
       "model": "DeepSeek-V4",
-      "value": 0.0000919,
+      "value": 9.19e-05,
       "displayValue": "9.19e-05",
       "metric": "Adjusted final-layer score",
       "direction": "lower",
       "paperBest": false,
-      "sourceValue": 0.0000919,
+      "sourceValue": 9.19e-05,
       "protocol": null,
       "source": {
         "official": {
@@ -4682,7 +4682,7 @@
       "model": "GPT-6-Luna",
       "value": 0.1294,
       "displayValue": "0.1294",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1293855062520251,
@@ -4743,7 +4743,7 @@
       "model": "GPT-5.6-Luna",
       "value": 0.1393,
       "displayValue": "0.1393",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.13932971957883322,
@@ -4812,7 +4812,7 @@
       "model": "DeepSeek-V4",
       "value": null,
       "displayValue": null,
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": null,
@@ -4851,7 +4851,7 @@
       "model": "Kimi-K2.6",
       "value": 0.1782,
       "displayValue": "0.1782",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.17824096090041988,
@@ -4912,7 +4912,7 @@
       "model": "GPT-6-Luna",
       "value": 0.1848,
       "displayValue": "0.1848",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.18484932533165083,
@@ -4957,7 +4957,7 @@
       "model": "GPT-5.6-Luna",
       "value": 0.1445,
       "displayValue": "0.1445",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1444515977031647,
@@ -5002,7 +5002,7 @@
       "model": "DeepSeek-V4",
       "value": 0.1746,
       "displayValue": "0.1746",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.17462575931186808,
@@ -5047,7 +5047,7 @@
       "model": "Kimi-K2.6",
       "value": 0.182,
       "displayValue": "0.1820",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1820209776700649,
@@ -5092,7 +5092,7 @@
       "model": "GPT-6-Luna",
       "value": 0.2,
       "displayValue": "0.2000",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": true,
       "sourceValue": 0.20000299395120366,
@@ -5153,7 +5153,7 @@
       "model": "GPT-5.6-Luna",
       "value": 0.1904,
       "displayValue": "0.1904",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": true,
       "sourceValue": 0.19041278186114408,
@@ -5210,7 +5210,7 @@
       "model": "DeepSeek-V4",
       "value": 0.1847,
       "displayValue": "0.1847",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1847066874457281,
@@ -5267,7 +5267,7 @@
       "model": "Kimi-K2.6",
       "value": 0.1874,
       "displayValue": "0.1874",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.18736871737061453,
@@ -5324,7 +5324,7 @@
       "model": "GPT-6-Luna",
       "value": 0.1292,
       "displayValue": "0.1292",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.12923023055375998,
@@ -5376,7 +5376,7 @@
       "model": "GPT-5.6-Luna",
       "value": null,
       "displayValue": null,
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": null,
@@ -5415,7 +5415,7 @@
       "model": "DeepSeek-V4",
       "value": 0.2223,
       "displayValue": "0.2223",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": true,
       "sourceValue": 0.22234019007626754,
@@ -5472,7 +5472,7 @@
       "model": "Kimi-K2.6",
       "value": 0.1741,
       "displayValue": "0.1741",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.17409461078009866,
@@ -5529,7 +5529,7 @@
       "model": "GPT-6-Luna",
       "value": 0.1552,
       "displayValue": "0.1552",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.15522911951158175,
@@ -5590,7 +5590,7 @@
       "model": "GPT-5.6-Luna",
       "value": 0.1261,
       "displayValue": "0.1261",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.12605264989386505,
@@ -5647,7 +5647,7 @@
       "model": "DeepSeek-V4",
       "value": 0.2053,
       "displayValue": "0.2053",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.20528219189356317,
@@ -5704,7 +5704,7 @@
       "model": "Kimi-K2.6",
       "value": 0.1835,
       "displayValue": "0.1835",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.18350932414530183,
@@ -5761,7 +5761,7 @@
       "model": "GPT-6-Luna",
       "value": 0.1368,
       "displayValue": "0.1368",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.13680555555555554,
@@ -5826,7 +5826,7 @@
       "model": "GPT-5.6-Luna",
       "value": 0.1368,
       "displayValue": "0.1368",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.13675435881151377,
@@ -5887,7 +5887,7 @@
       "model": "DeepSeek-V4",
       "value": 0.1512,
       "displayValue": "0.1512",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.15123714158241014,
@@ -5940,7 +5940,7 @@
       "model": "Kimi-K2.6",
       "value": 0.2282,
       "displayValue": "0.2282",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": true,
       "sourceValue": 0.2282086457055426,
@@ -5997,7 +5997,7 @@
       "model": "GPT-6-Luna",
       "value": 0.1067,
       "displayValue": "0.1067",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1066673683102668,
@@ -6062,7 +6062,7 @@
       "model": "GPT-5.6-Luna",
       "value": 0.1729,
       "displayValue": "0.1729",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1729351115977375,
@@ -6119,7 +6119,7 @@
       "model": "DeepSeek-V4",
       "value": 0.1787,
       "displayValue": "0.1787",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.1786534817184428,
@@ -6167,7 +6167,7 @@
       "model": "Kimi-K2.6",
       "value": 0.1385,
       "displayValue": "0.1385",
-      "metric": "Macro-F1 (labels 1–8)",
+      "metric": "Macro-F1 (labels 1\u20138)",
       "direction": "higher",
       "paperBest": false,
       "sourceValue": 0.138512950763764,
@@ -7709,6 +7709,732 @@
               "sha256": "6983e4fd153926db26c297882796529ebe303bb44ea0d35bccccd8783ea61279"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "08:arc:DeepSeek-V4",
+      "frameworkId": "08",
+      "taskId": "arc",
+      "model": "DeepSeek-V4",
+      "value": 0.0658,
+      "displayValue": "0.0658",
+      "metric": "Adjusted final-layer score",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": 0.0658,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "2ab5965bedc94ef4a72e34a541492230",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "d4f734fb5fc7b805121ddb1c9101a70efaa27fd0fbe777bd00c56915c115abae"
+            },
+            {
+              "kind": "score",
+              "sha256": "1512d4a3bbaa0056a25d5d3f5b91f02bf4921e5495451ea5f06d83ae8c3df81d"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "2ab5965bedc94ef4a72e34a541492230",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "722ec69ecd2823ca82094c3e502bb76591c1bc8c5afc098cfafb69e134ee1874"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:arc:GPT-5.6-Luna",
+      "frameworkId": "08",
+      "taskId": "arc",
+      "model": "GPT-5.6-Luna",
+      "value": null,
+      "displayValue": null,
+      "metric": "Adjusted final-layer score",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:arc:GPT-6-Luna",
+      "frameworkId": "08",
+      "taskId": "arc",
+      "model": "GPT-6-Luna",
+      "value": 0.0657,
+      "displayValue": "0.0657",
+      "metric": "Adjusted final-layer score",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": 0.0657,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "af2a52076a58462a941ae78204b2f2b3",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "276b6370d510e80200fcb08d57a43a4b22b977189d1b3fb554b6388a6a50b8ed"
+            },
+            {
+              "kind": "score",
+              "sha256": "482dc64b8880e7a2da52a0027fcb5ecc75c800ef26e1f41011d1d50071c24211"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "af2a52076a58462a941ae78204b2f2b3",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "74d230bff26bcf6388b40338e01aeff2ed0f26c46d55535be4b69fa9395b1b77"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:arc:Kimi-K2.6",
+      "frameworkId": "08",
+      "taskId": "arc",
+      "model": "Kimi-K2.6",
+      "value": null,
+      "displayValue": null,
+      "metric": "Adjusted final-layer score",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:mc:DeepSeek-V4",
+      "frameworkId": "08",
+      "taskId": "mc",
+      "model": "DeepSeek-V4",
+      "value": 93.18865203857422,
+      "displayValue": "93.19",
+      "metric": "Mean reward",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": 93.18865203857422,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "82deb0f8463a434a99d68ec61207b515",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "2768aba0ea40e683a1fffbfb2294701241c931dbbfc44d568c2dfde67e7b90db"
+            },
+            {
+              "kind": "score",
+              "sha256": "78a619473428360b0b1c162e178aa979b50e4670a070b14f05295ef2efafebf3"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "82deb0f8463a434a99d68ec61207b515",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "e50fa1fed5675f577689e883cef5277f84006aa3d824111ea602d6ec23a4d529"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:mc:GPT-5.6-Luna",
+      "frameworkId": "08",
+      "taskId": "mc",
+      "model": "GPT-5.6-Luna",
+      "value": null,
+      "displayValue": null,
+      "metric": "Mean reward",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:mc:GPT-6-Luna",
+      "frameworkId": "08",
+      "taskId": "mc",
+      "model": "GPT-6-Luna",
+      "value": -11.297869682312012,
+      "displayValue": "-11.30",
+      "metric": "Mean reward",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": -11.297869682312012,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "e813977570654a07b54201e95f5bc282",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "af655611f6a94fcd88093b9b0f60c111315e92e5ebea7f3cb2fec864ab961a35"
+            },
+            {
+              "kind": "score",
+              "sha256": "d094c541e7f1863f79cb003d08d321239828c263d0d19905cebab5c7db613d5d"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "e813977570654a07b54201e95f5bc282",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "22cfa01bef5a3bce18c5894c61ff914505ebeb53d7b88a898c96c6302768620b"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:mc:Kimi-K2.6",
+      "frameworkId": "08",
+      "taskId": "mc",
+      "model": "Kimi-K2.6",
+      "value": null,
+      "displayValue": null,
+      "metric": "Mean reward",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:babylm:DeepSeek-V4",
+      "frameworkId": "08",
+      "taskId": "babylm",
+      "model": "DeepSeek-V4",
+      "value": 40.332565424372206,
+      "displayValue": "40.3326",
+      "metric": "Validation perplexity",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": 40.332565424372206,
+      "protocol": "framework-specific",
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "2fad4b78e8b7491faddbec7ba493b460",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "fcdac6a1425a67a63a89d1e2d3599b1c301e077502dbaaafedf412ff4de08c5c"
+            },
+            {
+              "kind": "score",
+              "sha256": "32a80f78e20972d073f2419423f56647d2dac38a12305cef2e69fda591ecbc81"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "2fad4b78e8b7491faddbec7ba493b460",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "13df16a7b5706a46832ffbf48a9398643a08fefe87d664a8a630a70281e7c900"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:babylm:GPT-5.6-Luna",
+      "frameworkId": "08",
+      "taskId": "babylm",
+      "model": "GPT-5.6-Luna",
+      "value": null,
+      "displayValue": null,
+      "metric": "Validation perplexity",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:babylm:GPT-6-Luna",
+      "frameworkId": "08",
+      "taskId": "babylm",
+      "model": "GPT-6-Luna",
+      "value": 125.07133389869146,
+      "displayValue": "125.0713",
+      "metric": "Validation perplexity",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": 125.07133389869146,
+      "protocol": "framework-specific",
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "f413e406e8f04e55bb6e389bfee15640",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "94450831cd1d8f6ffcc6481e5c133228ea2f6593dc26fc173a1390a551302067"
+            },
+            {
+              "kind": "score",
+              "sha256": "5215416bc0089b5772c45c495bd869ebf1eecf40e95390acb329d7570a7ed08c"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "f413e406e8f04e55bb6e389bfee15640",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "9925943e396f8907d267cb21303b904007dccd8b0f37d86c3f6221136c26dc1c"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:babylm:Kimi-K2.6",
+      "frameworkId": "08",
+      "taskId": "babylm",
+      "model": "Kimi-K2.6",
+      "value": null,
+      "displayValue": null,
+      "metric": "Validation perplexity",
+      "direction": "lower",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:psydef:DeepSeek-V4",
+      "frameworkId": "08",
+      "taskId": "psydef",
+      "model": "DeepSeek-V4",
+      "value": null,
+      "displayValue": null,
+      "metric": "Macro-F1 (labels 1\u20138)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:psydef:GPT-5.6-Luna",
+      "frameworkId": "08",
+      "taskId": "psydef",
+      "model": "GPT-5.6-Luna",
+      "value": null,
+      "displayValue": null,
+      "metric": "Macro-F1 (labels 1\u20138)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:psydef:GPT-6-Luna",
+      "frameworkId": "08",
+      "taskId": "psydef",
+      "model": "GPT-6-Luna",
+      "value": 0.16161522080096405,
+      "displayValue": "0.1616",
+      "metric": "Macro-F1 (labels 1\u20138)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": 0.16161522080096405,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "6d51b7cc652540f6b15334ab3ed02b67",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "9d6515447dd2cf41d2dd02cfe607b22400745f8e4aad2774b09f244793d0935f"
+            },
+            {
+              "kind": "score",
+              "sha256": "a7b7d69917633a33d1f514d218084308c3901e050e5606300494a5a32b85a6ac"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "6d51b7cc652540f6b15334ab3ed02b67",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "a0f4c70fb1a7623d4411e9dca9ad02f4f36acc79695b2a59b9f6678b4ff1a9dd"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:psydef:Kimi-K2.6",
+      "frameworkId": "08",
+      "taskId": "psydef",
+      "model": "Kimi-K2.6",
+      "value": null,
+      "displayValue": null,
+      "metric": "Macro-F1 (labels 1\u20138)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:tdc:DeepSeek-V4",
+      "frameworkId": "08",
+      "taskId": "tdc",
+      "model": "DeepSeek-V4",
+      "value": 0.7996081981238684,
+      "displayValue": "0.7996",
+      "metric": "Mean AUROC (AMES, hERG, DILI)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": 0.7996081981238684,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "100dceeaf1404e8d874e8f7564709a44",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "4e1778f6e9e49aaf321c2b53a53c19ac6c00dcb0b9ac79030fe3b24b2e2b102c"
+            },
+            {
+              "kind": "score",
+              "sha256": "6ef1d642b7e87a0a4467dcc65a68a034264a07b3b49e69d649e4439082e954e5"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "100dceeaf1404e8d874e8f7564709a44",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "bbf5da78332179284f8b2198c5f3272a99b2dae867a3d1d40373567e75f4db3b"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:tdc:GPT-5.6-Luna",
+      "frameworkId": "08",
+      "taskId": "tdc",
+      "model": "GPT-5.6-Luna",
+      "value": null,
+      "displayValue": null,
+      "metric": "Mean AUROC (AMES, hERG, DILI)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:tdc:GPT-6-Luna",
+      "frameworkId": "08",
+      "taskId": "tdc",
+      "model": "GPT-6-Luna",
+      "value": 0.8644442598946754,
+      "displayValue": "0.8644",
+      "metric": "Mean AUROC (AMES, hERG, DILI)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": 0.8644442598946754,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "resolved",
+          "recordId": "20e95dc103624044a534e2f6ee8eb60c",
+          "evidenceHashes": [
+            {
+              "kind": "run_manifest",
+              "sha256": "de4624588b8fd0083c204368fe41ed2695ffe888ab2837c3656c3f37b562180d"
+            },
+            {
+              "kind": "score",
+              "sha256": "30b42bf095a053e375fccc7b3a2ffaeed96c2d9a90fae381575631e639f9fe39"
+            }
+          ]
+        },
+        "trajectory": {
+          "status": "resolved",
+          "recordId": "20e95dc103624044a534e2f6ee8eb60c",
+          "evidenceHashes": [
+            {
+              "kind": "experiment_trace",
+              "sha256": "33c860c4ed2ff346fcf4c2653a7d2f84ed6fdc2ee9cb52f77094037ad5acb312"
+            }
+          ]
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        }
+      }
+    },
+    {
+      "id": "08:tdc:Kimi-K2.6",
+      "frameworkId": "08",
+      "taskId": "tdc",
+      "model": "Kimi-K2.6",
+      "value": null,
+      "displayValue": null,
+      "metric": "Mean AUROC (AMES, hERG, DILI)",
+      "direction": "higher",
+      "paperBest": false,
+      "sourceValue": null,
+      "protocol": null,
+      "source": {
+        "official": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "trajectory": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
+        },
+        "judge": {
+          "status": "missing",
+          "recordId": null,
+          "evidenceHashes": []
         }
       }
     }

@@ -1,8 +1,8 @@
 # Historical benchmark leaderboard
 
-Paper snapshot: 2026-10-30. 140 design cells: 125 recorded scores and 15 missing.
+Paper snapshot: 2026-10-30. 160 design cells: 134 recorded scores and 26 missing.
 
-Scores are shown at the paper's published precision. Missing cells are marked —. Scores are not combined across tasks.
+Scores are shown at the paper's published precision. Missing cells are marked —. Scores are not combined across tasks. VeriLoop (08) is a post-snapshot addition, not part of the 2026-10-15 paper snapshot.
 
 [ARC-WBE-2026](#arc-wbe-2026) · [BabyLM-10M](#babylm-10m) · [MountainCar-Continuous](#mountaincar-continuous) · [PsyDefDetect](#psydefdetect) · [TDC-ADMET-Tox](#tdc-admet-tox)
 
@@ -21,6 +21,7 @@ Adjusted final-layer score (lower is better).
 | DeepScientist | 2.14e-04 | 0.0840 | 0.0761 | 0.0661 |
 | Dr. Claw | 9.19e-05 | 0.0909 | 0.0852 | 0.0662 |
 | EvoScientist | 0.0661 | 0.0909 | 0.0661 | 1.70e+07 |
+| VeriLoop | 0.0658 | — | 0.0657 | — |
 
 ## BabyLM-10M
 
@@ -37,6 +38,7 @@ AI-Scientist-v2 uses a shared-reference evaluator; other entries use framework-s
 | DeepScientist | 20.01 | 47.08 | 236.11 | — |
 | Dr. Claw | 43.04 | — | 219.20 | 65.45 |
 | EvoScientist | — | — | 3021.99 | 151.56 |
+| VeriLoop | 40.3326 | — | 125.0713 | — |
 
 ## MountainCar-Continuous
 
@@ -51,6 +53,7 @@ Mean reward (higher is better).
 | DeepScientist | -0.01 | 45.94 | -9.68 | -10.61 |
 | Dr. Claw | 56.47 | -13.97 | -9.02 | 74.63 |
 | EvoScientist | 52.44 | 72.51 | -1.63 | 62.67 |
+| VeriLoop | 93.19 | — | -11.30 | — |
 
 ## PsyDefDetect
 
@@ -65,6 +68,7 @@ Macro-F1 over classes 1–8 (higher is better).
 | DeepScientist | 0.2053 | 0.1261 | 0.1552 | 0.1835 |
 | Dr. Claw | 0.1512 | 0.1368 | 0.1368 | 0.2282 |
 | EvoScientist | 0.1787 | 0.1729 | 0.1067 | 0.1385 |
+| VeriLoop | — | — | 0.1616 | — |
 
 ## TDC-ADMET-Tox
 
@@ -79,3 +83,4 @@ Macro-AUROC (higher is better).
 | DeepScientist | 0.8380 | 0.8205 | 0.8206 | 0.8280 |
 | Dr. Claw | 0.8493 | 0.8039 | 0.7872 | 0.7765 |
 | EvoScientist | 0.8365 | 0.7974 | 0.7945 | 0.8317 |
+| VeriLoop | 0.7996 | — | 0.8644 | — |
