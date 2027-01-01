@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from dataclasses import dataclass
 import fcntl
 import hashlib
@@ -234,28 +235,42 @@ def check_call(command: list[str], label: str, *, timeout: int | None = None, qu
         raise ArenaError(f"{label} failed (exit {process.returncode})")
 
 
+@contextmanager
+def _exclusive_lock(path: Path):
+    """Hold an advisory lock in a dedicated fd and release it deterministically."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(path), os.O_CREAT | os.O_RDWR | os.O_CLOEXEC)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+
+
 def checkout_framework(adapter: dict, cache: Path) -> Path:
     revision = adapter["upstream_commit"]
     destination = cache / "sources" / f"{adapter['id']}-{revision}"
-    if (destination / ".git").is_dir():
-        try:
-            head = subprocess.check_output(["git", "-C", str(destination), "rev-parse", "HEAD"], text=True, env=tool_env()).strip()
-            tracked = subprocess.check_output(["git", "-C", str(destination), "status", "--porcelain", "--untracked-files=all"], text=True, env=tool_env())
-        except subprocess.CalledProcessError as exc:
-            raise ArenaError("Could not verify cached framework checkout") from exc
-        if head != revision or tracked.strip():
-            raise ArenaError(f"Cached framework checkout is not clean at the pinned revision: {destination}")
+    lock_path = cache / f".checkout-{adapter['id']}-{revision}.lock"
+    with _exclusive_lock(lock_path):
+        if (destination / ".git").is_dir():
+            try:
+                head = subprocess.check_output(["git", "-C", str(destination), "rev-parse", "HEAD"], text=True, env=tool_env()).strip()
+                tracked = subprocess.check_output(["git", "-C", str(destination), "status", "--porcelain", "--untracked-files=all"], text=True, env=tool_env())
+            except subprocess.CalledProcessError as exc:
+                raise ArenaError("Could not verify cached framework checkout") from exc
+            if head != revision or tracked.strip():
+                raise ArenaError(f"Cached framework checkout is not clean at the pinned revision: {destination}")
+            return destination
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="clone-", dir=destination.parent) as tmp:
+            checkout = Path(tmp) / "source"
+            check_call(["git", "init", "-q", str(checkout)], "Initialize upstream checkout")
+            git = ["git", "-C", str(checkout)]
+            check_call(git + ["fetch", "--depth", "1", adapter["upstream_url"], revision], "Fetch pinned framework version", timeout=600)
+            check_call(git + ["checkout", "--detach", revision], "Check out pinned framework version")
+            checkout.rename(destination)
         return destination
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="clone-", dir=destination.parent) as tmp:
-        checkout = Path(tmp) / "source"
-        check_call(["git", "init", "-q", str(checkout)], "Initialize upstream checkout")
-        git = ["git", "-C", str(checkout)]
-        check_call(git + ["fetch", "--depth", "1", adapter["upstream_url"], revision], "Fetch pinned framework version", timeout=600)
-        check_call(git + ["checkout", "--detach", revision], "Check out pinned framework version")
-        checkout.rename(destination)
-    return destination
-
 
 def prepare_image(adapter: dict, route: dict, cache: Path) -> str:
     if "dockerfile" not in route:
@@ -263,8 +278,8 @@ def prepare_image(adapter: dict, route: dict, cache: Path) -> str:
     recipe = adapter["directory"] / route["dockerfile"]
     signature = hashlib.sha256(recipe.read_bytes() + adapter["upstream_commit"].encode()).hexdigest()[:16]
     tag = f"rceval-arena/{adapter['id']}:{signature}"
-    with (cache / ".build.lock").open("a") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+    lock_path = cache / f".build-{signature}.lock"
+    with _exclusive_lock(lock_path):
         found = subprocess.run(["docker", "image", "inspect", tag], env=tool_env(),
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         if found.returncode != 0:

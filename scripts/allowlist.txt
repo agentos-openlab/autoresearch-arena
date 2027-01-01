@@ -275,3 +275,4 @@ docs/assets/aide-five-task-radar.png
 docs/assets/aide-trajectory-radar.png
 docs/assets/frameworks-six-process-radar.png
 docs/assets/process-profiles-with-aide.png
+tests/test_build_locks.py
