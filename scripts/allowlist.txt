@@ -276,3 +276,4 @@ docs/assets/aide-trajectory-radar.png
 docs/assets/frameworks-six-process-radar.png
 docs/assets/process-profiles-with-aide.png
 tests/test_build_locks.py
+tests/test_redaction.py
