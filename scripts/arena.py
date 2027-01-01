@@ -364,10 +364,32 @@ def docker_command(name: str, route: dict, image: str, adapter: Path, workspace:
     return command + ["--entrypoint", route["command"][0], image, *route["command"][1:]]
 
 
+def _redact_api_key(line: bytes, key: bytes) -> bytes:
+    r"""Redact a key in raw, JSON-escaped, \uXXXX and percent-encoded forms."""
+    if not key:
+        return line
+    from urllib.parse import quote_from_bytes
+
+    variants = {key}
+    escaped = key.replace(b"\\", b"\\\\").replace(b'"', b'\\"')
+    variants.add(escaped)
+    variants.add(b"".join(f"\\u{byte:04x}".encode() for byte in key))
+    variants.add(b"".join(f"\\u{byte:04X}".encode() for byte in key))
+    variants.add(quote_from_bytes(key, safe="").encode())
+    variants.add(quote_from_bytes(key, safe="").encode().lower())
+    variants.add("".join(f"%{byte:02X}" for byte in key).encode())
+    variants.add("".join(f"%{byte:02x}" for byte in key).encode())
+    for variant in sorted(variants, key=len, reverse=True):
+        if variant and variant != b" ":
+            line = line.replace(variant, b"[redacted]")
+    return line
+
+
 def launch(command: list[str], name: str, topic: Topic, run: Path, provider: dict,
            timeout: int) -> str:
     logfile = run / "logs/e2e.log"
     # A private temporary log avoids writing unfiltered provider credentials to artifacts.
+    api_key = provider.get("OPENAI_API_KEY", "").encode()
     with tempfile.TemporaryFile() as raw:
         try:
             completed = subprocess.run(command, env={**tool_env(), **provider, "ARENA_TOPIC": topic.id},
@@ -380,7 +402,7 @@ def launch(command: list[str], name: str, topic: Topic, run: Path, provider: dic
             raw.seek(0)
             with logfile.open("wb") as output:
                 for line in raw:
-                    line = line.replace(provider["OPENAI_API_KEY"].encode(), b"[redacted]")
+                    line = _redact_api_key(line, api_key)
                     output.write(line)
     if completed.returncode:
         raise ArenaError(f"Native command exited with {completed.returncode}; see {logfile}")
