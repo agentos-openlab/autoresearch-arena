@@ -48,6 +48,26 @@ class PreflightCliTests(unittest.TestCase):
             self.assertNotIn(SECRET, err)
             self.assertTrue(all("status" in row for row in rows))
 
+    def test_gpu_driver_probe_timeout_is_unreachable(self):
+        with patch("preflight.subprocess.run", side_effect=preflight.subprocess.TimeoutExpired("nvidia-smi", 10)):
+            ok, detail = preflight._probe_gpu_driver("/usr/bin/nvidia-smi")
+        self.assertFalse(ok)
+        self.assertIn("10 seconds", detail)
+
+    def test_gpu_driver_probe_nonzero_is_unreachable(self):
+        completed = preflight.subprocess.CompletedProcess([], 1, "", "driver error")
+        with patch("preflight.subprocess.run", return_value=completed):
+            ok, detail = preflight._probe_gpu_driver("/usr/bin/nvidia-smi")
+        self.assertFalse(ok)
+        self.assertIn("exited 1", detail)
+
+    def test_gpu_driver_probe_success(self):
+        completed = preflight.subprocess.CompletedProcess([], 0, "570.1\n", "")
+        with patch("preflight.subprocess.run", return_value=completed):
+            ok, detail = preflight._probe_gpu_driver("/usr/bin/nvidia-smi")
+        self.assertTrue(ok)
+        self.assertIsNone(detail)
+
     def test_missing_credentials_is_reported_as_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:
             with patch.dict(os.environ, {}, clear=True):

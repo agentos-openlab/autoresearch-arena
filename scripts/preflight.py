@@ -104,6 +104,22 @@ def _reason(code: str, message: str, *, blocking: bool = True) -> dict:
     return {"code": code, "message": message, "blocking": blocking}
 
 
+def _probe_gpu_driver(nvidia_smi: str) -> tuple[bool, str | None]:
+    """Probe the NVIDIA driver; a hung or failing nvidia-smi is unavailable."""
+    try:
+        probe = subprocess.run(
+            [nvidia_smi, "--query-gpu=driver_version", "--format=csv,noheader"],
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return False, "nvidia-smi did not respond within 10 seconds"
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, f"nvidia-smi probe failed: {exc}"
+    if probe.returncode != 0:
+        return False, f"nvidia-smi exited {probe.returncode} without a driver version"
+    return True, None
+
+
 def _preflight_reasons(
     topic_id: str,
     adapter: dict,
@@ -202,20 +218,14 @@ def _preflight_reasons(
             if nvidia_smi is None:
                 reasons.append(_reason("gpu_unavailable", "route requires a GPU but nvidia-smi is absent"))
             else:
-                try:
-                    probe = subprocess.run(
-                        [nvidia_smi, "--query-gpu=driver_version", "--format=csv,noheader"],
-                        capture_output=True, text=True, timeout=10, check=False,
-                    )
-                    checks["gpu_driver_probe"] = probe.returncode == 0
-                    if probe.returncode != 0:
-                        reasons.append(_reason(
-                            "gpu_driver_unreachable",
-                            "nvidia-smi is present but the driver did not respond",
-                            blocking=False,
-                        ))
-                except (OSError, subprocess.SubprocessError) as exc:
-                    checks["gpu_driver_probe_error"] = str(exc)
+                probe_ok, probe_detail = _probe_gpu_driver(nvidia_smi)
+                checks["gpu_driver_probe"] = probe_ok
+                if not probe_ok:
+                    reasons.append(_reason(
+                        "gpu_driver_unreachable",
+                        probe_detail or "nvidia-smi is present but the driver did not respond",
+                        blocking=True,
+                    ))
     else:
         checks["gpu_required"] = False
 
