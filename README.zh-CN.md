@@ -104,9 +104,11 @@
 
 <p align="center">
   <a href="results/leaderboard.zh-CN.md">
-    <img src="assets/process-profiles.png" alt="八个框架的六维雷达图（七个历史框架与 VeriLoop），统一使用 0–1 刻度" width="100%">
+    <img src="assets/process-profiles.png" alt="九个六维雷达图（七个历史框架、VeriLoop 与 AIDE ML），统一使用 0–1 刻度" width="100%">
   </a>
 </p>
+
+<p>第八张卡是 <strong>VeriLoop</strong>：来自其榜单行可用的两个 backbone 的九次快照后运行。第九张卡是 <strong>AIDE ML</strong>：十个 run（五项 benchmark 任务 × 两个配置模型），使用同一六维 rubric 评审。AIDE 仍为实验性路由，不在 160 条件矩阵或历史榜单中；其 TDC、ARC、MountainCar 包含 adapter-seeded baseline。</p>
 
 [查看实验进展轨迹](https://agentos-openlab.github.io/autoresearch-arena/zh/leaderboard/#trajectory)
 

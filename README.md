@@ -104,11 +104,13 @@ Evidence-linked process evaluation assesses planning, execution, observation use
 
 <p align="center">
   <a href="results/leaderboard.md">
-    <img src="assets/process-profiles.png" alt="Eight six-dimensional radar cards: the seven historical frameworks and VeriLoop on a shared 0–1 scale" width="100%">
+    <img src="assets/process-profiles.png" alt="Nine six-dimensional radar cards: the seven historical frameworks, VeriLoop and AIDE ML on a shared 0–1 scale" width="100%">
   </a>
 </p>
 
 <p>The eighth card is <strong>VeriLoop</strong>: nine post-snapshot conditions from the two backbones available for its leaderboard row (five and four runs). It is not part of the ten-condition historical cohort.</p>
+
+<p>The ninth card is <strong>AIDE ML</strong>: ten runs (five benchmark tasks × two configured models), judge-coded with the same six-dimension rubric. AIDE is experimental and is not part of the 160-condition matrix or the historical leaderboard; its TDC, ARC and MountainCar runs include adapter-seeded baselines.</p>
 
 [Explore experimental trajectories](https://agentos-openlab.github.io/autoresearch-arena/leaderboard/#trajectory)
 
