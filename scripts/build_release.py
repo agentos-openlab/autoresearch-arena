@@ -2,7 +2,7 @@
 """Build a deterministic release candidate from Git-tracked files.
 
 The archive is not published. It is extracted to a temporary directory without
-Git metadata and must pass `arena.py list`, the 35-route dry-run, and schema
+Git metadata and must pass `arena.py list`, the 45-route dry-run, and schema
 validation before the manifest is written.
 """
 from __future__ import annotations
@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXCLUDED_PREFIXES = (".git/", "dist/", "data/", "runs/", ".superpowers/", ".claude/", "__pycache__/")
 REQUIRED = (
     "scripts/arena.py",
+    "scripts/run_workflow.py",
     "scripts/run_matrix.py",
     "scripts/preflight.py",
     "scripts/run_record.py",
@@ -32,6 +33,8 @@ REQUIRED = (
     "scoring/run_tdc_admet_tox_host_score.py",
     "judge/orchestrator.py",
     "judge/prompts/judge_pq.md",
+    "schemas/workflow.schema.json",
+    "workflows/example.json",
     "contracts/psydefdetect_contract.md",
     "splits/psydefdetect_split.canonical.json",
     "splits/tdc_admet_tox_split.canonical.json",
